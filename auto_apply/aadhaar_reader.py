@@ -125,9 +125,21 @@ def _split(name: str) -> tuple[str, str]:
     return " ".join(parts[:-1]), parts[-1]
 
 
+def _split_sf(name: str) -> tuple[str, str]:
+    """ఇంటిపేరు ముందు: 'Olluru Akhila' -> ('Akhila', 'Olluru'). ఒక్క అక్షరం ఇంటిపేరు ('O Akhila') కూడా."""
+    parts = (name or "").split()
+    if len(parts) <= 1:
+        return (name or "").strip(), ""
+    return " ".join(parts[1:]), parts[0]
+
+
+NAME_ORDER = "surname_first"   # AP/TS ఆధార్ లలో సాధారణంగా ఇంటిపేరు ముందు. వెనక అయితే "surname_last"
+
+
 def _split_names(name: str, rel_name: str) -> dict:
-    f, l = _split(name)
-    rf, rl = _split(rel_name)
+    sp = _split_sf if NAME_ORDER == "surname_first" else _split
+    f, l = sp(name)
+    rf, rl = sp(rel_name)
     return {"first_name": f, "last_name": l, "relation_first_name": rf, "relation_last_name": rl}
 
 

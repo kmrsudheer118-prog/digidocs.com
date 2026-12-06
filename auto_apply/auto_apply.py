@@ -154,9 +154,19 @@ def human_step(page, cust: Customer, spec, interactive: bool) -> None:
 # Assist mode: page lo ye form unna, box pakkana unna label chadivi fill chestundi
 # --------------------------------------------------------------------------- #
 _FIND_JS = r"""
-([labelRe, notRe, kinds]) => {
+([labelRe, notRe, kinds, secRe]) => {
   const re = new RegExp(labelRe, 'i');
   const nre = notRe ? new RegExp(notRe, 'i') : null;
+  const sre = secRe ? new RegExp(secRe, 'i') : null;
+  // ఏ సెక్షన్ లో ఉంది ("B. Personal Details", "C. Name and Surname of any one of the relatives" ...)
+  const section = e => {
+    let p = e.parentElement;
+    for (let i = 0; i < 14 && p; i++, p = p.parentElement) {
+      const first = ((p.innerText || '').trim().split('\n')[0] || '').trim();
+      if (/^[A-Z]\.\s+\S/.test(first)) return first;   // "B. Personal Details" (లేబుల్ "1. First Name" కాదు)
+    }
+    return '';
+  };
   const vis = e => !!(e.offsetWidth || e.offsetHeight || e.getClientRects().length);
   const own = e => {
     const t = [];
@@ -171,12 +181,13 @@ _FIND_JS = r"""
     let p = e.parentElement;
     for (let i = 0; i < 4 && p; i++, p = p.parentElement) {
       const tx = (p.innerText || '').trim();
-      if (tx && tx.length < 200) return tx;
+      if (tx && tx.length < 320) return tx;
     }
     return '';
   };
   const els = [...document.querySelectorAll(kinds)].filter(e =>
-      !e.dataset.ddDone && !e.disabled && !e.readOnly && (e.type === 'file' || vis(e)));
+      !e.dataset.ddDone && !e.disabled && !e.readOnly && (e.type === 'file' || vis(e)) &&
+      (!sre || sre.test(section(e))));
   for (const pass of [own, near]) {          // ముందు బాక్స్ సొంత label, తర్వాత పక్కన ఉన్న text
     for (const e of els) {
       const t = pass(e);
@@ -192,8 +203,17 @@ _FIND_JS = r"""
 """
 
 _RADIO_JS = r"""
-([groupRe, valueRe]) => {
+([groupRe, valueRe, secRe]) => {
   const g = new RegExp(groupRe, 'i'), v = new RegExp(valueRe, 'i');
+  const sre = secRe ? new RegExp(secRe, 'i') : null;
+  const section = e => {
+    let p = e.parentElement;
+    for (let i = 0; i < 14 && p; i++, p = p.parentElement) {
+      const first = ((p.innerText || '').trim().split('\n')[0] || '').trim();
+      if (/^[A-Z]\.\s+\S/.test(first)) return first;
+    }
+    return '';
+  };
   for (const r of document.querySelectorAll('input[type=radio]')) {
     if (r.dataset.ddDone) continue;
     let lt = '';
@@ -203,7 +223,7 @@ _RADIO_JS = r"""
     lt = (lt || r.value || '').trim();
     let box = r.parentElement, gt = '';
     for (let i = 0; i < 5 && box; i++, box = box.parentElement) gt = box.innerText || '';
-    if (v.test(lt) && g.test(gt)) {
+    if (v.test(lt) && g.test(gt) && (!sre || sre.test(section(r)))) {
       document.querySelectorAll('input[type=radio][name="' + CSS.escape(r.name) + '"]').forEach(x => x.dataset.ddDone = '1');
       if (!r.checked) { (r.id && document.querySelector('label[for="' + CSS.escape(r.id) + '"]') || r).click(); }
       return lt;
@@ -222,10 +242,10 @@ def _fill_one(page, cust: Customer, f: dict) -> str | None:
     nots = f.get("not")
     nots = nots if (nots is None or isinstance(nots, str)) else "|".join(nots)
     if f.get("kind") == "radio":
-        hit = page.evaluate(_RADIO_JS, [labels, f"^\\s*{re.escape(value)}"])
+        hit = page.evaluate(_RADIO_JS, [labels, f"^\\s*{re.escape(value)}", f.get("section")])
         return f"{f.get('name', labels)} = {hit}" if hit else None
     kinds = "input[type=file]" if "file" in f else "input:not([type=hidden]):not([type=file]):not([type=radio]):not([type=checkbox]):not([type=submit]):not([type=button]), textarea, select"
-    el_id = page.evaluate(_FIND_JS, [labels, nots, kinds])
+    el_id = page.evaluate(_FIND_JS, [labels, nots, kinds, f.get("section")])
     if not el_id:
         return None
     loc = page.locator(f'[data-dd-id="{el_id}"]')
@@ -269,14 +289,18 @@ def assist(page, cust: Customer, spec: dict) -> None:
     print("\a", end="")
     log(f"👉 [{cust.id}] MEERU CHEYYANDI: {cust.fmt(spec.get('message', ''), strict=False)}")
     end = time.time() + timeout
+    filled: set[int] = set()
     while time.time() < end:
         try:
             if success and success.search(page.inner_text("body", timeout=3000)):
                 log(f"   [{cust.id}] ✓ success page kanipinchindi")
                 return
-            for f in spec.get("fields", []) + spec.get("uploads", []):
+            for i, f in enumerate(spec.get("fields", []) + spec.get("uploads", [])):
+                if f.get("once", True) and i in filled:
+                    continue  # ఒక వివరం ఒక్క బాక్స్ లోనే (ఇంకో సెక్షన్ లో అదే పేరు ఉన్న బాక్స్ లో పడకుండా)
                 msg = _fill_one(page, cust, f)
                 if msg:
+                    filled.add(i)
                     log(f"   [{cust.id}] ✍ {msg}")
         except Exception as e:  # noqa: BLE001  (page maaruthunnappudu vachhe errors)
             if "closed" in str(e).lower():
@@ -492,7 +516,10 @@ def prepare_folder(folder: Path, service: str | None, cfg: dict | None = None) -
     """customer.json lekapothe aadhaar photos nundi automatic ga tayaru chestundi."""
     if (folder / "customer.json").exists():
         return
+    import aadhaar_reader
     from aadhaar_reader import read_folder
+
+    aadhaar_reader.NAME_ORDER = (cfg or {}).get("name_order", "surname_first")
 
     allspecs = (cfg or {}).get("image_specs") or {}
     specs = {**(allspecs.get("default") or {}), **(allspecs.get(service or "") or {})}
