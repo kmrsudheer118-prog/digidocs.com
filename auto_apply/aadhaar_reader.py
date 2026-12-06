@@ -116,6 +116,21 @@ def _relation(care_of: str) -> tuple[str, str]:
     return kind, m.group(2).strip().strip(",")
 
 
+def _split(name: str) -> tuple[str, str]:
+    """'Ramu Kumar Pydi' -> ('Ramu Kumar', 'Pydi'). ఒకే పదం అయితే surname ఖాళీ.
+    (ఆధార్ లో ఇంటిపేరు ముందు ఉంటే పోర్టల్ లో ఒకసారి చూసి మార్చండి)"""
+    parts = (name or "").split()
+    if len(parts) <= 1:
+        return (name or "").strip(), ""
+    return " ".join(parts[:-1]), parts[-1]
+
+
+def _split_names(name: str, rel_name: str) -> dict:
+    f, l = _split(name)
+    rf, rl = _split(rel_name)
+    return {"first_name": f, "last_name": l, "relation_first_name": rf, "relation_last_name": rl}
+
+
 def to_customer(info: dict) -> dict:
     dob = info.get("dob", "")
     m = re.match(r"(\d{2})[-/](\d{2})[-/](\d{4})", dob)
@@ -145,6 +160,9 @@ def to_customer(info: dict) -> dict:
         "address": address,
         "aadhaar_last4": (info.get("reference_id") or "")[:4],
         "source": f"aadhaar_qr_{info.get('qr_version', '')}",
+        **_split_names(info.get("name", ""), rel_name),
+        "gender_text": {"M": "Male", "F": "Female", "T": "Third Gender"}.get(g, ""),
+        "relation_text": {"father": "Father", "husband": "Husband", "mother": "Mother"}.get(rel_type, ""),
     }
 
 

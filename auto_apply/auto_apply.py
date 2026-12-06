@@ -150,6 +150,141 @@ def human_step(page, cust: Customer, spec, interactive: bool) -> None:
         raise RuntimeError("Human step ki 'until' selector ivvali (non-interactive mode)")
 
 
+# --------------------------------------------------------------------------- #
+# Assist mode: page lo ye form unna, box pakkana unna label chadivi fill chestundi
+# --------------------------------------------------------------------------- #
+_FIND_JS = r"""
+([labelRe, notRe, kinds]) => {
+  const re = new RegExp(labelRe, 'i');
+  const nre = notRe ? new RegExp(notRe, 'i') : null;
+  const vis = e => !!(e.offsetWidth || e.offsetHeight || e.getClientRects().length);
+  const own = e => {
+    const t = [];
+    if (e.id) document.querySelectorAll('label[for="' + CSS.escape(e.id) + '"]').forEach(l => t.push(l.innerText));
+    const l = e.closest('label'); if (l) t.push(l.innerText);
+    const lb = e.getAttribute('aria-labelledby');
+    if (lb) lb.split(/\s+/).forEach(i => { const x = document.getElementById(i); if (x) t.push(x.innerText); });
+    t.push(e.getAttribute('aria-label') || '', e.getAttribute('placeholder') || '', e.getAttribute('name') || '', e.id || '');
+    return t.join(' | ');
+  };
+  const near = e => {
+    let p = e.parentElement;
+    for (let i = 0; i < 4 && p; i++, p = p.parentElement) {
+      const tx = (p.innerText || '').trim();
+      if (tx && tx.length < 200) return tx;
+    }
+    return '';
+  };
+  const els = [...document.querySelectorAll(kinds)].filter(e =>
+      !e.dataset.ddDone && !e.disabled && !e.readOnly && (e.type === 'file' || vis(e)));
+  for (const pass of [own, near]) {          // ముందు బాక్స్ సొంత label, తర్వాత పక్కన ఉన్న text
+    for (const e of els) {
+      const t = pass(e);
+      if (t && re.test(t) && !(nre && nre.test(t))) {
+        const id = 'dd' + Math.random().toString(36).slice(2);
+        e.dataset.ddId = id;
+        return id;
+      }
+    }
+  }
+  return null;
+}
+"""
+
+_RADIO_JS = r"""
+([groupRe, valueRe]) => {
+  const g = new RegExp(groupRe, 'i'), v = new RegExp(valueRe, 'i');
+  for (const r of document.querySelectorAll('input[type=radio]')) {
+    if (r.dataset.ddDone) continue;
+    let lt = '';
+    if (r.id) { const l = document.querySelector('label[for="' + CSS.escape(r.id) + '"]'); if (l) lt = l.innerText; }
+    if (!lt && r.closest('label')) lt = r.closest('label').innerText;
+    if (!lt && r.nextElementSibling) lt = r.nextElementSibling.innerText || '';
+    lt = (lt || r.value || '').trim();
+    let box = r.parentElement, gt = '';
+    for (let i = 0; i < 5 && box; i++, box = box.parentElement) gt = box.innerText || '';
+    if (v.test(lt) && g.test(gt)) {
+      document.querySelectorAll('input[type=radio][name="' + CSS.escape(r.name) + '"]').forEach(x => x.dataset.ddDone = '1');
+      if (!r.checked) { (r.id && document.querySelector('label[for="' + CSS.escape(r.id) + '"]') || r).click(); }
+      return lt;
+    }
+  }
+  return null;
+}
+"""
+
+
+def _fill_one(page, cust: Customer, f: dict) -> str | None:
+    value = cust.fmt(f.get("value", ""), strict=False) if "value" in f else None
+    if value in ("", "?") and "file" not in f:
+        return None
+    labels = f["labels"] if isinstance(f["labels"], str) else "|".join(f["labels"])
+    nots = f.get("not")
+    nots = nots if (nots is None or isinstance(nots, str)) else "|".join(nots)
+    if f.get("kind") == "radio":
+        hit = page.evaluate(_RADIO_JS, [labels, f"^\\s*{re.escape(value)}"])
+        return f"{f.get('name', labels)} = {hit}" if hit else None
+    kinds = "input[type=file]" if "file" in f else "input:not([type=hidden]):not([type=file]):not([type=radio]):not([type=checkbox]):not([type=submit]):not([type=button]), textarea, select"
+    el_id = page.evaluate(_FIND_JS, [labels, nots, kinds])
+    if not el_id:
+        return None
+    loc = page.locator(f'[data-dd-id="{el_id}"]')
+    done = lambda: loc.evaluate("e => e.dataset.ddDone = '1'")  # noqa: E731
+    try:
+        if "file" in f:
+            path = cust.file(f["file"])
+            loc.set_input_files(str(path))
+            done()
+            return f"{f.get('name', labels)} <- {path.name}"
+        tag = loc.evaluate("e => e.tagName")
+        if tag == "SELECT":
+            idx = loc.evaluate("""(e, v) => { v = v.toLowerCase();
+                const o = [...e.options].findIndex(o => o.value && (o.text.trim().toLowerCase() === v ||
+                          o.text.toLowerCase().includes(v) || v.includes(o.text.trim().toLowerCase()) && o.text.trim().length > 2));
+                return o; }""", value)
+            if idx is None or idx < 0:
+                done()
+                return f"{f.get('name', labels)}: '{value}' లిస్ట్ లో లేదు - మీరు ఎంచుకోండి"
+            loc.select_option(index=idx)
+        else:
+            if loc.input_value().strip():  # పోర్టల్ ఇప్పటికే నింపింది / మీరు టైప్ చేశారు
+                done()
+                return None
+            loc.fill(value)
+            if loc.input_value() != value:  # కొన్ని date/React boxes -> key by key
+                loc.click()
+                page.keyboard.type(value, delay=30)
+        done()
+        return f"{f.get('name', labels)} = {value}"
+    except Exception as e:  # noqa: BLE001
+        done()
+        return f"{f.get('name', labels)}: నింపలేకపోయాను ({str(e).splitlines()[0][:60]})"
+
+
+def assist(page, cust: Customer, spec: dict) -> None:
+    """మీరు పేజీలు మారుస్తూ ఉంటే (లాగిన్, Next...), ప్రతి పేజీలో సరిపడే బాక్సులు బాట్ నింపుతుంది.
+    success_text కనిపించేవరకు (లేదా timeout) నడుస్తుంది. Submit బాట్ నొక్కదు."""
+    timeout = int(spec.get("timeout", 1800))
+    success = re.compile(spec["success_text"], re.I) if spec.get("success_text") else None
+    print("\a", end="")
+    log(f"👉 [{cust.id}] MEERU CHEYYANDI: {cust.fmt(spec.get('message', ''), strict=False)}")
+    end = time.time() + timeout
+    while time.time() < end:
+        try:
+            if success and success.search(page.inner_text("body", timeout=3000)):
+                log(f"   [{cust.id}] ✓ success page kanipinchindi")
+                return
+            for f in spec.get("fields", []) + spec.get("uploads", []):
+                msg = _fill_one(page, cust, f)
+                if msg:
+                    log(f"   [{cust.id}] ✍ {msg}")
+        except Exception as e:  # noqa: BLE001  (page maaruthunnappudu vachhe errors)
+            if "closed" in str(e).lower():
+                raise
+        page.wait_for_timeout(1500)
+    raise TimeoutError("Assist timeout - success page raledu")
+
+
 def run_steps(page, cust: Customer, steps: list, captured: dict, interactive: bool, slow_ms: int):
     for i, step in enumerate(steps, 1):
         (action, arg), = step.items()
@@ -195,6 +330,13 @@ def run_steps(page, cust: Customer, steps: list, captured: dict, interactive: bo
                 text = m.group(1) if m and m.groups() else (m.group(0) if m else text)
             captured[arg["as"]] = text
             desc += f" -> {arg['as']} = {text}"
+        elif action == "assist":
+            assist(page, cust, arg)
+        elif action == "capture_text":  # పేజీ మొత్తం text లో regex
+            m = re.search(arg["regex"], page.inner_text("body"), re.I)
+            if m:
+                captured[arg["as"]] = m.group(1) if m.groups() else m.group(0)
+                desc += f" -> {arg['as']} = {captured[arg['as']]}"
         elif action == "if_visible":  # optional popups (e.g. "Close" button)
             loc = page.locator(arg["selector"])
             if loc.count() and loc.first.is_visible():
@@ -423,6 +565,13 @@ def main() -> int:
             prof = (Path(args.config).parent / b["profile_dir"]).resolve()
             browser = p.chromium.launch_persistent_context(str(prof), accept_downloads=True,
                                                            no_viewport=True, **launch)
+            try:  # మొదటి ఖాళీ ట్యాబ్ లో స్టేటస్ (about:blank చూసి కంగారు పడకుండా)
+                (browser.pages[0] if browser.pages else browser.new_page()).set_content(
+                    "<meta charset='utf-8'><body style='font-family:sans-serif;padding:40px'>"
+                    "<h1>🤖 DigiDocs బాట్ రెడీ</h1><p>customers\\inbox లో కస్టమర్ ఫోల్డర్ వేయండి. "
+                    "కొత్త ట్యాబ్ లో పోర్టల్ ఓపెన్ అవుతుంది.</p><p>ఈ ట్యాబ్ క్లోజ్ చేయకండి.</p></body>")
+            except Exception:
+                pass
         else:
             browser = p.chromium.launch(**launch)
         try:

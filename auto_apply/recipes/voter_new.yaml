@@ -1,47 +1,46 @@
-# ఓటర్ ఐడీ – కొత్తది (ఫారం 6)  –  voters.eci.gov.in
-# ఫ్లో: ఆధార్ ఫోటోలు voter_new ఫోల్డర్ లో -> బాట్ పోర్టల్ ఓపెన్ -> మీరు మొబైల్ + CAPTCHA + OTP తో లాగిన్
-#       -> లాగిన్ అవ్వగానే బాట్ ఫారం 6 ఓపెన్ చేసి ఆధార్ వివరాలు నింపి, ఫోటో/ఆధార్ అప్‌లోడ్ -> మీరు చెక్ చేసి Submit OTP
+# ఓటర్ ఐడీ – కొత్తది (ఫారం 6)  –  voters.eci.gov.in   [అసిస్ట్ మోడ్]
 #
-# ⚠ draft: true ఉన్నంతవరకు ఈ రెసిపీ నిజమైన కస్టమర్ మీద రన్ అవ్వదు.
-#   క్లౌడ్ నుంచి ECI పోర్టల్ ఓపెన్ అవ్వదు, అందుకే TODO selectors మీ PC లో పోర్టల్ చూసి నింపాలి:
-#   python -m playwright codegen --channel chrome https://voters.eci.gov.in
-#   (ఇది మీరు చేసే క్లిక్‌లను రికార్డ్ చేసి selectors చూపిస్తుంది). తర్వాత draft: false.
-draft: true
-title: "ఓటర్ ఐడీ కొత్తది – ఫారం 6"
+# ఫ్లో:
+#   1. voter_new\<కస్టమర్ పేరు>\ లో ఆధార్ ఫోటోలు (+ photo.jpg ఉంటే) వేయండి
+#   2. బాట్ ఆధార్ చదివి, ఫోటోలు crop చేసి, Chrome లో పోర్టల్ ఓపెన్ చేస్తుంది
+#   3. మీరు: కస్టమర్ మొబైల్ + CAPTCHA + OTP తో లాగిన్ -> "Fill Form 6" క్లిక్
+#   4. బాట్: ఏ పేజీ వచ్చినా, బాక్స్ పక్కన ఉన్న పేరు చదివి ఆధార్ వివరాలు నింపుతుంది, ఫోటో/ఆధార్ అప్‌లోడ్
+#   5. మీరు: నియోజకవర్గం ఎంచుకోవడం, నింపని బాక్సులు, చెక్ చేసి Next / Preview / Submit + OTP
+#   6. Reference number కనిపించగానే బాట్ దాన్ని సేవ్ చేసి ఫోల్డర్ done\ కి పంపుతుంది
+#
+# బాట్ Submit ఎప్పుడూ నొక్కదు. పేరు విభజన (First name / Surname) ఒకసారి చూడండి.
+# PC లో పోర్టల్ చూశాక labels సరిచేస్తే ఇంకా ఎక్కువ బాక్సులు ఆటోమేటిక్ అవుతాయి.
+title: "ఓటర్ ఐడీ కొత్తది – ఫారం 6 (అసిస్ట్)"
 steps:
-  - goto: https://voters.eci.gov.in/login
-  - human:
-      message: "కస్టమర్ మొబైల్ నంబర్ టైప్ చేసి, CAPTCHA + OTP తో లాగిన్ అవ్వండి. లాగిన్ అవ్వగానే మిగతాది నేను నింపుతాను"
-      until_url: "voters\\.eci\\.gov\\.in/(?!login)"   # TODO: లాగిన్ తర్వాత వచ్చే నిజమైన URL చూసి సరిచేయాలి
-      timeout: 900
-  - click: "text=Form 6"                                # TODO: "Fill Form 6" బటన్ selector
-  - wait: 2
-  # --- రాష్ట్రం / జిల్లా / నియోజకవర్గం ---
-  - select: {selector: "TODO_state",    label: "{state}"}
-  - select: {selector: "TODO_district", label: "{district}"}
-  - human:
-      message: "అసెంబ్లీ నియోజకవర్గం ఎంచుకుని, 'Next' / కింది ఫీల్డ్ దాకా రండి"
-      until: "TODO_first_name_field"
-  # --- వ్యక్తిగత వివరాలు (ఆధార్ QR నుంచి) ---
-  - fill:   {selector: "TODO_first_name", value: "{name}"}
-  - upload: {selector: "TODO_photo_input", file: photo}
-  - select: {selector: "TODO_gender", value: "{gender}"}
-  - fill:   {selector: "TODO_dob", value: "{dob_dmy}"}
-  - select: {selector: "TODO_relation_type", value: "{relation_type}"}
-  - fill:   {selector: "TODO_relation_name", value: "{relation_name}"}
-  # --- అడ్రస్ ---
-  - fill:   {selector: "TODO_house_no", value: "{house}"}
-  - fill:   {selector: "TODO_street",   value: "{street}"}
-  - fill:   {selector: "TODO_village",  value: "{village}"}
-  - fill:   {selector: "TODO_post_office", value: "{post_office}"}
-  - fill:   {selector: "TODO_pincode",  value: "{pincode}"}
-  # --- డాక్యుమెంట్లు: ఆధార్ (ముందు+వెనక కలిపిన aadhaar.jpg) ---
-  - upload: {selector: "TODO_dob_proof_input", file: aadhaar}
-  - upload: {selector: "TODO_address_proof_input", file: aadhaar}
-  - human:
-      message: "ఫారం ఒకసారి చెక్ చేసి Preview -> Submit నొక్కండి (OTP అడిగితే కస్టమర్ ని అడగండి)"
-      until: "TODO_reference_number_element"
-      timeout: 900
-  - capture: {selector: "TODO_reference_number_element", as: reference_no, regex: "([A-Z0-9-]{8,})"}
+  - goto: https://voters.eci.gov.in/
+  - assist:
+      message: "కస్టమర్ {name} – మొబైల్ + CAPTCHA + OTP తో లాగిన్ అయ్యి 'Fill Form 6' నొక్కండి. బాక్సులు నేను నింపుతాను; మీరు చెక్ చేసి Next నొక్కండి"
+      success_text: "reference\\s*(no|number|id)|successfully\\s+submitted|application\\s+has\\s+been\\s+submitted"
+      timeout: 2400
+      fields:
+        # --- బంధువు (ముందు, లేకపోతే కస్టమర్ పేరు బాక్స్ లో పడుతుంది) ---
+        - {name: బంధువు పేరు, labels: "relative.{0,20}(first\\s*)?name|name of (father|mother|husband)|father.?s name|husband.?s name", not: "surname|last name", value: "{relation_first_name}"}
+        - {name: బంధువు ఇంటిపేరు, labels: "relative.{0,20}(surname|last name)", value: "{relation_last_name}"}
+        - {name: బంధువు రకం, labels: "type of relation|relation\\s*type|relationship", value: "{relation_text}"}
+        # --- కస్టమర్ ---
+        - {name: పేరు, labels: "^\\s*first\\s*name|first name followed|given name|applicant.{0,10}name", not: "relative|father|mother|husband|relation", value: "{first_name}"}
+        - {name: ఇంటిపేరు, labels: "surname|last\\s*name", not: "relative|father|mother|husband|relation", value: "{last_name}"}
+        - {name: లింగం, labels: "gender", value: "{gender_text}"}
+        - {name: లింగం (radio), labels: "gender", value: "{gender_text}", kind: radio}
+        - {name: పుట్టిన తేదీ, labels: "date of birth|dob|birth date", not: "proof|document|place", value: "{dob_dmy}"}
+        # --- అడ్రస్ ---
+        - {name: ఇంటి నంబర్, labels: "house\\s*(no|number)|building|door", value: "{house}"}
+        - {name: వీధి, labels: "street|area|locality|road", value: "{street}"}
+        - {name: ఊరు, labels: "village|town|city", not: "declaration", value: "{village}"}
+        - {name: పోస్ట్ ఆఫీస్, labels: "post\\s*office", value: "{post_office}"}
+        - {name: పిన్‌కోడ్, labels: "pin\\s*code|pincode|postal code", value: "{pincode}"}
+        - {name: మండలం, labels: "tehsil|taluk|taluqa|mandal|sub.?district", value: "{mandal}"}
+        - {name: రాష్ట్రం, labels: "^\\s*state\\b|state\\s*\\*", value: "{state}"}
+        - {name: జిల్లా, labels: "^\\s*district\\b|district\\s*\\*", value: "{district}"}
+      uploads:
+        - {name: ఫోటో, labels: "photograph|passport size|upload.{0,15}photo", file: photo}
+        - {name: వయసు ప్రూఫ్, labels: "date of birth|age proof|dob.{0,20}(proof|document)", file: aadhaar}
+        - {name: అడ్రస్ ప్రూఫ్, labels: "address proof|proof of (ordinary\\s*)?residence|residence", file: aadhaar}
+  - capture_text: {regex: "reference\\s*(?:no|number|id)\\.?\\s*[:\\-]?\\s*([A-Z0-9][A-Z0-9\\-/]{5,})", as: reference_no}
 success:
-  selector: "TODO_reference_number_element"
+  text: "eference"
