@@ -546,6 +546,8 @@ def main() -> int:
 
     b = cfg["browser"]
     launch = {"headless": args.headless or bool(b.get("headless", False))}
+    if b.get("channel") and sys.platform.startswith("win"):
+        launch["chromium_sandbox"] = True  # "--no-sandbox" హెచ్చరిక రాకుండా
     if b.get("executable_path"):
         launch["executable_path"] = b["executable_path"]
     if b.get("channel"):  # e.g. "chrome" or "msedge" -> PC lo unna browser

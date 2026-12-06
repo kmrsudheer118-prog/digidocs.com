@@ -219,7 +219,10 @@ def read_folder(folder: Path, service: str | None = None, extra: dict | None = N
             orig = ImageOps.exif_transpose(Image.open(p)).convert("RGB")
         except Exception:
             continue
-        crop, did_crop = it.crop_document(orig)
+        try:
+            crop, did_crop = it.crop_document(orig)
+        except Exception:  # crop పని చేయకపోతే అసలు ఫోటోనే
+            crop, did_crop = orig, False
         found = _qr_read(crop) or (_qr_read(orig) if did_crop else [])
         angle = None
         for text, ori in found:
@@ -230,7 +233,10 @@ def read_folder(folder: Path, service: str | None = None, extra: dict | None = N
             angle = ori
             info = info or parsed
             break
-        cropped_cards.append(it.upright(crop, -angle if angle else None))
+        try:
+            cropped_cards.append(it.upright(crop, -angle if angle else None))
+        except Exception:
+            cropped_cards.append(crop)
         if did_crop:
             notes.append(f"{p.name}: కార్డ్ అంచుల వరకు కట్ చేశాను")
     if not info:
@@ -260,8 +266,14 @@ def read_folder(folder: Path, service: str | None = None, extra: dict | None = N
 
     # కస్టమర్ ఫోటో: ముఖం మధ్యలో పాస్‌పోర్ట్ సైజ్
     photo_done = False
+    def _safe_face(im):
+        try:
+            return it.crop_face(im, specs.get("photo"))
+        except Exception:
+            return None
+
     for p in photos:
-        r = it.crop_face(Image.open(p), specs.get("photo"))
+        r = _safe_face(Image.open(p))
         if r:
             (folder / "photo_upload.jpg").write_bytes(r[1])
             notes.append(f"{p.name}: ముఖం మధ్యలో పాస్‌పోర్ట్ సైజ్ ({r[0].width}x{r[0].height}, {len(r[1]) // 1024}KB)")
@@ -276,7 +288,10 @@ def read_folder(folder: Path, service: str | None = None, extra: dict | None = N
         photo_done = True
     if not photo_done:  # వేరే ఫోటో లేదు -> ఆధార్ కార్డ్ మీద ఉన్న ఫోటో నుంచి
         for im in cropped_cards:
-            r = it.crop_face(it.mask_qr(im), specs.get("photo"))
+            try:
+                r = _safe_face(it.mask_qr(im))
+            except Exception:
+                r = None
             if r:
                 (folder / "photo_upload.jpg").write_bytes(r[1])
                 data["photo_warning"] = ("కస్టమర్ ఫోటో లేదు - ఆధార్ కార్డ్ మీద ఫోటో నుంచి కట్ చేశాను "
@@ -289,7 +304,10 @@ def read_folder(folder: Path, service: str | None = None, extra: dict | None = N
         data["photo_warning"] = "కస్టమర్ ఫోటో లేదు, ఆధార్ మీద ముఖం కూడా గుర్తించలేదు - photo.jpg వేయండి"
 
     for p in signs[:1]:
-        _, sdata = it.crop_signature(Image.open(p), specs.get("signature"))
+        try:
+            _, sdata = it.crop_signature(Image.open(p), specs.get("signature"))
+        except Exception:
+            sdata = p.read_bytes()
         (folder / "signature_upload.jpg").write_bytes(sdata)
         files["signature"] = "signature_upload.jpg"
         notes.append(f"{p.name}: సంతకం చుట్టూ కట్ చేశాను")

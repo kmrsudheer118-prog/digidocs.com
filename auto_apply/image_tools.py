@@ -152,8 +152,14 @@ _CASCADES = None
 def _faces(arr: np.ndarray) -> list:
     global _CASCADES
     if _CASCADES is None:
-        _CASCADES = [cv2.CascadeClassifier(cv2.data.haarcascades + n) for n in
-                     ("haarcascade_frontalface_default.xml", "haarcascade_frontalface_alt2.xml")]
+        if not hasattr(cv2, "CascadeClassifier"):  # OpenCV 5 -> ముఖం గుర్తింపు లేదు, crop లేకుండా ముందుకు
+            print("⚠ OpenCV 5 ఇన్‌స్టాల్ అయ్యింది - ముఖం crop పని చేయదు. install_windows.bat మళ్ళీ రన్ చేయండి.")
+            _CASCADES = []
+        else:
+            _CASCADES = [cv2.CascadeClassifier(cv2.data.haarcascades + n) for n in
+                         ("haarcascade_frontalface_default.xml", "haarcascade_frontalface_alt2.xml")]
+    if not _CASCADES:
+        return []
     gray = cv2.cvtColor(arr, cv2.COLOR_BGR2GRAY)
     scale = 1.0
     if max(gray.shape) > 1600:  # పెద్ద ఫోన్ ఫోటో -> వేగం కోసం చిన్నది
