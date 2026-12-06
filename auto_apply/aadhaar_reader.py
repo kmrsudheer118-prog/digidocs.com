@@ -266,9 +266,9 @@ def read_folder(folder: Path, service: str | None = None, extra: dict | None = N
 
     # కస్టమర్ ఫోటో: ముఖం మధ్యలో పాస్‌పోర్ట్ సైజ్
     photo_done = False
-    def _safe_face(im):
+    def _safe_face(im, from_card=False):
         try:
-            return it.crop_face(im, specs.get("photo"))
+            return it.crop_face(im, specs.get("photo"), strict=from_card, try_rotations=not from_card)
         except Exception:
             return None
 
@@ -281,15 +281,15 @@ def read_folder(folder: Path, service: str | None = None, extra: dict | None = N
             break
     if not photo_done and photos:  # ముఖం కనిపించలేదు -> సైజ్ మాత్రమే మార్చి
         spec = {**it.DEFAULT_PHOTO, **(specs.get("photo") or {})}
-        im = ImageOps.fit(ImageOps.exif_transpose(Image.open(photos[0])).convert("RGB"),
-                          (spec["width"], spec["height"]), Image.LANCZOS)
+        im = ImageOps.pad(ImageOps.exif_transpose(Image.open(photos[0])).convert("RGB"),
+                          (spec["width"], spec["height"]), Image.LANCZOS, color="white")
         (folder / "photo_upload.jpg").write_bytes(it.fit_jpeg(im, spec["max_kb"]))
         data["photo_warning"] = "కస్టమర్ ఫోటోలో ముఖం గుర్తించలేదు - సైజ్ మాత్రమే మార్చాను, ఒకసారి చూడండి"
         photo_done = True
     if not photo_done:  # వేరే ఫోటో లేదు -> ఆధార్ కార్డ్ మీద ఉన్న ఫోటో నుంచి
         for im in cropped_cards:
             try:
-                r = _safe_face(it.mask_qr(im))
+                r = _safe_face(it.mask_qr(im), from_card=True)
             except Exception:
                 r = None
             if r:

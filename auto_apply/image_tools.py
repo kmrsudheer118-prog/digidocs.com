@@ -189,19 +189,42 @@ def _faces(arr: np.ndarray) -> list:
     return []
 
 
-def crop_face(img: Image.Image, spec: dict | None = None) -> tuple[Image.Image, bytes] | None:
-    """ముఖం కనిపిస్తే పాస్‌పోర్ట్ ఫోటో (ముఖం ~ 60% ఎత్తు, మధ్యలో). కనిపించకపోతే None."""
+_EYES = None
+
+
+def _real_face(arr: np.ndarray, box, strict: bool) -> bool:
+    """అక్షరాలు / డిజైన్ ని ముఖం అనుకోకుండా: చర్మం రంగు + కళ్ళు చెక్."""
+    global _EYES
+    x, y, w, h = box
+    roi = arr[y:y + h, x:x + w]
+    if roi.size == 0:
+        return False
+    ycc = cv2.cvtColor(roi, cv2.COLOR_BGR2YCrCb)
+    skin = cv2.inRange(ycc, (0, 135, 85), (255, 180, 135)).mean() / 255
+    if _EYES is None:
+        _EYES = cv2.CascadeClassifier(cv2.data.haarcascades + "haarcascade_eye.xml")
+    upper = cv2.cvtColor(roi[: h * 6 // 10], cv2.COLOR_BGR2GRAY)
+    eyes = len(_EYES.detectMultiScale(upper, 1.1, 3, minSize=(max(8, w // 10), max(8, w // 10))))
+    if strict:   # ఆధార్ కార్డ్ నుంచి: రెండూ ఉండాలి
+        return skin >= 0.15 and eyes >= 1
+    return skin >= 0.15 or eyes >= 1
+
+
+def crop_face(img: Image.Image, spec: dict | None = None, strict: bool = False,
+              try_rotations: bool = True) -> tuple[Image.Image, bytes] | None:
+    """నిజమైన ముఖం కనిపిస్తే పాస్‌పోర్ట్ ఫోటో. కనిపించకపోతే None (తప్పు ఫోటో అప్‌లోడ్ కాకుండా).
+    strict=True / try_rotations=False: ఆధార్ కార్డ్ మీద ఫోటో కోసం (అక్షరాలు ముఖంలా కనిపించకుండా)."""
     spec = {**DEFAULT_PHOTO, **(spec or {})}
     img = ImageOps.exif_transpose(img).convert("RGB")
-    arr = to_cv(img)
-    faces = _faces(arr)
-    if not faces:
-        for ang in (90, 270, 180):
-            rot = img.rotate(ang, expand=True)
-            faces = _faces(to_cv(rot))
-            if faces:
-                img, arr = rot, to_cv(rot)
-                break
+    angles = (0, 90, 270, 180) if try_rotations else (0,)
+    faces, arr = [], None
+    for ang in angles:
+        cand = img.rotate(ang, expand=True) if ang else img
+        carr = to_cv(cand)
+        good = [f for f in _faces(carr) if _real_face(carr, f, strict)]
+        if good:
+            img, arr, faces = cand, carr, good
+            break
     if not faces:
         return None
     x, y, w, h = faces[0]
