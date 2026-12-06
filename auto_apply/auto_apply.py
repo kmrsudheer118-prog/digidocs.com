@@ -49,8 +49,22 @@ def load_config(path: Path) -> dict:
     return cfg
 
 
+_STATUS_PAGE = None  # బాట్ Chrome మొదటి ట్యాబ్: తెలుగు లాగ్ ఇక్కడ సరిగ్గా కనిపిస్తుంది (cmd లో డబ్బాలు వస్తాయి)
+
+
 def log(msg: str) -> None:
-    print(f"[{dt.datetime.now():%H:%M:%S}] {msg}", flush=True)
+    line = f"[{dt.datetime.now():%H:%M:%S}] {msg}"
+    try:
+        print(line, flush=True)
+    except UnicodeEncodeError:
+        print(line.encode("ascii", "replace").decode(), flush=True)
+    if _STATUS_PAGE is not None:
+        try:
+            _STATUS_PAGE.evaluate("""l => { const ul = document.getElementById('log'); if (!ul) return;
+                const li = document.createElement('li'); li.textContent = l; ul.prepend(li);
+                while (ul.children.length > 300) ul.lastChild.remove(); }""", line)
+        except Exception:
+            pass
 
 
 # --------------------------------------------------------------------------- #
@@ -263,6 +277,11 @@ def _fill_one(page, cust: Customer, f: dict) -> str | None:
                           o.text.toLowerCase().includes(v) || v.includes(o.text.trim().toLowerCase()) && o.text.trim().length > 2));
                 return o; }""", value)
             if idx is None or idx < 0:
+                # లిస్ట్ ఇంకా లోడ్ అవుతోంది కావచ్చు (రాష్ట్రం ఎంచుకున్నాక జిల్లాలు వస్తాయి) -> ~15 సెకన్లు మళ్ళీ ప్రయత్నం
+                tries = loc.evaluate("e => (e.dataset.ddTries = (+e.dataset.ddTries || 0) + 1)")
+                if tries < 10:
+                    loc.evaluate("e => delete e.dataset.ddId")
+                    return None
                 done()
                 return f"{f.get('name', labels)}: '{value}' లిస్ట్ లో లేదు - మీరు ఎంచుకోండి"
             loc.select_option(index=idx)
@@ -594,11 +613,16 @@ def main() -> int:
             prof = (Path(args.config).parent / b["profile_dir"]).resolve()
             browser = p.chromium.launch_persistent_context(str(prof), accept_downloads=True,
                                                            no_viewport=True, **launch)
-            try:  # మొదటి ఖాళీ ట్యాబ్ లో స్టేటస్ (about:blank చూసి కంగారు పడకుండా)
-                (browser.pages[0] if browser.pages else browser.new_page()).set_content(
-                    "<meta charset='utf-8'><body style='font-family:sans-serif;padding:40px'>"
+            global _STATUS_PAGE
+            try:  # మొదటి ట్యాబ్ = స్టేటస్ + తెలుగు లాగ్
+                sp = browser.pages[0] if browser.pages else browser.new_page()
+                sp.set_content(
+                    "<meta charset='utf-8'><title>DigiDocs బాట్</title>"
+                    "<body style='font-family:Nirmala UI,Noto Sans Telugu,sans-serif;padding:24px'>"
                     "<h1>🤖 DigiDocs బాట్ రెడీ</h1><p>customers\\inbox లో కస్టమర్ ఫోల్డర్ వేయండి. "
-                    "కొత్త ట్యాబ్ లో పోర్టల్ ఓపెన్ అవుతుంది.</p><p>ఈ ట్యాబ్ క్లోజ్ చేయకండి.</p></body>")
+                    "కొత్త ట్యాబ్ లో పోర్టల్ ఓపెన్ అవుతుంది. ఈ ట్యాబ్ క్లోజ్ చేయకండి.</p>"
+                    "<h3>లాగ్ (కొత్తది పైన)</h3><ul id='log' style='font-size:15px;line-height:1.6'></ul></body>")
+                _STATUS_PAGE = sp
             except Exception:
                 pass
         else:

@@ -20,39 +20,39 @@ steps:
       timeout: 2400
       fields:
         # A. రాష్ట్రం / జిల్లా (నియోజకవర్గం మీరు ఎంచుకోండి)
-        - {name: రాష్ట్రం, section: "^A\\.", labels: "state", value: "{state}"}
-        - {name: జిల్లా, section: "^A\\.", labels: "district", value: "{district}"}
+        - {name: State, section: "^A\\.", labels: "state", value: "{state}"}
+        - {name: District, section: "^A\\.", labels: "district", value: "{district}"}
         # B. వ్యక్తిగత వివరాలు
-        - {name: పేరు, section: "^B\\.|personal", labels: "first\\s*name", value: "{first_name}"}
-        - {name: ఇంటిపేరు, section: "^B\\.|personal", labels: "surname|last\\s*name", value: "{last_name}"}
+        - {name: First name, section: "^B\\.|personal", labels: "first\\s*name", value: "{first_name}"}
+        - {name: Surname, section: "^B\\.|personal", labels: "surname|last\\s*name", value: "{last_name}"}
         # C. బంధువు
-        - {name: బంధువు రకం, section: "^C\\.|relative", labels: "relative", value: "{relation_text}", kind: radio}
-        - {name: బంధువు పేరు, section: "^C\\.|relative", labels: "name", not: "surname", value: "{relation_first_name}"}
-        - {name: బంధువు ఇంటిపేరు, section: "^C\\.|relative", labels: "surname", value: "{relation_last_name}"}
+        - {name: Relative type, section: "^C\\.|relative", labels: "relative", value: "{relation_text}", kind: radio}
+        - {name: Relative name, section: "^C\\.|relative", labels: "name", not: "surname", value: "{relation_first_name}"}
+        - {name: Relative surname, section: "^C\\.|relative", labels: "surname", value: "{relation_last_name}"}
         # F. లింగం
-        - {name: లింగం, section: "^F\\.|gender", labels: "gender|^F\\.", value: "{gender_text}", kind: radio}
-        - {name: లింగం, section: "^F\\.|gender", labels: "gender", value: "{gender_text}"}
+        - {name: Gender, section: "^F\\.|gender", labels: "gender|^F\\.", value: "{gender_text}", kind: radio}
+        - {name: Gender, section: "^F\\.|gender", labels: "gender", value: "{gender_text}"}
         # G. పుట్టిన తేదీ + ప్రూఫ్
-        - {name: పుట్టిన తేదీ, section: "^G\\.|birth", labels: "date of birth|dob|dd.mm.yyyy|date", not: "document|proof", value: "{dob_dmy}"}
-        - {name: DOB ప్రూఫ్ రకం, section: "^G\\.|birth", labels: "document|proof", value: "Aadhaar"}
+        - {name: DOB, section: "^G\\.|birth", labels: "date of birth|dob|dd.mm.yyyy|date", not: "document|proof", value: "{dob_dmy}"}
+        - {name: DOB proof type, section: "^G\\.|birth", labels: "document|proof", value: "Aadhaar"}
         # H. ప్రస్తుత అడ్రస్ + ప్రూఫ్
-        - {name: ఇంటి నంబర్, section: "^H\\.|address", labels: "house|building|apartment|door", value: "{house}"}
-        - {name: వీధి, section: "^H\\.|address", labels: "street|area|locality|road", value: "{street}"}
-        - {name: ఊరు, section: "^H\\.|address", labels: "village|town", value: "{village}"}
-        - {name: పోస్ట్ ఆఫీస్, section: "^H\\.|address", labels: "post\\s*office", value: "{post_office}"}
-        - {name: పిన్‌కోడ్, section: "^H\\.|address", labels: "pin\\s*code|pincode", value: "{pincode}"}
-        - {name: మండలం, section: "^H\\.|address", labels: "tehsil|taluk|taluqa|mandal", value: "{mandal}"}
-        - {name: అడ్రస్ రాష్ట్రం, section: "^H\\.|address", labels: "state", value: "{state}"}
-        - {name: అడ్రస్ జిల్లా, section: "^H\\.|address", labels: "district", value: "{district}"}
-        - {name: అడ్రస్ ప్రూఫ్ రకం, section: "^H\\.|address", labels: "document|proof", value: "Aadhaar"}
+        - {name: House no, section: "^H\\.|address", labels: "house|building|apartment|door", value: "{house}"}
+        - {name: Street, section: "^H\\.|address", labels: "street|area|locality|road", value: "{street}"}
+        - {name: Village, section: "^H\\.|address", labels: "village|town", value: "{village}"}
+        - {name: Post office, section: "^H\\.|address", labels: "post\\s*office", value: "{post_office}"}
+        - {name: PIN, section: "^H\\.|address", labels: "pin\\s*code|pincode", value: "{pincode}"}
+        - {name: Mandal, section: "^H\\.|address", labels: "tehsil|taluk|taluqa|mandal", value: "{mandal}"}
+        - {name: Address state, section: "^H\\.|address", labels: "state", value: "{state}"}
+        - {name: Address district, section: "^H\\.|address", labels: "district", value: "{district}"}
+        - {name: Address proof type, section: "^H\\.|address", labels: "document|proof", value: "Aadhaar"}
         # K. డిక్లరేషన్
-        - {name: డిక్లరేషన్ ఊరు, section: "^K\\.|declaration", labels: "village|town|place", value: "{village}"}
-        - {name: డిక్లరేషన్ రాష్ట్రం, section: "^K\\.|declaration", labels: "state", value: "{state}"}
-        - {name: డిక్లరేషన్ జిల్లా, section: "^K\\.|declaration", labels: "district", value: "{district}"}
+        - {name: Declaration village, section: "^K\\.|declaration", labels: "village|town|place", value: "{village}"}
+        - {name: Declaration state, section: "^K\\.|declaration", labels: "state", value: "{state}"}
+        - {name: Declaration district, section: "^K\\.|declaration", labels: "district", value: "{district}"}
       uploads:
-        - {name: ఫోటో, section: "^B\\.|personal", labels: "photograph|photo", file: photo}
-        - {name: DOB ప్రూఫ్, section: "^G\\.|birth", labels: "upload|document|proof|choose", file: aadhaar}
-        - {name: అడ్రస్ ప్రూఫ్, section: "^H\\.|address", labels: "upload|document|proof|choose", file: aadhaar}
+        - {name: Photo, section: "^B\\.|personal", labels: "photograph|photo", file: photo}
+        - {name: DOB proof upload, section: "^G\\.|birth", labels: "upload|document|proof|choose", file: aadhaar}
+        - {name: Address proof upload, section: "^H\\.|address", labels: "upload|document|proof|choose", file: aadhaar}
   - capture_text: {regex: "reference\\s*(?:no|number|id)\\.?\\s*[:\\-]?\\s*([A-Z0-9][A-Z0-9\\-/]{5,})", as: reference_no}
 success:
   text: "eference"
