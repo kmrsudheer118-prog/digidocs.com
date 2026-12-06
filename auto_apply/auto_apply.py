@@ -384,7 +384,12 @@ def main() -> int:
                 retry_pending(cfg)
                 folders = ready_folders(inbox, 0 if not args.watch else settle)
                 for folder, service in folders:
-                    svc = service or json.loads((folder / "customer.json").read_text(encoding="utf-8")).get("service")
+                    # Customer() laage: customer.json lo service unte adi, lekapothe folder peru
+                    try:
+                        data = json.loads((folder / "customer.json").read_text(encoding="utf-8"))
+                    except (OSError, ValueError):
+                        data = {}  # paadaina customer.json -> process_customer failed/ ki pampistundi
+                    svc = data.get("service") or service
                     if svc and not (cfg["_recipes_dir"] / f"{svc}.yaml").exists():
                         if folder not in warned:
                             log(f"⏸ [{folder.name}] '{svc}' recipe inka ledu - inbox lo wait chestundi")
