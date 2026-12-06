@@ -19,7 +19,9 @@ import json
 import os
 import re
 import shutil
+import socket
 import sys
+import threading
 import time
 import traceback
 from pathlib import Path
@@ -499,6 +501,24 @@ def assist(page, cust: Customer, spec: dict) -> None:
     raise TimeoutError("Assist timeout - success page raledu")
 
 
+_PREOPENED: dict[int, str] = {}
+
+
+def _portal_url(cfg: dict, svc: str | None) -> str | None:
+    """రెసిపీ మొదటి goto (పోర్టల్ అడ్రస్)."""
+    try:
+        r = yaml.safe_load((cfg["_recipes_dir"] / f"{svc}.yaml").read_text(encoding="utf-8")) or {}
+        if r.get("draft"):
+            return None
+        first = (r.get("steps") or [{}])[0]
+        url = first.get("goto") if isinstance(first, dict) else None
+        if url and "{" not in url:
+            return url if re.match(r"^[a-z]+://", url) else (BASE / url).resolve().as_uri()
+    except Exception:  # noqa: BLE001
+        pass
+    return None
+
+
 def run_steps(page, cust: Customer, steps: list, captured: dict, interactive: bool, slow_ms: int):
     for i, step in enumerate(steps, 1):
         (action, arg), = step.items()
@@ -507,7 +527,10 @@ def run_steps(page, cust: Customer, steps: list, captured: dict, interactive: bo
             url = cust.fmt(arg)
             if not re.match(r"^[a-z]+://", url):  # local file (testing kosam)
                 url = (BASE / url).resolve().as_uri()
-            page.goto(url, wait_until="domcontentloaded")
+            if _PREOPENED.pop(id(page), None) == url:   # ఫోల్డర్ రాగానే ముందే ఓపెన్ చేశాం
+                page.wait_for_load_state("domcontentloaded")
+            else:
+                page.goto(url, wait_until="domcontentloaded")
         elif action == "fill":
             page.fill(arg["selector"], cust.fmt(arg["value"]))
         elif action == "type":  # key-by-key (kondaru sites fill ni accept cheyyavu)
@@ -593,7 +616,7 @@ def _forget_aadhaar_no(work: Path) -> None:
 
 
 def process_customer(browser, cfg: dict, folder: Path, interactive: bool,
-                     service_hint: str | None = None) -> dict:
+                     service_hint: str | None = None, page=None) -> dict:
     started = dt.datetime.now()
     result = {"customer_id": folder.name, "started_at": started.isoformat(timespec="seconds")}
     sub = service_hint or ""
@@ -602,14 +625,15 @@ def process_customer(browser, cfg: dict, folder: Path, interactive: bool,
     if work.exists():
         shutil.rmtree(work)
     shutil.move(str(folder), str(work))
-    page = None
     context = None
     try:
         cust = Customer(work, service_hint)
         result["service"] = cust.service
         recipe = load_recipe(cfg, cust.service)
         log(f"▶ [{cust.id}] start: {recipe.get('title', cust.service)}")
-        if hasattr(browser, "new_context"):  # normal browser -> prati customer ki fresh context
+        if page is not None:  # ఫోల్డర్ రాగానే ఓపెన్ చేసిన ట్యాబ్
+            pass
+        elif hasattr(browser, "new_context"):  # normal browser -> prati customer ki fresh context
             context = browser.new_context(accept_downloads=True)
             page = context.new_page()
         else:  # persistent profile (login gurtu untundi) -> kotta tab matrame
@@ -771,6 +795,9 @@ def ready_folders(inbox: Path, settle_seconds: int) -> list[tuple[Path, str | No
     return out
 
 
+_LOCK = None
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description="DigiDocs auto application filler")
     ap.add_argument("--config", default=str(BASE / "config.yaml"))
@@ -799,8 +826,18 @@ def main() -> int:
     inbox = cfg["folders"]["inbox"]
     for svc in cfg.get("service_folders", []):
         (inbox / svc).mkdir(exist_ok=True)
-    settle = int(b.get("settle_seconds", 5))
-    poll = int(b.get("poll_seconds", 10))
+    settle = int(b.get("settle_seconds", 2))
+    poll = int(b.get("poll_seconds", 2))
+    if args.watch:
+        global _LOCK
+        try:  # బాట్ ఒక్కటే నడవాలి (స్టార్టప్ లో + మీరు డబుల్-క్లిక్ చేసినా)
+            _LOCK = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+            _LOCK.bind(("127.0.0.1", 8799))
+        except OSError:
+            log("బాట్ ఇప్పటికే నడుస్తోంది (Chrome లో 'DigiDocs బాట్' ట్యాబ్ చూడండి). ఈ విండో మూసేయండి.")
+            return 0
+        import aadhaar_reader
+        threading.Thread(target=aadhaar_reader.warm_ocr, daemon=True).start()
     log(f"Inbox: {inbox}")
     summary = {"success": 0, "failed": 0}
     warned: dict[Path, float] = {}  # folder -> newest mtime when we last warned
@@ -831,12 +868,28 @@ def main() -> int:
                 for folder, service in folders:
                     if warned.get(folder) == newest_mtime(folder):
                         continue  # mundu warning ichhamu, folder lo emi maarale
+                    log(f"📂 [{folder.name}] కొత్త కస్టమర్ - పోర్టల్ ఓపెన్ చేస్తున్నాను, ఆధార్ చదువుతున్నాను...")
+                    page = None
+                    url = _portal_url(cfg, service) if service else None
+                    if url and not hasattr(browser, "new_context"):
+                        try:  # ఆధార్ చదివేలోపే Chrome లో పోర్టల్ కనిపించాలి
+                            page = browser.new_page()
+                            page.bring_to_front()
+                            page.goto(url, wait_until="commit")
+                            _PREOPENED[id(page)] = url
+                        except Exception:  # noqa: BLE001
+                            pass
                     try:
                         prepare_folder(folder, service, cfg)
                     except Exception as e:  # noqa: BLE001
                         log(f"⚠ [{folder.name}] {e}")
                         (folder / READ_ERROR).write_text(str(e), encoding="utf-8")
                         warned[folder] = newest_mtime(folder)
+                        if page is not None:
+                            _PREOPENED.pop(id(page), None)
+                            page.close()
+                            if _STATUS_PAGE is not None:
+                                _STATUS_PAGE.bring_to_front()
                         continue
                     svc = service or json.loads((folder / "customer.json").read_text(encoding="utf-8")).get("service")
                     rpath = cfg["_recipes_dir"] / f"{svc}.yaml"
@@ -845,9 +898,11 @@ def main() -> int:
                         why = "draft lo undi (PC lo selectors poorthi cheyyali)" if draft else "inka ledu"
                         log(f"⏸ [{folder.name}] '{svc}' recipe {why} - inbox lo wait chestundi")
                         warned[folder] = newest_mtime(folder)
+                        if page is not None:
+                            page.close()
                         continue
                     res = process_customer(browser, cfg, folder, interactive=not args.yes,
-                                           service_hint=service)
+                                           service_hint=service, page=page)
                     summary[res["status"]] += 1
                     sync_result(cfg, res)
                 if not args.watch:

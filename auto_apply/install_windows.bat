@@ -7,5 +7,6 @@ python -m pip install -r requirements.txt
 python -m playwright install chromium
 python -c "import cv2; print('OpenCV', cv2.__version__, 'OK' if hasattr(cv2, 'CascadeClassifier') else 'PROBLEM')"
 echo.
-echo Install ayyindi. Ippudu start_watch.bat double-click cheyyandi.
+echo Install ayyindi.
+call "%~dp0install_autostart.bat"
 pause

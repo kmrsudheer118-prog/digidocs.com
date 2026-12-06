@@ -59,16 +59,26 @@ def valid_aadhaar(num: str) -> bool:
 _OCR = None
 
 
-def ocr_aadhaar_number(images: list, last4: str = "") -> str:
-    """కార్డ్ ఫోటోల్లో XXXX XXXX XXXX వెతుకుతుంది. QR లోని చివరి 4 అంకెలతో సరిపోలితేనే నమ్ముతుంది."""
+def warm_ocr() -> bool:
+    """OCR మోడల్ ముందే లోడ్ (బాట్ స్టార్ట్ అయినప్పుడు) -> కస్టమర్ వచ్చినప్పుడు ఆలస్యం ఉండదు."""
     global _OCR
-    try:
-        import numpy as np
-        if _OCR is None:
+    if _OCR is None:
+        try:
             import logging
             from rapidocr import RapidOCR
             logging.getLogger("RapidOCR").setLevel(logging.ERROR)
             _OCR = RapidOCR()
+        except Exception:
+            _OCR = False
+    return bool(_OCR)
+
+
+def ocr_aadhaar_number(images: list, last4: str = "") -> str:
+    """కార్డ్ ఫోటోల్లో XXXX XXXX XXXX వెతుకుతుంది. QR లోని చివరి 4 అంకెలతో సరిపోలితేనే నమ్ముతుంది."""
+    try:
+        import numpy as np
+        if not warm_ocr():
+            return ""
     except Exception:  # rapidocr ఇన్‌స్టాల్ కాలేదు -> మీరు టైప్ చేయాలి
         return ""
     found = []

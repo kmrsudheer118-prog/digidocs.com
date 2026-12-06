@@ -23,8 +23,8 @@ browser:
   profile_dir: browser_profile   # portal login lu gurtu pettukuntundi (roju login tagguthundi)
   slow_ms: 400             # prati step madhya gap (milliseconds) - chudadaniki easy
   step_timeout: 30         # oka step ki max seconds
-  poll_seconds: 10         # --watch mode lo inbox ni enni seconds ki okasari chudali
-  settle_seconds: 5        # folder copy ayyi intha sepu maarakapothene start
+  poll_seconds: 2          # inbox ni enni seconds ki okasari chudali
+  settle_seconds: 2        # folder copy ayyi intha sepu maarakapothene start
 
 website:
   enabled: false           # website ready ayyaka true cheyyandi
