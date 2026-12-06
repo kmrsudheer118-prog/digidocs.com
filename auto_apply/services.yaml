@@ -26,19 +26,26 @@ services:
       - {key: signature, label: "సంతకం", required: true}
       - {key: aadhaar,   label: "ఆధార్ కాపీ", required: true}
 
-  voter_id:
-    title: "ఓటర్ ఐడీ (ఫారం 6 కొత్తది / ఫారం 8 మార్పులు)"
+  voter_new:
+    title: "ఓటర్ ఐడీ – కొత్తది (ఫారం 6)"
     fields:
       - *common
-      - {key: voter_form,    label: "ఫారం", type: select, options: {form6: ఫారం 6 – కొత్త ఓటర్, form8: ఫారం 8 – మార్పు / షిఫ్ట్}, required: true}
       - {key: relation_type, label: "బంధువు రకం", type: select, options: {father: తండ్రి, mother: తల్లి, husband: భర్త}, required: true}
       - {key: relation_name, label: "బంధువు పేరు", required: true}
       - {key: constituency,  label: "అసెంబ్లీ నియోజకవర్గం", required: true}
-      - {key: epic_no,       label: "పాత ఓటర్ ఐడీ నంబర్ (ఫారం 8 అయితే)"}
     files:
-      - {key: photo,         label: "ఫోటో", required: true}
-      - {key: age_proof,     label: "వయసు ప్రూఫ్ (ఆధార్ / 10వ తరగతి)", required: true}
-      - {key: address_proof, label: "అడ్రస్ ప్రూఫ్", required: true}
+      - {key: photo,   label: "ఫోటో", required: true}
+      - {key: aadhaar, label: "ఆధార్ (వయసు + అడ్రస్ ప్రూఫ్)", required: true}
+
+  voter_correction:
+    title: "ఓటర్ ఐడీ – కరెక్షన్ / షిఫ్ట్ (ఫారం 8)"
+    fields:
+      - *common
+      - {key: epic_no,     label: "ఓటర్ ఐడీ (EPIC) నంబర్", required: true}
+      - {key: correction,  label: "ఏమి మార్చాలి (పేరు / ఫోటో / అడ్రస్ షిఫ్ట్ / DOB ...)", type: textarea, required: true}
+    files:
+      - {key: photo,   label: "కొత్త ఫోటో (ఫోటో మార్పు అయితే)"}
+      - {key: aadhaar, label: "ఆధార్ (ప్రూఫ్)", required: true}
 
   dl:
     title: "డ్రైవింగ్ లైసెన్స్ (LLR / DL)"

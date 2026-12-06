@@ -20,6 +20,22 @@ tho result ni **DigiDocs website** ki pampistundi.
 meeseva_caste, meeseva_income, notary, other). ఏ సర్వీస్‌కి రెసిపీ ఇంకా లేకపోతే ఆ కస్టమర్ inbox లో wait చేస్తాడు.
 ప్రతి సర్వీస్‌కి ఏ వివరాలు అడగాలో `services.yaml` లో మార్చుకోవచ్చు.
 
+## 2a. ఆధార్ ఫోటోలు మాత్రమే (టైపింగ్ లేకుండా) – ఓటర్ / పాన్
+1. `customers/inbox/voter_new/` (కొత్త) లేదా `voter_correction/` (కరెక్షన్) లో కస్టమర్ పేరుతో ఫోల్డర్ పెట్టండి.
+2. అందులో ఆధార్ ఫోటోలు వేయండి – పూర్తి A4, సగం, PVC కార్డ్ ముందు + వెనక, ఏదైనా సరే.
+   QR ఉన్న వైపు స్పష్టంగా ఉండాలి. కస్టమర్ ఫోటో ఉంటే దాని పేరు `photo` తో మొదలవ్వాలి (`photo.jpg`).
+3. బాట్ ఆధార్ QR నుంచి పేరు, పుట్టిన తేదీ, లింగం, తండ్రి/భర్త పేరు, పూర్తి అడ్రస్ చదువుతుంది
+   (`customer.json` తయారవుతుంది). ముందు + వెనక కలిపి 2MB లోపు `aadhaar.jpg` అప్‌లోడ్ కోసం తయారవుతుంది.
+4. పోర్టల్ ఓపెన్ అవుతుంది → మీరు మొబైల్ నంబర్ + CAPTCHA + OTP తో లాగిన్ → లాగిన్ అవ్వగానే బాట్ ఫారం నింపుతుంది.
+5. QR చదవలేకపోతే ఆ ఫోల్డర్ లో `READ_ERROR.txt` వస్తుంది – మంచి ఫోటో వేస్తే మళ్ళీ ఆటోమేటిక్‌గా ప్రయత్నిస్తుంది.
+
+టెస్ట్: `python aadhaar_reader.py customers\inbox\voter_new\RAMU` → చదివిన వివరాలు చూపిస్తుంది.
+
+**రెసిపీ selectors (PC లో ఒక్కసారి):** `recipes/voter_new.yaml` లో `draft: true` ఉంది – క్లౌడ్ నుంచి ECI పోర్టల్
+ఓపెన్ కాలేదు, అందుకే `TODO_...` selectors మీ PC లో నింపాలి:
+`python -m playwright codegen --channel chrome https://voters.eci.gov.in` (మీ క్లిక్‌లు రికార్డ్ చేసి selectors చూపిస్తుంది).
+పూర్తయ్యాక `draft: false`. draft ఉన్నంతవరకు నిజమైన కస్టమర్ మీద రన్ అవ్వదు.
+
 ## 2b. Manual పద్ధతి
 1. `start_watch.bat` double-click → Chrome open avutundi, `customers/inbox` folder ni chustu untundi.
 2. Prati customer ki `customers/inbox/` lo oka folder create cheyyandi (e.g. `RAMU_9876543210`):

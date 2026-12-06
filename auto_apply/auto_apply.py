@@ -28,6 +28,7 @@ import yaml
 
 BASE = Path(__file__).resolve().parent
 FILE_EXTS = (".jpg", ".jpeg", ".png", ".pdf", ".webp")
+READ_ERROR = "READ_ERROR.txt"
 
 
 # --------------------------------------------------------------------------- #
@@ -88,8 +89,9 @@ class Customer:
                 return p
         raise FileNotFoundError(f"{self.id}: '{key}' file folder lo dorakaledu")
 
-    def fmt(self, value):
-        """'{name}' laanti placeholders ni customer data tho replace chestundi."""
+    def fmt(self, value, strict: bool = True):
+        """'{name}' laanti placeholders ni customer data tho replace chestundi.
+        strict=False: ledu ante '?' (messages kosam)."""
         if not isinstance(value, str):
             return value
 
@@ -99,6 +101,8 @@ class Customer:
             for part in key.split("."):
                 if isinstance(cur, dict) and part in cur:
                     cur = cur[part]
+                elif not strict:
+                    return "?"
                 else:
                     raise KeyError(f"{self.id}: customer.json lo '{key}' ledu")
             return str(cur)
@@ -120,13 +124,18 @@ def human_step(page, cust: Customer, spec, interactive: bool) -> None:
     """OTP / CAPTCHA / payment laantivi meeru cheyyali. Script wait chestundi."""
     if isinstance(spec, str):
         spec = {"message": spec}
-    msg = cust.fmt(spec.get("message", "Browser lo mee step complete cheyyandi"))
+    msg = cust.fmt(spec.get("message", "Browser lo mee step complete cheyyandi"), strict=False)
     until = spec.get("until")
     until_filled = spec.get("until_filled")
+    until_url = spec.get("until_url")  # e.g. login ayyaka URL lo "dashboard" vaste continue
     timeout = int(spec.get("timeout", 600)) * 1000
     print("\a", end="")  # beep
     log(f"👉 [{cust.id}] MEERU CHEYYANDI: {msg}")
-    if until_filled:
+    if until_url:
+        log(f"   (login / page complete ayyaka automatic ga continue avutundi)")
+        page.wait_for_url(re.compile(until_url), timeout=timeout)
+        page.wait_for_load_state("domcontentloaded")
+    elif until_filled:
         log(f"   ('{until_filled}' box lo type cheyyagane automatic ga continue avutundi)")
         page.wait_for_function(
             "([s, n]) => { const e = document.querySelector(s); return e && e.value.trim().length >= n; }",
@@ -233,8 +242,11 @@ def process_customer(browser, cfg: dict, folder: Path, interactive: bool,
         result["service"] = cust.service
         recipe = load_recipe(cfg, cust.service)
         log(f"▶ [{cust.id}] start: {recipe.get('title', cust.service)}")
-        context = browser.new_context(accept_downloads=True)
-        page = context.new_page()
+        if hasattr(browser, "new_context"):  # normal browser -> prati customer ki fresh context
+            context = browser.new_context(accept_downloads=True)
+            page = context.new_page()
+        else:  # persistent profile (login gurtu untundi) -> kotta tab matrame
+            page = browser.new_page()
         page.set_default_timeout(int(cfg["browser"].get("step_timeout", 30)) * 1000)
         captured: dict = {}
         run_steps(page, cust, recipe["steps"], captured, interactive,
@@ -258,6 +270,8 @@ def process_customer(browser, cfg: dict, folder: Path, interactive: bool,
     finally:
         if context is not None:
             context.close()
+        elif page is not None and not page.is_closed():
+            page.close()
 
     result["finished_at"] = dt.datetime.now().isoformat(timespec="seconds")
     (work / "result.json").write_text(json.dumps(result, indent=2, ensure_ascii=False), encoding="utf-8")
@@ -323,6 +337,29 @@ def retry_pending(cfg: dict) -> None:
 # --------------------------------------------------------------------------- #
 # Main
 # --------------------------------------------------------------------------- #
+def _has_images(p: Path) -> bool:
+    return any(f.is_file() and f.suffix.lower() in FILE_EXTS for f in p.iterdir())
+
+
+def newest_mtime(d: Path) -> float:
+    return max([f.stat().st_mtime for f in d.rglob("*") if f.name != READ_ERROR]
+               + [d.stat().st_mtime])
+
+
+def prepare_folder(folder: Path, service: str | None) -> None:
+    """customer.json lekapothe aadhaar photos nundi automatic ga tayaru chestundi."""
+    if (folder / "customer.json").exists():
+        return
+    from aadhaar_reader import read_folder
+
+    data = read_folder(folder, service)
+    log(f"🪪 [{folder.name}] Aadhaar QR nundi chadivanu: {data.get('name')}, {data.get('dob_dmy')}, "
+        f"{data.get('district')}")
+    if data.get("photo_warning"):
+        log(f"   ⚠ {data['photo_warning']}")
+    (folder / READ_ERROR).unlink(missing_ok=True)
+
+
 def _dirs(p: Path) -> list[Path]:
     return sorted(d for d in p.iterdir() if d.is_dir() and not d.name.startswith((".", "_")))
 
@@ -335,12 +372,12 @@ def ready_folders(inbox: Path, settle_seconds: int) -> list[tuple[Path, str | No
     for d in _dirs(inbox):
         if (d / "customer.json").exists():
             candidates.append((d, None))
-        else:  # service folder (pan/, voter_id/, ...)
-            candidates.extend((c, d.name) for c in _dirs(d) if (c / "customer.json").exists())
+        else:  # service folder (pan/, voter_new/, ...): customer.json leda aadhaar photos unna folders
+            candidates.extend((c, d.name) for c in _dirs(d)
+                              if (c / "customer.json").exists() or _has_images(c))
     out = []
     for d, service in candidates:
-        newest = max([f.stat().st_mtime for f in d.rglob("*")] + [d.stat().st_mtime])
-        if now - newest >= settle_seconds:
+        if now - newest_mtime(d) >= settle_seconds:
             out.append((d, service))
     return out
 
@@ -375,20 +412,36 @@ def main() -> int:
     poll = int(b.get("poll_seconds", 10))
     log(f"Inbox: {inbox}")
     summary = {"success": 0, "failed": 0}
-    warned: set[Path] = set()
+    warned: dict[Path, float] = {}  # folder -> newest mtime when we last warned
 
     with sync_playwright() as p:
-        browser = p.chromium.launch(**launch)
+        if b.get("profile_dir"):  # login lu gurtu pettukune Chrome profile
+            prof = (Path(args.config).parent / b["profile_dir"]).resolve()
+            browser = p.chromium.launch_persistent_context(str(prof), accept_downloads=True,
+                                                           no_viewport=True, **launch)
+        else:
+            browser = p.chromium.launch(**launch)
         try:
             while True:
                 retry_pending(cfg)
                 folders = ready_folders(inbox, 0 if not args.watch else settle)
                 for folder, service in folders:
+                    if warned.get(folder) == newest_mtime(folder):
+                        continue  # mundu warning ichhamu, folder lo emi maarale
+                    try:
+                        prepare_folder(folder, service)
+                    except Exception as e:  # noqa: BLE001
+                        log(f"⚠ [{folder.name}] {e}")
+                        (folder / READ_ERROR).write_text(str(e), encoding="utf-8")
+                        warned[folder] = newest_mtime(folder)
+                        continue
                     svc = service or json.loads((folder / "customer.json").read_text(encoding="utf-8")).get("service")
-                    if svc and not (cfg["_recipes_dir"] / f"{svc}.yaml").exists():
-                        if folder not in warned:
-                            log(f"⏸ [{folder.name}] '{svc}' recipe inka ledu - inbox lo wait chestundi")
-                            warned.add(folder)
+                    rpath = cfg["_recipes_dir"] / f"{svc}.yaml"
+                    draft = rpath.exists() and (yaml.safe_load(rpath.read_text(encoding="utf-8")) or {}).get("draft")
+                    if svc and (not rpath.exists() or draft):
+                        why = "draft lo undi (PC lo selectors poorthi cheyyali)" if draft else "inka ledu"
+                        log(f"⏸ [{folder.name}] '{svc}' recipe {why} - inbox lo wait chestundi")
+                        warned[folder] = newest_mtime(folder)
                         continue
                     res = process_customer(browser, cfg, folder, interactive=not args.yes,
                                            service_hint=service)
@@ -396,7 +449,7 @@ def main() -> int:
                     sync_result(cfg, res)
                 if not args.watch:
                     break
-                if not folders or all(f in warned for f, _ in folders):
+                if not folders or all(warned.get(f) == newest_mtime(f) for f, _ in folders if f.exists()):
                     time.sleep(poll)
         except KeyboardInterrupt:
             log("Aapesam (Ctrl+C)")

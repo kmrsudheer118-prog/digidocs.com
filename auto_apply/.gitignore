@@ -2,3 +2,4 @@
 customers/
 __pycache__/
 *.pyc
+browser_profile/

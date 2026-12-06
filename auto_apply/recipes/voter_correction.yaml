@@ -1,0 +1,30 @@
+# ఓటర్ ఐడీ – కరెక్షన్ / షిఫ్ట్ (ఫారం 8)  –  voters.eci.gov.in
+# ఫ్లో: ఆధార్ ఫోటోలు voter_correction ఫోల్డర్ లో -> బాట్ పోర్టల్ ఓపెన్ -> మీరు మొబైల్ + CAPTCHA + OTP తో లాగిన్
+#       -> లాగిన్ అవ్వగానే బాట్ ఫారం 8 ఓపెన్ చేసి ఆధార్ వివరాలు నింపి, ఫోటో/ఆధార్ అప్‌లోడ్ -> మీరు చెక్ చేసి Submit OTP
+#
+# ⚠ draft: true ఉన్నంతవరకు ఈ రెసిపీ నిజమైన కస్టమర్ మీద రన్ అవ్వదు.
+#   క్లౌడ్ నుంచి ECI పోర్టల్ ఓపెన్ అవ్వదు, అందుకే TODO selectors మీ PC లో పోర్టల్ చూసి నింపాలి:
+#   python -m playwright codegen --channel chrome https://voters.eci.gov.in
+#   (ఇది మీరు చేసే క్లిక్‌లను రికార్డ్ చేసి selectors చూపిస్తుంది). తర్వాత draft: false.
+draft: true
+title: "ఓటర్ ఐడీ కరెక్షన్ – ఫారం 8"
+steps:
+  - goto: https://voters.eci.gov.in/login
+  - human:
+      message: "కస్టమర్ మొబైల్ నంబర్ టైప్ చేసి, CAPTCHA + OTP తో లాగిన్ అవ్వండి. లాగిన్ అవ్వగానే మిగతాది నేను నింపుతాను"
+      until_url: "voters\\.eci\\.gov\\.in/(?!login)"   # TODO: లాగిన్ తర్వాత వచ్చే నిజమైన URL చూసి సరిచేయాలి
+      timeout: 900
+  - click: "text=Form 8"                                # TODO: "Fill Form 8" బటన్ selector
+  - wait: 2
+  - human:
+      message: "కస్టమర్ EPIC నంబర్ ({epic_no}) ఎంటర్ చేసి, ఏమి మార్చాలో ({correction}) ఎంచుకోండి"
+      until: "TODO_correction_form_loaded"
+  # TODO: ఎంచుకున్న మార్పుకి కావాల్సిన ఫీల్డ్స్ (పేరు / అడ్రస్ / ఫోటో) ఆధార్ వివరాలతో
+  - upload: {selector: "TODO_proof_input", file: aadhaar}
+  - human:
+      message: "ఫారం ఒకసారి చెక్ చేసి Preview -> Submit నొక్కండి (OTP అడిగితే కస్టమర్ ని అడగండి)"
+      until: "TODO_reference_number_element"
+      timeout: 900
+  - capture: {selector: "TODO_reference_number_element", as: reference_no, regex: "([A-Z0-9-]{8,})"}
+success:
+  selector: "TODO_reference_number_element"
