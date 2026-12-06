@@ -7,6 +7,13 @@ recipes_dir: recipes       # prati website/service ki oka .yaml file
 service_folders: [voter_new, voter_correction, pan, dl, passport, jobs, meeseva_caste, meeseva_income, notary, other]
 # voter_new / voter_correction / pan lo customer.json avasaram ledu: aadhaar photos (mundu/venaka, full/half/PVC) pedithe chalu
 
+# ఫోటో / సంతకం ఆటో-crop సైజ్‌లు (పోర్టల్ రూల్స్ - PC లో పోర్టల్ చూసి ఒకసారి నిర్ధారించాలి)
+image_specs:
+  default:   {photo: {width: 413, height: 531, max_kb: 200}, signature: {width: 354, height: 157, max_kb: 50}}
+  voter_new: {photo: {width: 413, height: 531, max_kb: 200}}
+  voter_correction: {photo: {width: 413, height: 531, max_kb: 200}}
+  pan:       {photo: {width: 197, height: 276, max_kb: 50}, signature: {width: 354, height: 157, max_kb: 50}}
+
 browser:
   headless: false          # false = browser screen meeda kanipistundi (meeru chudochu)
   channel: chrome          # PC lo unna Google Chrome vadutundi. Edge kavali ante: msedge. Teesesthe Playwright chromium.

@@ -346,15 +346,19 @@ def newest_mtime(d: Path) -> float:
                + [d.stat().st_mtime])
 
 
-def prepare_folder(folder: Path, service: str | None) -> None:
+def prepare_folder(folder: Path, service: str | None, cfg: dict | None = None) -> None:
     """customer.json lekapothe aadhaar photos nundi automatic ga tayaru chestundi."""
     if (folder / "customer.json").exists():
         return
     from aadhaar_reader import read_folder
 
-    data = read_folder(folder, service)
+    allspecs = (cfg or {}).get("image_specs") or {}
+    specs = {**(allspecs.get("default") or {}), **(allspecs.get(service or "") or {})}
+    data = read_folder(folder, service, specs=specs)
     log(f"🪪 [{folder.name}] Aadhaar QR nundi chadivanu: {data.get('name')}, {data.get('dob_dmy')}, "
         f"{data.get('district')}")
+    for note in data.get("image_notes", []):
+        log(f"   ✂ {note}")
     if data.get("photo_warning"):
         log(f"   ⚠ {data['photo_warning']}")
     (folder / READ_ERROR).unlink(missing_ok=True)
@@ -429,7 +433,7 @@ def main() -> int:
                     if warned.get(folder) == newest_mtime(folder):
                         continue  # mundu warning ichhamu, folder lo emi maarale
                     try:
-                        prepare_folder(folder, service)
+                        prepare_folder(folder, service, cfg)
                     except Exception as e:  # noqa: BLE001
                         log(f"⚠ [{folder.name}] {e}")
                         (folder / READ_ERROR).write_text(str(e), encoding="utf-8")

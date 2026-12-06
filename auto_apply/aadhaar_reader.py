@@ -24,7 +24,7 @@ from pathlib import Path
 from PIL import Image, ImageOps
 
 IMG_EXTS = {".jpg", ".jpeg", ".png", ".webp", ".bmp"}
-GENERATED = {"aadhaar.jpg", "aadhaar_qr_photo.jpg"}
+GENERATED = {"aadhaar.jpg", "aadhaar_qr_photo.jpg", "photo_upload.jpg", "signature_upload.jpg"}
 MAX_UPLOAD_BYTES = 1_900_000  # ECI పోర్టల్ 2MB లోపు
 
 SECURE_FIELDS = ["email_mobile_indicator", "reference_id", "name", "dob", "gender", "care_of",
@@ -40,6 +40,11 @@ class AadhaarReadError(Exception):
 # QR decoding
 # --------------------------------------------------------------------------- #
 def _qr_texts(img: Image.Image) -> list[str]:
+    return [t for t, _ in _qr_read(img)]
+
+
+def _qr_read(img: Image.Image) -> list[tuple[str, int]]:
+    """(text, orientation degrees) list."""
     import zxingcpp
 
     img = ImageOps.exif_transpose(img).convert("RGB")
@@ -53,9 +58,9 @@ def _qr_texts(img: Image.Image) -> list[str]:
         tries.append(ImageOps.grayscale(img).resize((int(w * s), int(h * s)), Image.LANCZOS))
     for t in tries:
         res = zxingcpp.read_barcodes(t, formats=zxingcpp.BarcodeFormat.QRCode, try_rotate=True)
-        texts = [r.text for r in res if r.text]
-        if texts:
-            return texts
+        found = [(r.text, int(getattr(r, "rotation", None) if hasattr(r, "rotation") else getattr(r, "orientation", 0) or 0)) for r in res if r.text]
+        if found:
+            return found
     return []
 
 
@@ -148,7 +153,8 @@ def to_customer(info: dict) -> dict:
 # --------------------------------------------------------------------------- #
 def _images(folder: Path) -> list[Path]:
     return sorted(p for p in folder.iterdir()
-                  if p.is_file() and p.suffix.lower() in IMG_EXTS and p.name.lower() not in GENERATED)
+                  if p.is_file() and p.suffix.lower() in IMG_EXTS and p.name.lower() not in GENERATED
+                  and not p.name.startswith("_"))
 
 
 def combine_for_upload(paths: list[Path], dest: Path) -> None:
@@ -171,27 +177,44 @@ def combine_for_upload(paths: list[Path], dest: Path) -> None:
     dest.write_bytes(buf.getvalue())
 
 
-def read_folder(folder: Path, service: str | None = None, extra: dict | None = None) -> dict:
-    """ఫోల్డర్ లో ఆధార్ ఫోటోలు చదివి customer.json రాస్తుంది. వివరాలు return చేస్తుంది."""
+def read_folder(folder: Path, service: str | None = None, extra: dict | None = None,
+                specs: dict | None = None) -> dict:
+    """ఫోల్డర్ లో ఆధార్ ఫోటోలు చదివి customer.json రాస్తుంది. ఫోటోలు crop చేసి అప్‌లోడ్ కి రెడీ చేస్తుంది.
+
+    specs = {"photo": {"width":.., "height":.., "max_kb":..}, "signature": {...}}  (పోర్టల్ సైజ్)
+    """
+    import image_tools as it
+
+    specs = specs or {}
     imgs = _images(folder)
     photos = [p for p in imgs if p.stem.lower().startswith("photo")]
-    cards = [p for p in imgs if p not in photos]
+    signs = [p for p in imgs if p.stem.lower().startswith(("sign", "signature"))]
+    cards = [p for p in imgs if p not in photos and p not in signs]
     if not cards:
         raise AadhaarReadError("ఆధార్ ఫోటో ఫోల్డర్ లో లేదు")
 
     info = None
+    cropped_cards: list[Image.Image] = []
+    notes: list[str] = []
     for p in cards:
         try:
-            for text in _qr_texts(Image.open(p)):
-                try:
-                    info = parse_qr_text(text)
-                    break
-                except Exception:
-                    continue
+            orig = ImageOps.exif_transpose(Image.open(p)).convert("RGB")
         except Exception:
             continue
-        if info:
+        crop, did_crop = it.crop_document(orig)
+        found = _qr_read(crop) or (_qr_read(orig) if did_crop else [])
+        angle = None
+        for text, ori in found:
+            try:
+                parsed = parse_qr_text(text)
+            except Exception:
+                continue
+            angle = ori
+            info = info or parsed
             break
+        cropped_cards.append(it.upright(crop, -angle if angle else None))
+        if did_crop:
+            notes.append(f"{p.name}: కార్డ్ అంచుల వరకు కట్ చేశాను")
     if not info:
         raise AadhaarReadError(
             "ఆధార్ QR కోడ్ చదవలేకపోయాను. QR ఉన్న వైపు స్పష్టమైన ఫోటో (ఫోకస్, వెలుతురు) పెట్టండి, "
@@ -202,17 +225,58 @@ def read_folder(folder: Path, service: str | None = None, extra: dict | None = N
         data["service"] = service
     if extra:
         data.update({k: v for k, v in extra.items() if v})
+    files = data.setdefault("files", {})
 
-    combine_for_upload(cards, folder / "aadhaar.jpg")
-    if photos:
-        data.setdefault("files", {})["photo"] = photos[0].name
-    elif info.get("_photo_bytes"):
-        try:  # QR లో ఉన్న చిన్న ఫోటో - అసలు ఫోటో లేకపోతే బ్యాకప్
-            Image.open(io.BytesIO(info["_photo_bytes"])).convert("RGB").save(folder / "aadhaar_qr_photo.jpg")
-            data["photo_warning"] = "కస్టమర్ ఫోటో లేదు - ఆధార్ QR లోని చిన్న ఫోటో మాత్రమే ఉంది"
-        except Exception:
-            pass
+    # ఆధార్ అప్‌లోడ్: కట్ చేసిన ముందు + వెనక ఒకే JPG
+    tmp_paths = []
+    for i, im in enumerate(cropped_cards):
+        tp = folder / f"_card_{i}.jpg"
+        im.save(tp, quality=92)
+        tmp_paths.append(tp)
+    try:
+        combine_for_upload(tmp_paths, folder / "aadhaar.jpg")
+    finally:
+        for tp in tmp_paths:
+            tp.unlink(missing_ok=True)
+    files["aadhaar"] = "aadhaar.jpg"
 
+    # కస్టమర్ ఫోటో: ముఖం మధ్యలో పాస్‌పోర్ట్ సైజ్
+    photo_done = False
+    for p in photos:
+        r = it.crop_face(Image.open(p), specs.get("photo"))
+        if r:
+            (folder / "photo_upload.jpg").write_bytes(r[1])
+            notes.append(f"{p.name}: ముఖం మధ్యలో పాస్‌పోర్ట్ సైజ్ ({r[0].width}x{r[0].height}, {len(r[1]) // 1024}KB)")
+            photo_done = True
+            break
+    if not photo_done and photos:  # ముఖం కనిపించలేదు -> సైజ్ మాత్రమే మార్చి
+        spec = {**it.DEFAULT_PHOTO, **(specs.get("photo") or {})}
+        im = ImageOps.fit(ImageOps.exif_transpose(Image.open(photos[0])).convert("RGB"),
+                          (spec["width"], spec["height"]), Image.LANCZOS)
+        (folder / "photo_upload.jpg").write_bytes(it.fit_jpeg(im, spec["max_kb"]))
+        data["photo_warning"] = "కస్టమర్ ఫోటోలో ముఖం గుర్తించలేదు - సైజ్ మాత్రమే మార్చాను, ఒకసారి చూడండి"
+        photo_done = True
+    if not photo_done:  # వేరే ఫోటో లేదు -> ఆధార్ కార్డ్ మీద ఉన్న ఫోటో నుంచి
+        for im in cropped_cards:
+            r = it.crop_face(it.mask_qr(im), specs.get("photo"))
+            if r:
+                (folder / "photo_upload.jpg").write_bytes(r[1])
+                data["photo_warning"] = ("కస్టమర్ ఫోటో లేదు - ఆధార్ కార్డ్ మీద ఫోటో నుంచి కట్ చేశాను "
+                                         "(క్వాలిటీ తక్కువ, పోర్టల్ తిరస్కరించవచ్చు)")
+                photo_done = True
+                break
+    if photo_done:
+        files["photo"] = "photo_upload.jpg"
+    else:
+        data["photo_warning"] = "కస్టమర్ ఫోటో లేదు, ఆధార్ మీద ముఖం కూడా గుర్తించలేదు - photo.jpg వేయండి"
+
+    for p in signs[:1]:
+        _, sdata = it.crop_signature(Image.open(p), specs.get("signature"))
+        (folder / "signature_upload.jpg").write_bytes(sdata)
+        files["signature"] = "signature_upload.jpg"
+        notes.append(f"{p.name}: సంతకం చుట్టూ కట్ చేశాను")
+
+    data["image_notes"] = notes
     (folder / "customer.json").write_text(json.dumps(data, indent=2, ensure_ascii=False), encoding="utf-8")
     return data
 
