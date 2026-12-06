@@ -10,7 +10,17 @@ tho result ni **DigiDocs website** ki pampistundi.
 2. Ee `auto_apply` folder ni PC ki copy cheyyandi.
 3. `install_windows.bat` double-click.
 
-## 2. Daily use
+## 2. Daily use (సులభమైన పద్ధతి)
+`start_shop.bat` double-click → రెండు పనులు మొదలవుతాయి:
+- **ఎంట్రీ ఫారం** (http://localhost:8800, షాప్ Wi-Fi లో ఫోన్ నుంచి కూడా): సర్వీస్ ఎంచుకుని,
+  వివరాలు నింపి, ఫోన్ కెమెరాతో డాక్యుమెంట్ ఫోటోలు అప్‌లోడ్ చేసి **Save**.
+- **ఆటో-అప్లై**: Save అయిన వెంటనే Chrome లో ఫారం నింపడం మొదలు.
+
+ఫోల్డర్లు: `customers/inbox/<service>/<NAME_MOBILE>/` (pan, voter_id, dl, passport, jobs,
+meeseva_caste, meeseva_income, notary, other). ఏ సర్వీస్‌కి రెసిపీ ఇంకా లేకపోతే ఆ కస్టమర్ inbox లో wait చేస్తాడు.
+ప్రతి సర్వీస్‌కి ఏ వివరాలు అడగాలో `services.yaml` లో మార్చుకోవచ్చు.
+
+## 2b. Manual పద్ధతి
 1. `start_watch.bat` double-click → Chrome open avutundi, `customers/inbox` folder ni chustu untundi.
 2. Prati customer ki `customers/inbox/` lo oka folder create cheyyandi (e.g. `RAMU_9876543210`):
    ```

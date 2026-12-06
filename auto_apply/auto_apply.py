@@ -64,7 +64,7 @@ class Customer:
         aadhaar.pdf ...
     """
 
-    def __init__(self, folder: Path):
+    def __init__(self, folder: Path, service_hint: str | None = None):
         self.folder = folder
         self.id = folder.name
         info = folder / "customer.json"
@@ -72,7 +72,7 @@ class Customer:
             raise ValueError(f"{folder.name}: customer.json ledu")
         self.data: dict = json.loads(info.read_text(encoding="utf-8"))
         self.data.setdefault("customer_id", self.id)
-        self.service = self.data.get("service")
+        self.service = self.data.get("service") or service_hint
         if not self.service:
             raise ValueError(f"{folder.name}: customer.json lo 'service' ledu")
 
@@ -216,17 +216,20 @@ def check_success(page, recipe: dict) -> bool:
     return True  # success rule ivvakapothe, anni steps ayyinte success
 
 
-def process_customer(browser, cfg: dict, folder: Path, interactive: bool) -> dict:
+def process_customer(browser, cfg: dict, folder: Path, interactive: bool,
+                     service_hint: str | None = None) -> dict:
     started = dt.datetime.now()
     result = {"customer_id": folder.name, "started_at": started.isoformat(timespec="seconds")}
-    work = cfg["folders"]["processing"] / folder.name
+    sub = service_hint or ""
+    (cfg["folders"]["processing"] / sub).mkdir(parents=True, exist_ok=True)
+    work = cfg["folders"]["processing"] / sub / folder.name
     if work.exists():
         shutil.rmtree(work)
     shutil.move(str(folder), str(work))
     page = None
     context = None
     try:
-        cust = Customer(work)
+        cust = Customer(work, service_hint)
         result["service"] = cust.service
         recipe = load_recipe(cfg, cust.service)
         log(f"▶ [{cust.id}] start: {recipe.get('title', cust.service)}")
@@ -258,7 +261,8 @@ def process_customer(browser, cfg: dict, folder: Path, interactive: bool) -> dic
 
     result["finished_at"] = dt.datetime.now().isoformat(timespec="seconds")
     (work / "result.json").write_text(json.dumps(result, indent=2, ensure_ascii=False), encoding="utf-8")
-    dest_root = cfg["folders"]["done" if result["status"] == "success" else "failed"]
+    dest_root = cfg["folders"]["done" if result["status"] == "success" else "failed"] / sub
+    dest_root.mkdir(parents=True, exist_ok=True)
     dest = dest_root / folder.name
     if dest.exists():
         dest = dest_root / f"{folder.name}_{started:%Y%m%d_%H%M%S}"
@@ -319,14 +323,25 @@ def retry_pending(cfg: dict) -> None:
 # --------------------------------------------------------------------------- #
 # Main
 # --------------------------------------------------------------------------- #
-def ready_folders(inbox: Path, settle_seconds: int) -> list[Path]:
-    """Copy avvutunna folders ni skip cheyyadaniki: konni seconds maarakapothene ready."""
+def _dirs(p: Path) -> list[Path]:
+    return sorted(d for d in p.iterdir() if d.is_dir() and not d.name.startswith((".", "_")))
+
+
+def ready_folders(inbox: Path, settle_seconds: int) -> list[tuple[Path, str | None]]:
+    """inbox/<service>/<customer>/ (leda inbox/<customer>/ with service in customer.json).
+    Copy avvutunna folders ni skip cheyyadaniki: konni seconds maarakapothene ready."""
     now = time.time()
+    candidates: list[tuple[Path, str | None]] = []
+    for d in _dirs(inbox):
+        if (d / "customer.json").exists():
+            candidates.append((d, None))
+        else:  # service folder (pan/, voter_id/, ...)
+            candidates.extend((c, d.name) for c in _dirs(d) if (c / "customer.json").exists())
     out = []
-    for d in sorted(p for p in inbox.iterdir() if p.is_dir() and not p.name.startswith((".", "_"))):
+    for d, service in candidates:
         newest = max([f.stat().st_mtime for f in d.rglob("*")] + [d.stat().st_mtime])
-        if (d / "customer.json").exists() and now - newest >= settle_seconds:
-            out.append(d)
+        if now - newest >= settle_seconds:
+            out.append((d, service))
     return out
 
 
@@ -354,10 +369,13 @@ def main() -> int:
         launch["channel"] = b["channel"]
 
     inbox = cfg["folders"]["inbox"]
+    for svc in cfg.get("service_folders", []):
+        (inbox / svc).mkdir(exist_ok=True)
     settle = int(b.get("settle_seconds", 5))
     poll = int(b.get("poll_seconds", 10))
     log(f"Inbox: {inbox}")
     summary = {"success": 0, "failed": 0}
+    warned: set[Path] = set()
 
     with sync_playwright() as p:
         browser = p.chromium.launch(**launch)
@@ -365,13 +383,20 @@ def main() -> int:
             while True:
                 retry_pending(cfg)
                 folders = ready_folders(inbox, 0 if not args.watch else settle)
-                for folder in folders:
-                    res = process_customer(browser, cfg, folder, interactive=not args.yes)
+                for folder, service in folders:
+                    svc = service or json.loads((folder / "customer.json").read_text(encoding="utf-8")).get("service")
+                    if svc and not (cfg["_recipes_dir"] / f"{svc}.yaml").exists():
+                        if folder not in warned:
+                            log(f"⏸ [{folder.name}] '{svc}' recipe inka ledu - inbox lo wait chestundi")
+                            warned.add(folder)
+                        continue
+                    res = process_customer(browser, cfg, folder, interactive=not args.yes,
+                                           service_hint=service)
                     summary[res["status"]] += 1
                     sync_result(cfg, res)
                 if not args.watch:
                     break
-                if not folders:
+                if not folders or all(f in warned for f, _ in folders):
                     time.sleep(poll)
         except KeyboardInterrupt:
             log("Aapesam (Ctrl+C)")

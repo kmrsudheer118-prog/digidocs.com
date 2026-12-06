@@ -1,0 +1,123 @@
+# ఎంట్రీ ఫారం లో ప్రతి సర్వీస్‌కి ఏ వివరాలు, ఏ డాక్యుమెంట్లు అడగాలి.
+# key = customer.json లో పేరు (రెసిపీ లో {key} గా వాడతాం). files key = ఫోల్డర్ లో ఫైల్ పేరు.
+# గమనిక: పోర్టల్ చూసిన తర్వాత ఈ లిస్ట్ సరిచేస్తాం (ఇది మొదటి డ్రాఫ్ట్).
+
+common: &common
+  - {key: name,        label: "పూర్తి పేరు (Aadhaar లో ఉన్నట్టు)", required: true}
+  - {key: father_name, label: "తండ్రి పేరు", required: true}
+  - {key: dob,         label: "పుట్టిన తేదీ", type: date, required: true}
+  - {key: gender,      label: "లింగం", type: select, options: {M: పురుషుడు, F: స్త్రీ, T: ఇతరులు}, required: true}
+  - {key: mobile,      label: "మొబైల్ (OTP వచ్చేది)", required: true, pattern: "[6-9][0-9]{9}"}
+  - {key: email,       label: "ఈమెయిల్"}
+  - {key: address,     label: "చిరునామా (ఇంటి నం, వీధి, ఊరు)", type: textarea, required: true}
+  - {key: mandal,      label: "మండలం"}
+  - {key: district,    label: "జిల్లా", required: true}
+  - {key: pincode,     label: "పిన్‌కోడ్", required: true, pattern: "[0-9]{6}"}
+
+services:
+  pan:
+    title: "పాన్ కార్డ్ (కొత్తది / కరెక్షన్)"
+    fields:
+      - *common
+      - {key: pan_type, label: "రకం", type: select, options: {new: కొత్త పాన్, correction: కరెక్షన్ / రీప్రింట్}, required: true}
+      - {key: old_pan,  label: "పాత పాన్ నంబర్ (కరెక్షన్ అయితే)"}
+    files:
+      - {key: photo,     label: "ఫోటో", required: true}
+      - {key: signature, label: "సంతకం", required: true}
+      - {key: aadhaar,   label: "ఆధార్ కాపీ", required: true}
+
+  voter_id:
+    title: "ఓటర్ ఐడీ (ఫారం 6 కొత్తది / ఫారం 8 మార్పులు)"
+    fields:
+      - *common
+      - {key: voter_form,    label: "ఫారం", type: select, options: {form6: ఫారం 6 – కొత్త ఓటర్, form8: ఫారం 8 – మార్పు / షిఫ్ట్}, required: true}
+      - {key: relation_type, label: "బంధువు రకం", type: select, options: {father: తండ్రి, mother: తల్లి, husband: భర్త}, required: true}
+      - {key: relation_name, label: "బంధువు పేరు", required: true}
+      - {key: constituency,  label: "అసెంబ్లీ నియోజకవర్గం", required: true}
+      - {key: epic_no,       label: "పాత ఓటర్ ఐడీ నంబర్ (ఫారం 8 అయితే)"}
+    files:
+      - {key: photo,         label: "ఫోటో", required: true}
+      - {key: age_proof,     label: "వయసు ప్రూఫ్ (ఆధార్ / 10వ తరగతి)", required: true}
+      - {key: address_proof, label: "అడ్రస్ ప్రూఫ్", required: true}
+
+  dl:
+    title: "డ్రైవింగ్ లైసెన్స్ (LLR / DL)"
+    fields:
+      - *common
+      - {key: blood_group, label: "బ్లడ్ గ్రూప్"}
+      - {key: vehicle_class, label: "వాహనం", type: select, options: {MCWG: బైక్ (గేర్), LMV: కార్, both: రెండూ}, required: true}
+    files:
+      - {key: photo, label: "ఫోటో", required: true}
+      - {key: signature, label: "సంతకం", required: true}
+      - {key: aadhaar, label: "ఆధార్ కాపీ", required: true}
+
+  passport:
+    title: "పాస్‌పోర్ట్"
+    fields:
+      - *common
+      - {key: mother_name, label: "తల్లి పేరు", required: true}
+      - {key: birth_place, label: "పుట్టిన ఊరు", required: true}
+      - {key: education,   label: "చదువు"}
+      - {key: psk,         label: "కావాల్సిన పాస్‌పోర్ట్ సేవా కేంద్రం"}
+    files:
+      - {key: aadhaar, label: "ఆధార్ కాపీ", required: true}
+      - {key: dob_proof, label: "పుట్టిన తేదీ ప్రూఫ్"}
+
+  jobs:
+    title: "జాబ్ అప్లికేషన్"
+    fields:
+      - *common
+      - {key: notification, label: "జాబ్ నోటిఫికేషన్ / పోస్ట్ పేరు", required: true}
+      - {key: caste,        label: "కులం / కేటగిరీ (OC/BC/SC/ST/EWS)"}
+      - {key: qualification, label: "చదువు (ఉదా: B.Com 2019, 72%)", type: textarea}
+    files:
+      - {key: photo, label: "ఫోటో", required: true}
+      - {key: signature, label: "సంతకం", required: true}
+      - {key: certificates, label: "సర్టిఫికెట్లు (ఒకే PDF)"}
+
+  meeseva_caste:
+    title: "మీసేవ – కుల ధృవీకరణ పత్రం"
+    fields:
+      - *common
+      - {key: caste,     label: "కులం", required: true}
+      - {key: sub_caste, label: "ఉపకులం"}
+      - {key: religion,  label: "మతం"}
+      - {key: purpose,   label: "దేనికోసం (చదువు / ఉద్యోగం ...)"}
+    files:
+      - {key: photo, label: "ఫోటో", required: true}
+      - {key: aadhaar, label: "ఆధార్ కాపీ", required: true}
+      - {key: ration_card, label: "రేషన్ కార్డ్"}
+
+  meeseva_income:
+    title: "మీసేవ – ఆదాయ ధృవీకరణ పత్రం"
+    fields:
+      - *common
+      - {key: annual_income, label: "సంవత్సర ఆదాయం (₹)", required: true, pattern: "[0-9]+"}
+      - {key: occupation,    label: "వృత్తి", required: true}
+      - {key: purpose,       label: "దేనికోసం"}
+    files:
+      - {key: photo, label: "ఫోటో", required: true}
+      - {key: aadhaar, label: "ఆధార్ కాపీ", required: true}
+      - {key: ration_card, label: "రేషన్ కార్డ్"}
+
+  notary:
+    title: "నోటరీ / అఫిడవిట్"
+    fields:
+      - {key: name, label: "పేరు", required: true}
+      - {key: father_name, label: "తండ్రి పేరు", required: true}
+      - {key: mobile, label: "మొబైల్", required: true}
+      - {key: address, label: "చిరునామా", type: textarea, required: true}
+      - {key: affidavit_type, label: "అఫిడవిట్ రకం (పేరు మార్పు, ఆదాయం, ...)", required: true}
+      - {key: details, label: "వివరాలు", type: textarea}
+    files:
+      - {key: aadhaar, label: "ఆధార్ కాపీ"}
+
+  other:
+    title: "ఇతర సర్వీస్"
+    fields:
+      - *common
+      - {key: details, label: "ఏ సర్వీస్ / వివరాలు", type: textarea, required: true}
+    files:
+      - {key: photo, label: "ఫోటో"}
+      - {key: document1, label: "డాక్యుమెంట్ 1"}
+      - {key: document2, label: "డాక్యుమెంట్ 2"}

@@ -3,6 +3,8 @@ folders:
   root: customers          # ee folder lo inbox/ processing/ done/ failed/ untayi
   inbox: inbox             # kotta customer folders ikkada pettandi
 recipes_dir: recipes       # prati website/service ki oka .yaml file
+# inbox lo ee service folders automatic ga create avutayi. Folder peru = recipe peru (recipes/pan.yaml)
+service_folders: [pan, voter_id, dl, passport, jobs, meeseva_caste, meeseva_income, notary, other]
 
 browser:
   headless: false          # false = browser screen meeda kanipistundi (meeru chudochu)
