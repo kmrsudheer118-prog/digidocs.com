@@ -1,0 +1,22 @@
+# Demo recipe - nijamaina portal ki ide format lo kotta file create cheyyali.
+# {name} laantivi customer.json nundi vastayi. {file: photo} ante folder lo photo.jpg/png/pdf.
+title: Demo application form
+steps:
+  - goto: demo/demo_form.html
+  - fill:   {selector: "#name",   value: "{name}"}
+  - fill:   {selector: "#dob",    value: "{dob}"}
+  - fill:   {selector: "#mobile", value: "{mobile}"}
+  - select: {selector: "#gender", value: "{gender}"}
+  - upload: {selector: "#photo",   file: photo}
+  - upload: {selector: "#aadhaar", file: aadhaar}
+  - human:
+      message: "Customer mobile ki vachina OTP ni OTP box lo type cheyyandi (demo: 1234)"
+      until_filled: "#otp"    # OTP box lo 4 digits padagane continue
+      min_length: 4
+      timeout: 600
+  - check: "#agree"
+  - click: "#submit"
+  - wait_for: "#done"
+  - capture: {selector: "#appno", as: application_no}
+success:
+  selector: "#done"

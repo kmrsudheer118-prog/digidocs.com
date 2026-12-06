@@ -1,0 +1,385 @@
+"""
+DigiDocs Auto Apply
+===================
+Customer folder (photo + documents + customer.json) chusi, website lo
+application form ni browser lo automatic ga fill chestundi. Meeru screen
+chustu untaru; OTP / CAPTCHA / final check daggara script aagi meeru
+cheyyamani adugutundi. Success ayyaka result ni DigiDocs website ki pampistundi.
+
+Usage:
+    python auto_apply.py               # inbox lo unna anni customers ni okasari process
+    python auto_apply.py --watch       # inbox folder ni chustu, kotta folder vaste auto start
+    python auto_apply.py --sync        # website ki pampalekapoyina results ni malli pampu
+"""
+from __future__ import annotations
+
+import argparse
+import datetime as dt
+import json
+import os
+import re
+import shutil
+import sys
+import time
+import traceback
+from pathlib import Path
+
+import yaml
+
+BASE = Path(__file__).resolve().parent
+FILE_EXTS = (".jpg", ".jpeg", ".png", ".pdf", ".webp")
+
+
+# --------------------------------------------------------------------------- #
+# Config / folders
+# --------------------------------------------------------------------------- #
+def load_config(path: Path) -> dict:
+    cfg = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
+    folders = cfg.setdefault("folders", {})
+    root = (path.parent / folders.get("root", "customers")).resolve()
+    for name in ("inbox", "processing", "done", "failed"):
+        p = root / folders.get(name, name)
+        p.mkdir(parents=True, exist_ok=True)
+        folders[name] = p
+    cfg.setdefault("browser", {})
+    cfg.setdefault("website", {})
+    cfg["_recipes_dir"] = (path.parent / cfg.get("recipes_dir", "recipes")).resolve()
+    cfg["_pending_sync"] = root / "pending_sync.jsonl"
+    return cfg
+
+
+def log(msg: str) -> None:
+    print(f"[{dt.datetime.now():%H:%M:%S}] {msg}", flush=True)
+
+
+# --------------------------------------------------------------------------- #
+# Customer folder
+# --------------------------------------------------------------------------- #
+class Customer:
+    """One folder = one customer application.
+
+    Folder lo undalsinavi:
+        customer.json   -> {"service": "<recipe name>", "name": "...", ...}
+        photo.jpg       -> files ni peru (stem) tho recipe lo vadatam: {file: photo}
+        aadhaar.pdf ...
+    """
+
+    def __init__(self, folder: Path):
+        self.folder = folder
+        self.id = folder.name
+        info = folder / "customer.json"
+        if not info.exists():
+            raise ValueError(f"{folder.name}: customer.json ledu")
+        self.data: dict = json.loads(info.read_text(encoding="utf-8"))
+        self.data.setdefault("customer_id", self.id)
+        self.service = self.data.get("service")
+        if not self.service:
+            raise ValueError(f"{folder.name}: customer.json lo 'service' ledu")
+
+    def file(self, key: str) -> Path:
+        # customer.json lo "files": {"photo": "my pic.jpg"} ani explicit ga ichhina
+        explicit = (self.data.get("files") or {}).get(key)
+        if explicit:
+            p = self.folder / explicit
+            if p.exists():
+                return p
+        for p in sorted(self.folder.iterdir()):
+            if p.is_file() and p.stem.lower() == key.lower() and p.suffix.lower() in FILE_EXTS:
+                return p
+        raise FileNotFoundError(f"{self.id}: '{key}' file folder lo dorakaledu")
+
+    def fmt(self, value):
+        """'{name}' laanti placeholders ni customer data tho replace chestundi."""
+        if not isinstance(value, str):
+            return value
+
+        def repl(m):
+            key = m.group(1)
+            cur = self.data
+            for part in key.split("."):
+                if isinstance(cur, dict) and part in cur:
+                    cur = cur[part]
+                else:
+                    raise KeyError(f"{self.id}: customer.json lo '{key}' ledu")
+            return str(cur)
+
+        return re.sub(r"\{([\w.]+)\}", repl, value)
+
+
+# --------------------------------------------------------------------------- #
+# Recipe runner (one YAML file per website / service)
+# --------------------------------------------------------------------------- #
+def load_recipe(cfg: dict, service: str) -> dict:
+    path = cfg["_recipes_dir"] / f"{service}.yaml"
+    if not path.exists():
+        raise FileNotFoundError(f"Recipe ledu: {path.name} (recipes/ folder lo create cheyyandi)")
+    return yaml.safe_load(path.read_text(encoding="utf-8"))
+
+
+def human_step(page, cust: Customer, spec, interactive: bool) -> None:
+    """OTP / CAPTCHA / payment laantivi meeru cheyyali. Script wait chestundi."""
+    if isinstance(spec, str):
+        spec = {"message": spec}
+    msg = cust.fmt(spec.get("message", "Browser lo mee step complete cheyyandi"))
+    until = spec.get("until")
+    until_filled = spec.get("until_filled")
+    timeout = int(spec.get("timeout", 600)) * 1000
+    print("\a", end="")  # beep
+    log(f"👉 [{cust.id}] MEERU CHEYYANDI: {msg}")
+    if until_filled:
+        log(f"   ('{until_filled}' box lo type cheyyagane automatic ga continue avutundi)")
+        page.wait_for_function(
+            "([s, n]) => { const e = document.querySelector(s); return e && e.value.trim().length >= n; }",
+            arg=[until_filled, int(spec.get("min_length", 1))], timeout=timeout)
+        page.wait_for_timeout(int(spec.get("after_seconds", 2)) * 1000)
+    elif until:
+        log(f"   (page lo '{until}' kanipinchagane automatic ga continue avutundi)")
+        page.wait_for_selector(until, timeout=timeout, state="visible")
+    elif interactive:
+        input("   Ayyaka ikkada Enter press cheyyandi... ")
+    else:
+        raise RuntimeError("Human step ki 'until' selector ivvali (non-interactive mode)")
+
+
+def run_steps(page, cust: Customer, steps: list, captured: dict, interactive: bool, slow_ms: int):
+    for i, step in enumerate(steps, 1):
+        (action, arg), = step.items()
+        desc = f"step {i}: {action}"
+        if action == "goto":
+            url = cust.fmt(arg)
+            if not re.match(r"^[a-z]+://", url):  # local file (testing kosam)
+                url = (BASE / url).resolve().as_uri()
+            page.goto(url, wait_until="domcontentloaded")
+        elif action == "fill":
+            page.fill(arg["selector"], cust.fmt(arg["value"]))
+        elif action == "type":  # key-by-key (kondaru sites fill ni accept cheyyavu)
+            page.click(arg["selector"])
+            page.keyboard.type(cust.fmt(arg["value"]), delay=40)
+        elif action == "select":
+            sel = arg["selector"]
+            val = cust.fmt(arg.get("value") or "")
+            label = cust.fmt(arg.get("label") or "")
+            page.select_option(sel, label=label) if label else page.select_option(sel, value=val)
+        elif action == "check":
+            page.check(arg if isinstance(arg, str) else arg["selector"])
+        elif action == "radio":
+            page.check(cust.fmt(arg))
+        elif action == "upload":
+            f = cust.file(arg["file"])
+            page.set_input_files(arg["selector"], str(f))
+            desc += f" ({f.name})"
+        elif action == "click":
+            page.click(cust.fmt(arg if isinstance(arg, str) else arg["selector"]))
+        elif action == "press":
+            page.keyboard.press(arg)
+        elif action == "wait_for":
+            spec = {"selector": arg} if isinstance(arg, str) else arg
+            page.wait_for_selector(spec["selector"], timeout=int(spec.get("timeout", 30)) * 1000)
+        elif action == "wait":
+            page.wait_for_timeout(int(float(arg) * 1000))
+        elif action == "human":
+            human_step(page, cust, arg, interactive)
+        elif action == "capture":
+            text = page.inner_text(arg["selector"]).strip()
+            if arg.get("regex"):
+                m = re.search(arg["regex"], text)
+                text = m.group(1) if m and m.groups() else (m.group(0) if m else text)
+            captured[arg["as"]] = text
+            desc += f" -> {arg['as']} = {text}"
+        elif action == "if_visible":  # optional popups (e.g. "Close" button)
+            loc = page.locator(arg["selector"])
+            if loc.count() and loc.first.is_visible():
+                run_steps(page, cust, arg["then"], captured, interactive, slow_ms)
+        else:
+            raise ValueError(f"Teliyani step: {action}")
+        log(f"   [{cust.id}] ✓ {desc}")
+        if slow_ms:
+            page.wait_for_timeout(slow_ms)
+
+
+def check_success(page, recipe: dict) -> bool:
+    succ = recipe.get("success") or {}
+    if "selector" in succ:
+        try:
+            page.wait_for_selector(succ["selector"], timeout=int(succ.get("timeout", 30)) * 1000)
+            return True
+        except Exception:
+            return False
+    if "text" in succ:
+        try:
+            page.get_by_text(succ["text"]).first.wait_for(timeout=int(succ.get("timeout", 30)) * 1000)
+            return True
+        except Exception:
+            return False
+    if "url_contains" in succ:
+        return succ["url_contains"] in page.url
+    return True  # success rule ivvakapothe, anni steps ayyinte success
+
+
+def process_customer(browser, cfg: dict, folder: Path, interactive: bool) -> dict:
+    started = dt.datetime.now()
+    result = {"customer_id": folder.name, "started_at": started.isoformat(timespec="seconds")}
+    work = cfg["folders"]["processing"] / folder.name
+    if work.exists():
+        shutil.rmtree(work)
+    shutil.move(str(folder), str(work))
+    page = None
+    context = None
+    try:
+        cust = Customer(work)
+        result["service"] = cust.service
+        recipe = load_recipe(cfg, cust.service)
+        log(f"▶ [{cust.id}] start: {recipe.get('title', cust.service)}")
+        context = browser.new_context(accept_downloads=True)
+        page = context.new_page()
+        page.set_default_timeout(int(cfg["browser"].get("step_timeout", 30)) * 1000)
+        captured: dict = {}
+        run_steps(page, cust, recipe["steps"], captured, interactive,
+                  int(cfg["browser"].get("slow_ms", 300)))
+        ok = check_success(page, recipe)
+        page.screenshot(path=str(work / "result.png"), full_page=True)
+        result.update(status="success" if ok else "failed", captured=captured,
+                      data={k: v for k, v in cust.data.items() if k != "files"})
+        if not ok:
+            result["error"] = "Success message page lo kanipinchaledu"
+    except Exception as e:  # noqa: BLE001
+        result.update(status="failed", error=str(e))
+        log(f"✗ [{folder.name}] error: {e}")
+        if os.environ.get("AUTO_APPLY_DEBUG"):
+            traceback.print_exc()
+        if page is not None:
+            try:
+                page.screenshot(path=str(work / "error.png"), full_page=True)
+            except Exception:
+                pass
+    finally:
+        if context is not None:
+            context.close()
+
+    result["finished_at"] = dt.datetime.now().isoformat(timespec="seconds")
+    (work / "result.json").write_text(json.dumps(result, indent=2, ensure_ascii=False), encoding="utf-8")
+    dest_root = cfg["folders"]["done" if result["status"] == "success" else "failed"]
+    dest = dest_root / folder.name
+    if dest.exists():
+        dest = dest_root / f"{folder.name}_{started:%Y%m%d_%H%M%S}"
+    shutil.move(str(work), str(dest))
+    icon = "✅" if result["status"] == "success" else "❌"
+    log(f"{icon} [{folder.name}] {result['status']} -> {dest}")
+    return result
+
+
+# --------------------------------------------------------------------------- #
+# Website sync (DigiDocs website ki result pampadam)
+# --------------------------------------------------------------------------- #
+def push_to_website(cfg: dict, result: dict) -> bool:
+    web = cfg["website"]
+    if not web.get("enabled"):
+        return False
+    url = web.get("webhook_url")
+    if not url:
+        log("   website.webhook_url config lo ledu")
+        return False
+    import requests
+
+    headers = {"Content-Type": "application/json"}
+    key = os.environ.get(web.get("api_key_env", "DIGIDOCS_API_KEY"))
+    if key:
+        headers["Authorization"] = f"Bearer {key}"
+    try:
+        r = requests.post(url, json=result, headers=headers, timeout=20)
+        r.raise_for_status()
+        log(f"   🌐 website ki pampanu ({r.status_code})")
+        return True
+    except Exception as e:  # noqa: BLE001
+        log(f"   🌐 website ki pampaledu, taruvata retry: {e}")
+        return False
+
+
+def sync_result(cfg: dict, result: dict) -> None:
+    web = cfg["website"]
+    if not web.get("enabled"):
+        return
+    if result["status"] != "success" and not web.get("send_failed"):
+        return
+    if not push_to_website(cfg, result):
+        with cfg["_pending_sync"].open("a", encoding="utf-8") as f:
+            f.write(json.dumps(result, ensure_ascii=False) + "\n")
+
+
+def retry_pending(cfg: dict) -> None:
+    path: Path = cfg["_pending_sync"]
+    if not path.exists() or not cfg["website"].get("enabled"):
+        return
+    lines = [l for l in path.read_text(encoding="utf-8").splitlines() if l.strip()]
+    left = [l for l in lines if not push_to_website(cfg, json.loads(l))]
+    path.write_text("".join(l + "\n" for l in left), encoding="utf-8")
+    log(f"Pending sync: {len(lines) - len(left)} pampanu, {len(left)} migilayi")
+
+
+# --------------------------------------------------------------------------- #
+# Main
+# --------------------------------------------------------------------------- #
+def ready_folders(inbox: Path, settle_seconds: int) -> list[Path]:
+    """Copy avvutunna folders ni skip cheyyadaniki: konni seconds maarakapothene ready."""
+    now = time.time()
+    out = []
+    for d in sorted(p for p in inbox.iterdir() if p.is_dir() and not p.name.startswith((".", "_"))):
+        newest = max([f.stat().st_mtime for f in d.rglob("*")] + [d.stat().st_mtime])
+        if (d / "customer.json").exists() and now - newest >= settle_seconds:
+            out.append(d)
+    return out
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser(description="DigiDocs auto application filler")
+    ap.add_argument("--config", default=str(BASE / "config.yaml"))
+    ap.add_argument("--watch", action="store_true", help="inbox ni chustu undu")
+    ap.add_argument("--sync", action="store_true", help="pending website sync matrame")
+    ap.add_argument("--headless", action="store_true", help="browser chupinchakunda (testing)")
+    ap.add_argument("--yes", action="store_true", help="Enter adagakunda (non-interactive)")
+    args = ap.parse_args()
+
+    cfg = load_config(Path(args.config))
+    if args.sync:
+        retry_pending(cfg)
+        return 0
+
+    from playwright.sync_api import sync_playwright
+
+    b = cfg["browser"]
+    launch = {"headless": args.headless or bool(b.get("headless", False))}
+    if b.get("executable_path"):
+        launch["executable_path"] = b["executable_path"]
+    if b.get("channel"):  # e.g. "chrome" or "msedge" -> PC lo unna browser
+        launch["channel"] = b["channel"]
+
+    inbox = cfg["folders"]["inbox"]
+    settle = int(b.get("settle_seconds", 5))
+    poll = int(b.get("poll_seconds", 10))
+    log(f"Inbox: {inbox}")
+    summary = {"success": 0, "failed": 0}
+
+    with sync_playwright() as p:
+        browser = p.chromium.launch(**launch)
+        try:
+            while True:
+                retry_pending(cfg)
+                folders = ready_folders(inbox, 0 if not args.watch else settle)
+                for folder in folders:
+                    res = process_customer(browser, cfg, folder, interactive=not args.yes)
+                    summary[res["status"]] += 1
+                    sync_result(cfg, res)
+                if not args.watch:
+                    break
+                if not folders:
+                    time.sleep(poll)
+        except KeyboardInterrupt:
+            log("Aapesam (Ctrl+C)")
+        finally:
+            browser.close()
+    log(f"Ayyindi: {summary['success']} success, {summary['failed']} failed")
+    return 0 if summary["failed"] == 0 else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())

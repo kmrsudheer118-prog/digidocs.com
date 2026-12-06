@@ -1,0 +1,19 @@
+# DigiDocs Auto Apply settings
+folders:
+  root: customers          # ee folder lo inbox/ processing/ done/ failed/ untayi
+  inbox: inbox             # kotta customer folders ikkada pettandi
+recipes_dir: recipes       # prati website/service ki oka .yaml file
+
+browser:
+  headless: false          # false = browser screen meeda kanipistundi (meeru chudochu)
+  channel: chrome          # PC lo unna Google Chrome vadutundi. Edge kavali ante: msedge. Teesesthe Playwright chromium.
+  slow_ms: 400             # prati step madhya gap (milliseconds) - chudadaniki easy
+  step_timeout: 30         # oka step ki max seconds
+  poll_seconds: 10         # --watch mode lo inbox ni enni seconds ki okasari chudali
+  settle_seconds: 5        # folder copy ayyi intha sepu maarakapothene start
+
+website:
+  enabled: false           # website ready ayyaka true cheyyandi
+  webhook_url: https://digidocs.com/api/applications   # mana website API (inka build cheyyali)
+  api_key_env: DIGIDOCS_API_KEY   # key ni ee environment variable lo pettandi, ikkada kaadu
+  send_failed: false       # failed applications kuda pampala?

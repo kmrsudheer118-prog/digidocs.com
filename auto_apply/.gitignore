@@ -1,0 +1,4 @@
+# Customer photos / Aadhaar / documents NEVER go to GitHub
+customers/
+__pycache__/
+*.pyc

@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>Demo Application Portal</title>
+<style>body{font-family:sans-serif;max-width:520px;margin:30px auto}label{display:block;margin-top:10px}#done{display:none;color:green}</style></head>
+<body>
+<h2>Demo Application Form</h2>
+<form id="f">
+  <label>Full name <input id="name" required></label>
+  <label>Date of birth <input id="dob" type="date" required></label>
+  <label>Mobile <input id="mobile" required></label>
+  <label>Gender <select id="gender"><option value="">--</option><option value="M">Male</option><option value="F">Female</option></select></label>
+  <label>Photo <input id="photo" type="file" required></label>
+  <label>Aadhaar copy <input id="aadhaar" type="file" required></label>
+  <label>OTP <input id="otp"> <small>(demo OTP: 1234)</small></label>
+  <label><input id="agree" type="checkbox" required> I agree</label>
+  <button id="submit" type="submit">Submit</button>
+</form>
+<div id="done"><h3>Application submitted successfully</h3>Application No: <b id="appno"></b></div>
+<script>
+document.getElementById('f').onsubmit = e => {
+  e.preventDefault();
+  if (document.getElementById('otp').value !== '1234') { alert('Wrong OTP'); return; }
+  document.getElementById('f').style.display='none';
+  document.getElementById('appno').textContent = 'APP' + Date.now().toString().slice(-8);
+  document.getElementById('done').style.display='block';
+};
+</script>
+</body></html>
