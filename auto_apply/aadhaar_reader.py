@@ -143,6 +143,20 @@ def _split_names(name: str, rel_name: str) -> dict:
     return {"first_name": f, "last_name": l, "relation_first_name": rf, "relation_last_name": rl}
 
 
+MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August",
+          "September", "October", "November", "December"]
+
+
+def _dob_parts(dob_iso: str) -> dict:
+    """'2005-02-21' -> నెల / సంవత్సరం (ఉంటున్నది ఎప్పటి నుంచి = పుట్టిన నెల, సంవత్సరం)."""
+    m = re.match(r"(\d{4})-(\d{2})-(\d{2})", dob_iso or "")
+    if not m:
+        return {}
+    y, mo = m.group(1), int(m.group(2))
+    return {"dob_year": y, "dob_month": f"{mo:02d}", "dob_month_num": str(mo),
+            "dob_month_name": MONTHS[mo - 1], "dob_mm_yyyy": f"{mo:02d}/{y}", "dob_mm_yyyy_dash": f"{mo:02d}-{y}"}
+
+
 def to_customer(info: dict) -> dict:
     dob = info.get("dob", "")
     m = re.match(r"(\d{2})[-/](\d{2})[-/](\d{4})", dob)
@@ -174,6 +188,8 @@ def to_customer(info: dict) -> dict:
         "source": f"aadhaar_qr_{info.get('qr_version', '')}",
         **_split_names(info.get("name", ""), rel_name),
         "gender_text": {"M": "Male", "F": "Female", "T": "Third Gender"}.get(g, ""),
+        **_dob_parts(dob_iso),
+        "place": info.get("vtc") or info.get("location") or info.get("sub_district") or info.get("district", ""),
         "relation_text": {"father": "Father", "husband": "Husband", "mother": "Mother"}.get(rel_type, ""),
     }
 

@@ -168,7 +168,8 @@ def human_step(page, cust: Customer, spec, interactive: bool) -> None:
 # Assist mode: page lo ye form unna, box pakkana unna label chadivi fill chestundi
 # --------------------------------------------------------------------------- #
 _FIND_JS = r"""
-([labelRe, notRe, kinds, secRe]) => {
+([labelRe, notRe, kinds, secRe, optRe]) => {
+  const ore = optRe ? new RegExp(optRe, 'i') : null;
   const re = new RegExp(labelRe, 'i');
   const nre = notRe ? new RegExp(notRe, 'i') : null;
   const sre = secRe ? new RegExp(secRe, 'i') : null;
@@ -201,7 +202,12 @@ _FIND_JS = r"""
   };
   const els = [...document.querySelectorAll(kinds)].filter(e =>
       !e.dataset.ddDone && !e.disabled && !e.readOnly && (e.type === 'file' || vis(e)) &&
-      (!sre || sre.test(section(e))));
+      (!sre || sre.test(section(e))) &&
+      (!ore || (e.tagName === 'SELECT' && e.selectedIndex <= 0 && [...e.options].some(o => ore.test(o.text)))));
+  if (ore) {   // లేబుల్ ఏదైనా: ఈ సెక్షన్ లో ఆ ఆప్షన్ ఉన్న ఖాళీ select
+    for (const e of els) { const id = 'dd' + Math.random().toString(36).slice(2); e.dataset.ddId = id; return id; }
+    return null;
+  }
   for (const pass of [own, near]) {          // ముందు బాక్స్ సొంత label, తర్వాత పక్కన ఉన్న text
     for (const e of els) {
       const t = pass(e);
@@ -252,6 +258,15 @@ def _fill_one(page, cust: Customer, f: dict) -> str | None:
     value = cust.fmt(f.get("value", ""), strict=False) if "value" in f else None
     if value in ("", "?") and "file" not in f:
         return None
+    if f.get("kind") == "select_has_option":   # ఉదా: సెక్షన్ లో "Aadhaar" ఆప్షన్ ఉన్న select ఏదైనా
+        el_id = page.evaluate(_FIND_JS, [".", None, "select", f.get("section"), re.escape(value)])
+        if not el_id:
+            return None
+        loc = page.locator(f'[data-dd-id="{el_id}"]')
+        idx = loc.evaluate("(e, v) => [...e.options].findIndex(o => o.text.toLowerCase().includes(v.toLowerCase()))", value)
+        loc.select_option(index=idx)
+        loc.evaluate("e => e.dataset.ddDone = '1'")
+        return f"{f.get('name', 'select')} = {value}"
     labels = f["labels"] if isinstance(f["labels"], str) else "|".join(f["labels"])
     nots = f.get("not")
     nots = nots if (nots is None or isinstance(nots, str)) else "|".join(nots)
@@ -259,7 +274,11 @@ def _fill_one(page, cust: Customer, f: dict) -> str | None:
         hit = page.evaluate(_RADIO_JS, [labels, f"^\\s*{re.escape(value)}", f.get("section")])
         return f"{f.get('name', labels)} = {hit}" if hit else None
     kinds = "input[type=file]" if "file" in f else "input:not([type=hidden]):not([type=file]):not([type=radio]):not([type=checkbox]):not([type=submit]):not([type=button]), textarea, select"
-    el_id = page.evaluate(_FIND_JS, [labels, nots, kinds, f.get("section")])
+    if f.get("only") == "select":
+        kinds = "select"
+    elif f.get("only") == "input":
+        kinds = "input:not([type=hidden]):not([type=file]):not([type=radio]):not([type=checkbox]):not([type=submit]):not([type=button]), textarea"
+    el_id = page.evaluate(_FIND_JS, [labels, nots, kinds, f.get("section"), None])
     if not el_id:
         return None
     loc = page.locator(f'[data-dd-id="{el_id}"]')
@@ -272,10 +291,12 @@ def _fill_one(page, cust: Customer, f: dict) -> str | None:
             return f"{f.get('name', labels)} <- {path.name}"
         tag = loc.evaluate("e => e.tagName")
         if tag == "SELECT":
-            idx = loc.evaluate("""(e, v) => { v = v.toLowerCase();
-                const o = [...e.options].findIndex(o => o.value && (o.text.trim().toLowerCase() === v ||
-                          o.text.toLowerCase().includes(v) || v.includes(o.text.trim().toLowerCase()) && o.text.trim().length > 2));
-                return o; }""", value)
+            alts = [value] + [cust.fmt(v, strict=False) for v in f.get("alt_values", [])]
+            idx = loc.evaluate("""(e, vs) => { for (let v of vs) { v = (v || '').toLowerCase(); if (!v || v === '?') continue;
+                let o = [...e.options].findIndex(o => o.value !== '' && o.text.trim().toLowerCase() === v);
+                if (o < 0) o = [...e.options].findIndex(o => o.value !== '' && (o.text.toLowerCase().includes(v) ||
+                          v.includes(o.text.trim().toLowerCase()) && o.text.trim().length > 2));
+                if (o >= 0) return o; } return -1; }""", alts)
             if idx is None or idx < 0:
                 # లిస్ట్ ఇంకా లోడ్ అవుతోంది కావచ్చు (రాష్ట్రం ఎంచుకున్నాక జిల్లాలు వస్తాయి) -> ~15 సెకన్లు మళ్ళీ ప్రయత్నం
                 tries = loc.evaluate("e => (e.dataset.ddTries = (+e.dataset.ddTries || 0) + 1)")
@@ -531,9 +552,23 @@ def newest_mtime(d: Path) -> float:
                + [d.stat().st_mtime])
 
 
+def mobile_from_name(name: str) -> str:
+    """ఫోల్డర్ పేరు 'akhila_9876543210' -> '9876543210' (లేకపోతే '')."""
+    m = re.search(r"(?<!\d)(?:\+?91[-_ ]?)?([6-9]\d{9})(?!\d)", name)
+    return m.group(1) if m else ""
+
+
 def prepare_folder(folder: Path, service: str | None, cfg: dict | None = None) -> None:
-    """customer.json lekapothe aadhaar photos nundi automatic ga tayaru chestundi."""
-    if (folder / "customer.json").exists():
+    """customer.json lekapothe aadhaar photos nundi automatic ga tayaru chestundi.
+    ఫోల్డర్ పేరులో మొబైల్ నంబర్ ఉంటే (NAME_9876543210) అది కూడా."""
+    mobile = mobile_from_name(folder.name)
+    info = folder / "customer.json"
+    if info.exists():
+        if mobile:
+            d = json.loads(info.read_text(encoding="utf-8"))
+            if not d.get("mobile"):
+                d["mobile"] = mobile
+                info.write_text(json.dumps(d, indent=2, ensure_ascii=False), encoding="utf-8")
         return
     import aadhaar_reader
     from aadhaar_reader import read_folder
@@ -542,9 +577,9 @@ def prepare_folder(folder: Path, service: str | None, cfg: dict | None = None) -
 
     allspecs = (cfg or {}).get("image_specs") or {}
     specs = {**(allspecs.get("default") or {}), **(allspecs.get(service or "") or {})}
-    data = read_folder(folder, service, specs=specs)
+    data = read_folder(folder, service, extra={"mobile": mobile}, specs=specs)
     log(f"🪪 [{folder.name}] Aadhaar QR nundi chadivanu: {data.get('name')}, {data.get('dob_dmy')}, "
-        f"{data.get('district')}")
+        f"{data.get('district')}" + (f", mobile {mobile}" if mobile else " (folder perulo mobile ledu)"))
     for note in data.get("image_notes", []):
         log(f"   ✂ {note}")
     if data.get("photo_warning"):

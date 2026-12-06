@@ -19,6 +19,8 @@ steps:
       success_text: "reference\\s*(no|number|id)|successfully\\s+submitted|application\\s+has\\s+been\\s+submitted"
       timeout: 2400
       fields:
+        # లాగిన్ పేజీ: మొబైల్ (ఫోల్డర్ పేరు NAME_9876543210 నుంచి). CAPTCHA / OTP మీరు.
+        - {name: Login mobile, section: "^$", labels: "mobile|phone", not: "otp|captcha", value: "{mobile}", only: input}
         # A. రాష్ట్రం / జిల్లా (నియోజకవర్గం మీరు ఎంచుకోండి)
         - {name: State, section: "^A\\.", labels: "state", value: "{state}"}
         - {name: District, section: "^A\\.", labels: "district", value: "{district}"}
@@ -29,12 +31,18 @@ steps:
         - {name: Relative type, section: "^C\\.|relative", labels: "relative", value: "{relation_text}", kind: radio}
         - {name: Relative name, section: "^C\\.|relative", labels: "name", not: "surname", value: "{relation_first_name}"}
         - {name: Relative surname, section: "^C\\.|relative", labels: "surname", value: "{relation_last_name}"}
+        # D. కాంటాక్ట్: Self + మొబైల్
+        - {name: Mobile self, section: "^D\\.|contact", labels: "mobile|contact", value: "Self", kind: radio}
+        - {name: Mobile, section: "^D\\.|contact", labels: "mobile", not: "otp", value: "{mobile}", only: input}
+        # E. ఆధార్ నంబర్: మీరు (బాట్ పూర్తి నంబర్ సేవ్ చేయదు)
+        # I. Disability: బాట్ ముట్టదు
         # F. లింగం
         - {name: Gender, section: "^F\\.|gender", labels: "gender|^F\\.", value: "{gender_text}", kind: radio}
         - {name: Gender, section: "^F\\.|gender", labels: "gender", value: "{gender_text}"}
         # G. పుట్టిన తేదీ + ప్రూఫ్
         - {name: DOB, section: "^G\\.|birth", labels: "date of birth|dob|dd.mm.yyyy|date", not: "document|proof", value: "{dob_dmy}"}
-        - {name: DOB proof type, section: "^G\\.|birth", labels: "document|proof", value: "Aadhaar"}
+        - {name: DOB proof type, section: "^G\\.|birth", labels: "document|proof", value: "Aadhaar", only: select}
+        - {name: DOB proof type (any), section: "^G\\.|birth", value: "Aadhaar", kind: select_has_option}
         # H. ప్రస్తుత అడ్రస్ + ప్రూఫ్
         - {name: House no, section: "^H\\.|address", labels: "house|building|apartment|door", value: "{house}"}
         - {name: Street, section: "^H\\.|address", labels: "street|area|locality|road", value: "{street}"}
@@ -44,9 +52,15 @@ steps:
         - {name: Mandal, section: "^H\\.|address", labels: "tehsil|taluk|taluqa|mandal", value: "{mandal}"}
         - {name: Address state, section: "^H\\.|address", labels: "state", value: "{state}"}
         - {name: Address district, section: "^H\\.|address", labels: "district", value: "{district}"}
-        - {name: Address proof type, section: "^H\\.|address", labels: "document|proof", value: "Aadhaar"}
+        - {name: Address proof type, section: "^H\\.|address", labels: "document|proof", value: "Aadhaar", only: select}
+        - {name: Address proof type (any), section: "^H\\.|address", value: "Aadhaar", kind: select_has_option}
         # K. డిక్లరేషన్
-        - {name: Declaration village, section: "^K\\.|declaration", labels: "village|town|place", value: "{village}"}
+        - {name: Declaration village, section: "^K\\.|declaration", labels: "village|town|city", not: "place", value: "{village}"}
+        - {name: Place, section: "^K\\.|declaration", labels: "place", value: "{place}"}
+        # "ఎప్పటి నుంచి ఉంటున్నారు" = పుట్టిన నెల + సంవత్సరం
+        - {name: Resident since month, section: "^[HK]\\.|address|declaration", value: "{dob_month_name}", kind: select_has_option}
+        - {name: Resident since year, section: "^[HK]\\.|address|declaration", value: "{dob_year}", kind: select_has_option}
+        - {name: Resident since, section: "^[HK]\\.|address|declaration", labels: "since|resid", value: "{dob_mm_yyyy}", only: input}
         - {name: Declaration state, section: "^K\\.|declaration", labels: "state", value: "{state}"}
         - {name: Declaration district, section: "^K\\.|declaration", labels: "district", value: "{district}"}
       uploads:
