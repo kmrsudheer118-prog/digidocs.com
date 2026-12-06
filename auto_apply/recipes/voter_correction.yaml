@@ -5,7 +5,7 @@
 #   2. బాట్ ఆధార్ చదివి, ఫోటోలు crop చేసి, Chrome లో పోర్టల్ ఓపెన్ చేస్తుంది
 #   3. మీరు: కస్టమర్ మొబైల్ + CAPTCHA + OTP తో లాగిన్ -> "Fill Form 8", EPIC నంబర్, ఏమి మార్చాలో ఎంచుకోవడం
 #   4. బాట్: సెక్షన్ (A..L) చూసి సరైన బాక్సులు నింపుతుంది, ఫోటో/ఆధార్ అప్‌లోడ్
-#   5. మీరు: ప్రతి సెక్షన్ చెక్ చేసి Next, ఫోటో విండోలో Save, నియోజకవర్గం, ఆధార్ నంబర్, మొబైల్,
+#   5. మీరు: నియోజకవర్గం, ఫోటో విండోలో Save, ప్రతి సెక్షన్ చెక్ (Next బాట్ నొక్కుతుంది),
 #            చివర Preview and Submit + OTP
 #   6. Reference number కనిపించగానే బాట్ సేవ్ చేసి ఫోల్డర్ done\ కి పంపుతుంది
 #
@@ -15,9 +15,10 @@ title: "ఓటర్ ఐడీ కరెక్షన్ – ఫారం 8 (అ�
 steps:
   - goto: https://voters.eci.gov.in/
   - assist:
-      message: "కస్టమర్ {name} – మొబైల్ + CAPTCHA + OTP తో లాగిన్ అయ్యి 'Fill Form 8' నొక్కండి, EPIC నంబర్ ఎంటర్ చేసి ఏమి మార్చాలో ఎంచుకోండి. కొత్త వివరాలు నేను నింపుతాను; మీరు ప్రతి సెక్షన్ చెక్ చేసి Next నొక్కండి"
+      message: "కస్టమర్ {name} – మొబైల్ + CAPTCHA + OTP తో లాగిన్ అయ్యి 'Fill Form 8' నొక్కండి, EPIC నంబర్ ఎంటర్ చేసి ఏమి మార్చాలో ఎంచుకోండి. బాక్సులు నేను నింపి Next నొక్కుతాను; మీరు నియోజకవర్గం ఎంచుకుని, చెక్ చేసి చివర Preview and Submit"
       success_text: "reference\\s*(no|number|id)|successfully\\s+submitted|application\\s+has\\s+been\\s+submitted"
       timeout: 2400
+      auto_next: true      # సెక్షన్ బాక్సులు నిండితే Next బాట్ నొక్కుతుంది (Preview / Submit మీరే)
       fields:
         - {name: EPIC no, labels: "epic|voter id (card )?(no|number)", value: "{epic_no}"}
         # గమనిక: ఫారం 8 సెక్షన్ అక్షరాలు ఫారం 6 కి వేరుగా ఉండొచ్చు - మొదటి కస్టమర్ తర్వాత సరిచేద్దాం
@@ -34,15 +35,19 @@ steps:
         - {name: Relative name, section: "^C\\.|relative", labels: "name", not: "surname", value: "{relation_first_name}"}
         - {name: Relative surname, section: "^C\\.|relative", labels: "surname", value: "{relation_last_name}"}
         # D. కాంటాక్ట్: Self + మొబైల్
-        - {name: Mobile self, section: "^D\\.|contact", labels: "mobile|contact", value: "Self", kind: radio}
+        - {name: Mobile self, section: "^D\\.|contact", labels: "mobile", value: "Self", kind: checkbox}
+        - {name: Mobile self (radio), section: "^D\\.|contact", labels: "mobile", value: "Self", kind: radio}
         - {name: Mobile, section: "^D\\.|contact", labels: "mobile", not: "otp", value: "{mobile}", only: input}
-        # E. ఆధార్ నంబర్: మీరు (బాట్ పూర్తి నంబర్ సేవ్ చేయదు)
+        # E. ఆధార్ నంబర్: కార్డ్ ఫోటో నుంచి (OCR + చెక్‌సమ్). చదవలేకపోతే మీరు టైప్ చేయండి
+        - {name: Aadhaar tick, section: "^E\\.|aadhaar", labels: "aadhaar", value: "Aadhaar Number", kind: checkbox}
+        - {name: Aadhaar number, section: "^E\\.|aadhaar", labels: "aadhaar", not: "not able|don.t have", value: "{aadhaar_no}", only: input}
         # I. Disability: బాట్ ముట్టదు
         # F. లింగం
         - {name: Gender, section: "^F\\.|gender", labels: "gender|^F\\.", value: "{gender_text}", kind: radio}
         - {name: Gender, section: "^F\\.|gender", labels: "gender", value: "{gender_text}"}
         # G. పుట్టిన తేదీ + ప్రూఫ్
         - {name: DOB, section: "^G\\.|birth", labels: "date of birth|dob|dd.mm.yyyy|date", not: "document|proof", value: "{dob_dmy}"}
+        - {name: DOB proof radio, section: "^G\\.|birth", labels: "proof|document", value: "Document for Proof", kind: radio}
         - {name: DOB proof type, section: "^G\\.|birth", labels: "document|proof", value: "Aadhaar", only: select}
         - {name: DOB proof type (any), section: "^G\\.|birth", value: "Aadhaar", kind: select_has_option}
         # H. ప్రస్తుత అడ్రస్ + ప్రూఫ్
@@ -54,6 +59,7 @@ steps:
         - {name: Mandal, section: "^H\\.|address", labels: "tehsil|taluk|taluqa|mandal", value: "{mandal}"}
         - {name: Address state, section: "^H\\.|address", labels: "state", value: "{state}"}
         - {name: Address district, section: "^H\\.|address", labels: "district", value: "{district}"}
+        - {name: Address proof radio, section: "^H\\.|address", labels: "proof|document", value: "Document for Proof", kind: radio}
         - {name: Address proof type, section: "^H\\.|address", labels: "document|proof", value: "Aadhaar", only: select}
         - {name: Address proof type (any), section: "^H\\.|address", value: "Aadhaar", kind: select_has_option}
         # K. డిక్లరేషన్
@@ -62,7 +68,7 @@ steps:
         # "ఎప్పటి నుంచి ఉంటున్నారు" = పుట్టిన నెల + సంవత్సరం
         - {name: Resident since month, section: "^[HK]\\.|address|declaration", value: "{dob_month_name}", kind: select_has_option}
         - {name: Resident since year, section: "^[HK]\\.|address|declaration", value: "{dob_year}", kind: select_has_option}
-        - {name: Resident since, section: "^[HK]\\.|address|declaration", labels: "since|resid", value: "{dob_mm_yyyy}", only: input}
+        - {name: Resident since, section: "^[HK]\\.|address|declaration", labels: "since|resid", value: "{dob_mm_yyyy_dash}", kind: month_picker}
         - {name: Declaration state, section: "^K\\.|declaration", labels: "state", value: "{state}"}
         - {name: Declaration district, section: "^K\\.|declaration", labels: "district", value: "{district}"}
       uploads:

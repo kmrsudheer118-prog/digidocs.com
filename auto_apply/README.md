@@ -99,3 +99,12 @@ Internet lekapothe `customers/pending_sync.jsonl` lo save ayyi, next run lo mall
 ## Gamanika
 - CAPTCHA / OTP ni script bypass cheyyadu – avi meere enter cheyyali (portal rules & customer consent).
 - `customers/` folder lo customer Aadhaar/photos untayi – adi `.gitignore` lo undi, GitHub ki vellavu.
+
+## v10 – ఓటర్ ఫారం 6 మార్పులు
+- **ఆధార్ నంబర్** కార్డ్ ఫోటో నుంచి చదువుతుంది (OCR, `rapidocr`). QR లోని చివరి 4 అంకెలు, Verhoeff చెక్‌సమ్ రెండూ సరిపోతేనే వాడుతుంది. లేకపోతే మీరు టైప్ చేయండి. అప్లికేషన్ అయ్యాక పూర్తి నంబర్ `customer.json` నుంచి తీసేస్తుంది.
+- **Next బాట్ నొక్కుతుంది**: సెక్షన్‌లో తప్పనిసరి బాక్సులన్నీ నిండాక మాత్రమే. Preview / Submit ఎప్పుడూ మీరే.
+- D లో Self టిక్ + మొబైల్, E లో ఆధార్ టిక్ + నంబర్, G/H లో "Document for Proof" + Aadhaar Card + అప్‌లోడ్.
+- పుట్టిన తేదీ బాక్స్ (తేదీ రకం), "since" mm-yyyy పికర్ = పుట్టిన నెల-సంవత్సరం.
+- ఊరి పేర్లలో చుక్కలు తీసేస్తుంది (K.V.B.Puram -> KVBPuram). పోస్ట్ ఆఫీస్ / మండలం ఆధార్ లో లేకపోతే ఊరి పేరు.
+- ఏదైనా బాక్స్ నిండకపోతే: కస్టమర్ ఫోల్డర్ లో `_fields_debug.txt` పంపండి (పేజీలో బాక్సుల లేబుల్స్ మాత్రమే, విలువలు ఉండవు).
+- అప్‌డేట్ తర్వాత ఒకసారి `install_windows.bat` మళ్ళీ రన్ చేయండి (OCR ఇన్‌స్టాల్ కోసం).

@@ -168,7 +168,7 @@ def human_step(page, cust: Customer, spec, interactive: bool) -> None:
 # Assist mode: page lo ye form unna, box pakkana unna label chadivi fill chestundi
 # --------------------------------------------------------------------------- #
 _FIND_JS = r"""
-([labelRe, notRe, kinds, secRe, optRe]) => {
+([labelRe, notRe, kinds, secRe, optRe, allowRO]) => {
   const ore = optRe ? new RegExp(optRe, 'i') : null;
   const re = new RegExp(labelRe, 'i');
   const nre = notRe ? new RegExp(notRe, 'i') : null;
@@ -192,23 +192,22 @@ _FIND_JS = r"""
     t.push(e.getAttribute('aria-label') || '', e.getAttribute('placeholder') || '', e.getAttribute('name') || '', e.id || '');
     return t.join(' | ');
   };
-  const near = e => {
+  // పక్కన ఉన్న text: లెవెల్ వారీగా (దగ్గర label ముందు). ఉదా "+91" బాక్స్ -> పైన "Mobile Number ..." 
+  const up = n => e => {
     let p = e.parentElement;
-    for (let i = 0; i < 4 && p; i++, p = p.parentElement) {
-      const tx = (p.innerText || '').trim();
-      if (tx && tx.length < 320) return tx;
-    }
-    return '';
+    for (let i = 0; i < n && p; i++) p = p.parentElement;
+    const tx = p ? (p.innerText || '').trim() : '';
+    return tx.length < 320 ? tx : '';
   };
   const els = [...document.querySelectorAll(kinds)].filter(e =>
-      !e.dataset.ddDone && !e.disabled && !e.readOnly && (e.type === 'file' || vis(e)) &&
+      !e.dataset.ddDone && !e.disabled && (allowRO || !e.readOnly) && (e.type === 'file' || vis(e)) &&
       (!sre || sre.test(section(e))) &&
       (!ore || (e.tagName === 'SELECT' && e.selectedIndex <= 0 && [...e.options].some(o => ore.test(o.text)))));
   if (ore) {   // లేబుల్ ఏదైనా: ఈ సెక్షన్ లో ఆ ఆప్షన్ ఉన్న ఖాళీ select
     for (const e of els) { const id = 'dd' + Math.random().toString(36).slice(2); e.dataset.ddId = id; return id; }
     return null;
   }
-  for (const pass of [own, near]) {          // ముందు బాక్స్ సొంత label, తర్వాత పక్కన ఉన్న text
+  for (const pass of [own, up(0), up(1), up(2), up(3)]) {   // ముందు బాక్స్ సొంత label, తర్వాత పక్కన ఉన్న text
     for (const e of els) {
       const t = pass(e);
       if (t && re.test(t) && !(nre && nre.test(t))) {
@@ -222,10 +221,7 @@ _FIND_JS = r"""
 }
 """
 
-_RADIO_JS = r"""
-([groupRe, valueRe, secRe]) => {
-  const g = new RegExp(groupRe, 'i'), v = new RegExp(valueRe, 'i');
-  const sre = secRe ? new RegExp(secRe, 'i') : null;
+_SECTION_FN = r"""
   const section = e => {
     let p = e.parentElement;
     for (let i = 0; i < 14 && p; i++, p = p.parentElement) {
@@ -234,24 +230,144 @@ _RADIO_JS = r"""
     }
     return '';
   };
-  for (const r of document.querySelectorAll('input[type=radio]')) {
-    if (r.dataset.ddDone) continue;
+  const vis = e => !!(e.offsetWidth || e.offsetHeight || e.getClientRects().length);
+"""
+
+_RADIO_JS = r"""
+([groupRe, valueRe, secRe, type]) => {
+  const g = new RegExp(groupRe, 'i'), v = new RegExp(valueRe, 'i');
+  const sre = secRe ? new RegExp(secRe, 'i') : null;
+""" + _SECTION_FN + r"""
+  const labelOf = r => {
     let lt = '';
     if (r.id) { const l = document.querySelector('label[for="' + CSS.escape(r.id) + '"]'); if (l) lt = l.innerText; }
     if (!lt && r.closest('label')) lt = r.closest('label').innerText;
     if (!lt && r.nextElementSibling) lt = r.nextElementSibling.innerText || '';
-    lt = (lt || r.value || '').trim();
+    if (!lt && r.parentElement && r.parentElement.nextElementSibling) lt = r.parentElement.nextElementSibling.innerText || '';
+    return (lt || r.value || '').trim();
+  };
+  for (const r of document.querySelectorAll('input[type=' + type + ']')) {
+    if (r.dataset.ddDone || r.disabled || !vis(r)) continue;   // disabled (సెక్షన్ ఇంకా ఓపెన్ కాలేదు) -> తర్వాత
+    const lt = labelOf(r);
     let box = r.parentElement, gt = '';
     for (let i = 0; i < 5 && box; i++, box = box.parentElement) gt = box.innerText || '';
-    if (v.test(lt) && g.test(gt) && (!sre || sre.test(section(r)))) {
-      document.querySelectorAll('input[type=radio][name="' + CSS.escape(r.name) + '"]').forEach(x => x.dataset.ddDone = '1');
-      if (!r.checked) { (r.id && document.querySelector('label[for="' + CSS.escape(r.id) + '"]') || r).click(); }
-      return lt;
+    if (!(v.test(lt) && g.test(gt) && (!sre || sre.test(section(r))))) continue;
+    if (!r.checked) {
+      const l = r.id && document.querySelector('label[for="' + CSS.escape(r.id) + '"]');
+      (l || r).click();
+      if (!r.checked) r.click();
     }
+    if (!r.checked) return null;                     // పడలేదు -> మళ్ళీ ప్రయత్నం
+    if (type === 'radio' && r.name)
+      document.querySelectorAll('input[type=radio][name="' + CSS.escape(r.name) + '"]').forEach(x => x.dataset.ddDone = '1');
+    r.dataset.ddDone = '1';
+    return lt;
   }
   return null;
 }
 """
+
+# mm-yyyy లాంటి నెల పికర్ (టైప్ చేయనివ్వదు): సంవత్సరం వరకు < నొక్కి, నెల పేరు నొక్కుతుంది. ఒక్కో కాల్ కి ఒక్క అడుగు.
+_PICKER_JS = r"""
+([year, month]) => {
+  const vis = e => !!(e.offsetWidth || e.offsetHeight || e.getClientRects().length);
+  const months = ['january','february','march','april','may','june','july','august','september','october','november','december'];
+  let pop = null;
+  for (const e of document.querySelectorAll('div,table,bs-datepicker-container,ul')) {
+    if (!vis(e)) continue;
+    const t = (e.innerText || '').toLowerCase();
+    if (t.length < 260 && /jan/.test(t) && /dec/.test(t) && /\b\d{4}\b/.test(t) && (!pop || pop.contains(e))) pop = e;
+  }
+  if (!pop) return 'nopopup';
+  const leaves = [...pop.querySelectorAll('*')].filter(e => vis(e) && !e.children.length || /^(button|th|td|span|a)$/i.test(e.tagName) && vis(e));
+  const yEl = leaves.find(e => /^\s*\d{4}\s*$/.test(e.innerText || ''));
+  if (!yEl) return 'noyear';
+  const cur = parseInt(yEl.innerText, 10);
+  if (cur !== year) {
+    const want = cur > year ? /^\s*[‹«<]\s*$|prev/i : /^\s*[›»>]\s*$|next/i;
+    const btn = leaves.find(e => want.test((e.innerText || '').trim()) || want.test(e.className && e.className.baseVal === undefined ? e.className : '')
+                                 || want.test(e.getAttribute('aria-label') || ''));
+    if (!btn) return 'nobutton';
+    btn.click();
+    return 'step';
+  }
+  const m = months[month - 1];
+  const mEl = leaves.find(e => { const t = (e.innerText || '').trim().toLowerCase(); return t === m || t === m.slice(0, 3); });
+  if (!mEl) return 'nomonth';
+  mEl.click();
+  return 'done';
+}
+"""
+
+# సెక్షన్ పూర్తయితే (ఖాళీ తప్పనిసరి బాక్స్ లేకపోతే) దాని "Next" బటన్. Submit / Preview ఎప్పుడూ కాదు.
+_NEXT_JS = r"""
+(clicked) => {
+""" + _SECTION_FN + r"""
+  for (const b of document.querySelectorAll('button, a.btn, input[type=button]')) {
+    const t = (b.innerText || b.value || '').replace(/[↓⬇\s]+/g, ' ').trim();
+    if (!/^next$/i.test(t) || b.disabled || b.getAttribute('aria-disabled') === 'true' || !vis(b)) continue;
+    const sec = section(b);
+    if (!sec || clicked.includes(sec)) continue;
+    let box = b.parentElement;
+    while (box && !((box.innerText || '').trim().startsWith(sec))) box = box.parentElement;
+    if (!box) continue;
+    const empty = [...box.querySelectorAll('input, select, textarea')].some(e => {
+      if (e.disabled || /^(hidden|button|submit|checkbox|radio)$/.test(e.type)) return false;
+      if (e.type !== 'file' && !vis(e)) return false;
+      const isEmpty = e.type === 'file' ? !(e.files && e.files.length) : !(e.value || '').trim();
+      const req = e.required || e.getAttribute('aria-required') === 'true' || e.classList.contains('ng-invalid')
+                  || e.getAttribute('aria-invalid') === 'true';
+      return isEmpty && req;
+    });
+    if (empty) continue;
+    b.scrollIntoView({block: 'center'});
+    b.click();
+    return sec;
+  }
+  return null;
+}
+"""
+
+# డీబగ్: పేజీలో కనిపించే బాక్సులు (విలువలు కాదు, లేబుల్స్ మాత్రమే) -> _fields_debug.txt
+_DUMP_JS = r"""
+() => {
+""" + _SECTION_FN + r"""
+  const out = [];
+  for (const e of document.querySelectorAll('input:not([type=hidden]), select, textarea')) {
+    if (e.type !== 'file' && !vis(e)) continue;
+    let p = e.parentElement, near = '';
+    for (let i = 0; i < 3 && p; i++, p = p.parentElement) { const t = (p.innerText || '').trim(); if (t.length < 200) near = t; }
+    out.push([section(e).slice(0, 30), e.tagName.toLowerCase() + ':' + (e.type || ''),
+              (e.disabled ? 'DIS ' : '') + (e.readOnly ? 'RO ' : '') + (/^(checkbox|radio)$/.test(e.type) ? (e.checked ? 'checked' : 'unchecked') : (e.value || '').trim() ? 'filled' : 'empty'),
+              'name=' + (e.name || e.id || ''), 'ph=' + (e.placeholder || ''), near.replace(/\s+/g, ' ').slice(0, 90)].join(' | '));
+  }
+  return out.join('\n');
+}
+"""
+
+
+def _iso_date(value: str) -> str:
+    m = re.fullmatch(r"(\d{2})[-/.](\d{2})[-/.](\d{4})", value.strip())
+    return f"{m.group(3)}-{m.group(2)}-{m.group(1)}" if m else value
+
+
+def _month_picker(page, loc, value: str) -> bool:
+    """value = 'MM-YYYY'. పికర్ ఓపెన్ చేసి సంవత్సరం + నెల నొక్కుతుంది."""
+    m = re.fullmatch(r"(\d{1,2})[-/](\d{4})", value.strip())
+    if not m:
+        return False
+    month, year = int(m.group(1)), int(m.group(2))
+    loc.click()
+    page.wait_for_timeout(400)
+    for _ in range(80):
+        r = page.evaluate(_PICKER_JS, [year, month])
+        if r == "done":
+            page.wait_for_timeout(300)
+            return bool(loc.input_value().strip())
+        if r != "step":
+            return False
+        page.wait_for_timeout(120)
+    return False
 
 
 def _fill_one(page, cust: Customer, f: dict) -> str | None:
@@ -259,7 +375,7 @@ def _fill_one(page, cust: Customer, f: dict) -> str | None:
     if value in ("", "?") and "file" not in f:
         return None
     if f.get("kind") == "select_has_option":   # ఉదా: సెక్షన్ లో "Aadhaar" ఆప్షన్ ఉన్న select ఏదైనా
-        el_id = page.evaluate(_FIND_JS, [".", None, "select", f.get("section"), re.escape(value)])
+        el_id = page.evaluate(_FIND_JS, [".", None, "select", f.get("section"), re.escape(value), False])
         if not el_id:
             return None
         loc = page.locator(f'[data-dd-id="{el_id}"]')
@@ -270,15 +386,16 @@ def _fill_one(page, cust: Customer, f: dict) -> str | None:
     labels = f["labels"] if isinstance(f["labels"], str) else "|".join(f["labels"])
     nots = f.get("not")
     nots = nots if (nots is None or isinstance(nots, str)) else "|".join(nots)
-    if f.get("kind") == "radio":
-        hit = page.evaluate(_RADIO_JS, [labels, f"^\\s*{re.escape(value)}", f.get("section")])
+    if f.get("kind") in ("radio", "checkbox"):
+        hit = page.evaluate(_RADIO_JS, [labels, f"^\\s*{re.escape(value)}", f.get("section"), f["kind"]])
         return f"{f.get('name', labels)} = {hit}" if hit else None
-    kinds = "input[type=file]" if "file" in f else "input:not([type=hidden]):not([type=file]):not([type=radio]):not([type=checkbox]):not([type=submit]):not([type=button]), textarea, select"
+    text_kinds = "input:not([type=hidden]):not([type=file]):not([type=radio]):not([type=checkbox]):not([type=submit]):not([type=button]), textarea"
+    kinds = "input[type=file]" if "file" in f else text_kinds + ", select"
     if f.get("only") == "select":
         kinds = "select"
-    elif f.get("only") == "input":
-        kinds = "input:not([type=hidden]):not([type=file]):not([type=radio]):not([type=checkbox]):not([type=submit]):not([type=button]), textarea"
-    el_id = page.evaluate(_FIND_JS, [labels, nots, kinds, f.get("section"), None])
+    elif f.get("only") == "input" or f.get("kind") == "month_picker":
+        kinds = text_kinds
+    el_id = page.evaluate(_FIND_JS, [labels, nots, kinds, f.get("section"), None, f.get("kind") == "month_picker"])
     if not el_id:
         return None
     loc = page.locator(f'[data-dd-id="{el_id}"]')
@@ -310,10 +427,23 @@ def _fill_one(page, cust: Customer, f: dict) -> str | None:
             if loc.input_value().strip():  # పోర్టల్ ఇప్పటికే నింపింది / మీరు టైప్ చేశారు
                 done()
                 return None
-            loc.fill(value)
-            if loc.input_value() != value:  # కొన్ని date/React boxes -> key by key
-                loc.click()
-                page.keyboard.type(value, delay=30)
+            itype = (loc.get_attribute("type") or "").lower()
+            if f.get("kind") == "month_picker" or loc.evaluate("e => e.readOnly"):
+                ok = _month_picker(page, loc, value)
+                if not ok:   # పికర్ దొరకలేదు -> readonly తీసి టైప్
+                    loc.evaluate("e => e.removeAttribute('readonly')")
+                    loc.click()
+                    page.keyboard.type(value, delay=40)
+                    page.keyboard.press("Tab")
+                done()
+                return f"{f.get('name', labels)} = {loc.input_value() or value}"
+            if itype == "date":           # బ్రౌజర్ తేదీ బాక్స్ YYYY-MM-DD మాత్రమే తీసుకుంటుంది
+                loc.fill(_iso_date(value))
+            else:
+                loc.fill(value)
+                if loc.input_value() != value:  # కొన్ని date/React boxes -> key by key
+                    loc.click()
+                    page.keyboard.type(value, delay=30)
         done()
         return f"{f.get('name', labels)} = {value}"
     except Exception as e:  # noqa: BLE001
@@ -322,14 +452,19 @@ def _fill_one(page, cust: Customer, f: dict) -> str | None:
 
 
 def assist(page, cust: Customer, spec: dict) -> None:
-    """మీరు పేజీలు మారుస్తూ ఉంటే (లాగిన్, Next...), ప్రతి పేజీలో సరిపడే బాక్సులు బాట్ నింపుతుంది.
-    success_text కనిపించేవరకు (లేదా timeout) నడుస్తుంది. Submit బాట్ నొక్కదు."""
+    """మీరు పేజీలు మారుస్తూ ఉంటే (లాగిన్...), ప్రతి పేజీలో సరిపడే బాక్సులు బాట్ నింపుతుంది.
+    auto_next: సెక్షన్ లో తప్పనిసరి బాక్సులన్నీ నిండితే బాట్ Next నొక్కుతుంది (Submit / Preview ఎప్పుడూ కాదు).
+    success_text కనిపించేవరకు (లేదా timeout) నడుస్తుంది."""
     timeout = int(spec.get("timeout", 1800))
     success = re.compile(spec["success_text"], re.I) if spec.get("success_text") else None
+    auto_next = spec.get("auto_next", False)
     print("\a", end="")
     log(f"👉 [{cust.id}] MEERU CHEYYANDI: {cust.fmt(spec.get('message', ''), strict=False)}")
     end = time.time() + timeout
     filled: set[int] = set()
+    next_done: list[str] = []
+    last_fill = time.time()
+    last_dump = 0.0
     while time.time() < end:
         try:
             if success and success.search(page.inner_text("body", timeout=3000)):
@@ -338,10 +473,25 @@ def assist(page, cust: Customer, spec: dict) -> None:
             for i, f in enumerate(spec.get("fields", []) + spec.get("uploads", [])):
                 if f.get("once", True) and i in filled:
                     continue  # ఒక వివరం ఒక్క బాక్స్ లోనే (ఇంకో సెక్షన్ లో అదే పేరు ఉన్న బాక్స్ లో పడకుండా)
-                msg = _fill_one(page, cust, f)
+                try:
+                    msg = _fill_one(page, cust, f)
+                except Exception as e:  # noqa: BLE001  ఒక బాక్స్ ఎర్రర్ మిగతావాటిని ఆపకూడదు
+                    if "closed" in str(e).lower():
+                        raise
+                    msg = None
                 if msg:
                     filled.add(i)
+                    last_fill = time.time()
                     log(f"   [{cust.id}] ✍ {msg}")
+            if auto_next and time.time() - last_fill > 2.5:
+                sec = page.evaluate(_NEXT_JS, next_done)
+                if sec:
+                    next_done.append(sec)
+                    last_fill = time.time()
+                    log(f"   [{cust.id}] ➡ Next ({sec})")
+            if time.time() - last_dump > 10:
+                last_dump = time.time()
+                (cust.folder / "_fields_debug.txt").write_text(page.url + "\n" + page.evaluate(_DUMP_JS), encoding="utf-8")
         except Exception as e:  # noqa: BLE001  (page maaruthunnappudu vachhe errors)
             if "closed" in str(e).lower():
                 raise
@@ -431,6 +581,17 @@ def check_success(page, recipe: dict) -> bool:
     return True  # success rule ivvakapothe, anni steps ayyinte success
 
 
+def _forget_aadhaar_no(work: Path) -> None:
+    """పూర్తి ఆధార్ నంబర్ అప్లికేషన్ అయ్యాక customer.json లో ఉంచం (చివరి 4 అంకెలు మాత్రమే)."""
+    cj = work / "customer.json"
+    try:
+        d = json.loads(cj.read_text(encoding="utf-8"))
+        if d.pop("aadhaar_no", None):
+            cj.write_text(json.dumps(d, indent=2, ensure_ascii=False), encoding="utf-8")
+    except Exception:  # noqa: BLE001
+        pass
+
+
 def process_customer(browser, cfg: dict, folder: Path, interactive: bool,
                      service_hint: str | None = None) -> dict:
     started = dt.datetime.now()
@@ -460,7 +621,7 @@ def process_customer(browser, cfg: dict, folder: Path, interactive: bool,
         ok = check_success(page, recipe)
         page.screenshot(path=str(work / "result.png"), full_page=True)
         result.update(status="success" if ok else "failed", captured=captured,
-                      data={k: v for k, v in cust.data.items() if k != "files"})
+                      data={k: v for k, v in cust.data.items() if k not in ("files", "aadhaar_no")})
         if not ok:
             result["error"] = "Success message page lo kanipinchaledu"
     except Exception as e:  # noqa: BLE001
@@ -480,6 +641,7 @@ def process_customer(browser, cfg: dict, folder: Path, interactive: bool,
             page.close()
 
     result["finished_at"] = dt.datetime.now().isoformat(timespec="seconds")
+    _forget_aadhaar_no(work)
     (work / "result.json").write_text(json.dumps(result, indent=2, ensure_ascii=False), encoding="utf-8")
     dest_root = cfg["folders"]["done" if result["status"] == "success" else "failed"] / sub
     dest_root.mkdir(parents=True, exist_ok=True)

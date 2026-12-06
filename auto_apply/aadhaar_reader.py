@@ -37,6 +37,59 @@ class AadhaarReadError(Exception):
 
 
 # --------------------------------------------------------------------------- #
+# ఆధార్ నంబర్ (కార్డ్ మీద ప్రింట్ అయినది) - OCR. కొత్త QR లో చివరి 4 అంకెలే ఉంటాయి.
+# --------------------------------------------------------------------------- #
+_VD = [[0,1,2,3,4,5,6,7,8,9],[1,2,3,4,0,6,7,8,9,5],[2,3,4,0,1,7,8,9,5,6],[3,4,0,1,2,8,9,5,6,7],
+       [4,0,1,2,3,9,5,6,7,8],[5,9,8,7,6,0,4,3,2,1],[6,5,9,8,7,1,0,4,3,2],[7,6,5,9,8,2,1,0,4,3],
+       [8,7,6,5,9,3,2,1,0,4],[9,8,7,6,5,4,3,2,1,0]]
+_VP = [[0,1,2,3,4,5,6,7,8,9],[1,5,7,6,2,8,3,0,9,4],[5,8,0,3,7,9,6,1,4,2],[8,9,1,6,0,4,3,5,2,7],
+       [9,4,5,3,1,2,6,8,7,0],[4,2,8,6,5,7,3,9,0,1],[2,7,9,3,8,0,6,4,1,5],[7,0,4,6,9,1,3,2,5,8]]
+
+
+def valid_aadhaar(num: str) -> bool:
+    """12 అంకెలు, 0/1 తో మొదలవదు, Verhoeff checksum సరిగ్గా ఉండాలి (OCR తప్పు అంకె పట్టుకుంటుంది)."""
+    if not re.fullmatch(r"[2-9]\d{11}", num):
+        return False
+    c = 0
+    for i, d in enumerate(reversed(num)):
+        c = _VD[c][_VP[i % 8][int(d)]]
+    return c == 0
+
+
+_OCR = None
+
+
+def ocr_aadhaar_number(images: list, last4: str = "") -> str:
+    """కార్డ్ ఫోటోల్లో XXXX XXXX XXXX వెతుకుతుంది. QR లోని చివరి 4 అంకెలతో సరిపోలితేనే నమ్ముతుంది."""
+    global _OCR
+    try:
+        import numpy as np
+        if _OCR is None:
+            import logging
+            from rapidocr import RapidOCR
+            logging.getLogger("RapidOCR").setLevel(logging.ERROR)
+            _OCR = RapidOCR()
+    except Exception:  # rapidocr ఇన్‌స్టాల్ కాలేదు -> మీరు టైప్ చేయాలి
+        return ""
+    found = []
+    for im in images:
+        try:
+            r = _OCR(np.array(im.convert("RGB")))
+            texts = list(r.txts or [])
+        except Exception:
+            continue
+        joined = " ".join(texts)
+        for t in texts + [joined]:
+            for m in re.finditer(r"(?<!\d)(\d{4})\s?(\d{4})\s?(\d{4})(?!\d)", t):
+                num = "".join(m.groups())
+                if valid_aadhaar(num) and num not in found:
+                    found.append(num)
+    if last4:
+        found = [n for n in found if n.endswith(last4)]
+    return found[0] if len(found) == 1 else ""
+
+
+# --------------------------------------------------------------------------- #
 # QR decoding
 # --------------------------------------------------------------------------- #
 def _qr_texts(img: Image.Image) -> list[str]:
@@ -93,7 +146,7 @@ def _parse_xml(text: str) -> dict:
             "landmark": a.get("lm", ""), "location": a.get("loc", ""), "vtc": a.get("vtc", ""),
             "post_office": a.get("po", ""), "sub_district": a.get("subdist", ""),
             "district": a.get("dist", ""), "state": a.get("state", ""), "pincode": a.get("pc", ""),
-            "reference_id": (a.get("uid") or "")[-4:], "qr_version": "XML"}
+            "reference_id": (a.get("uid") or "")[-4:], "uid": a.get("uid") or "", "qr_version": "XML"}
 
 
 def parse_qr_text(text: str) -> dict:
@@ -165,7 +218,7 @@ def to_customer(info: dict) -> dict:
     rel_type, rel_name = _relation(info.get("care_of", ""))
     addr_parts = [info.get(k, "") for k in ("house", "street", "landmark", "location", "vtc", "post_office")]
     address = ", ".join(p for p in addr_parts if p)
-    return {
+    d = {
         "name": info.get("name", ""),
         "dob": dob_iso,
         "dob_dmy": "-".join(reversed(dob_iso.split("-"))) if m else dob,
@@ -192,6 +245,17 @@ def to_customer(info: dict) -> dict:
         "place": info.get("vtc") or info.get("location") or info.get("sub_district") or info.get("district", ""),
         "relation_text": {"father": "Father", "husband": "Husband", "mother": "Mother"}.get(rel_type, ""),
     }
+    # పోర్టల్ "." తీసుకోదు: K.V.B.Puram -> KVBPuram
+    for k in ("first_name", "last_name", "relation_first_name", "relation_last_name", "house", "street",
+              "landmark", "village", "post_office", "mandal", "district", "place"):
+        if d.get(k):
+            d[k] = re.sub(r"\s{2,}", " ", d[k].replace(".", " " if k in ("first_name", "last_name",
+                          "relation_first_name", "relation_last_name") else "")).strip(" ,")
+    # ఆధార్ లో పోస్ట్ ఆఫీస్ / మండలం లేకపోతే ఊరు (మీరు చెక్ చేయండి)
+    d["post_office"] = d["post_office"] or d["village"]
+    d["mandal"] = d["mandal"] or d["village"] or d["district"]
+    d["place"] = d["place"] or d["village"]
+    return d
 
 
 # --------------------------------------------------------------------------- #
@@ -273,6 +337,10 @@ def read_folder(folder: Path, service: str | None = None, extra: dict | None = N
             "లేదా ఎంట్రీ ఫారం లో వివరాలు నింపండి")
 
     data = to_customer(info)
+    num = info.get("uid", "") if valid_aadhaar(info.get("uid", "")) else ""
+    data["aadhaar_no"] = num or ocr_aadhaar_number(cropped_cards, data.get("aadhaar_last4", ""))
+    if not data["aadhaar_no"]:
+        notes.append("ఆధార్ నంబర్ ఫోటో నుంచి చదవలేకపోయాను - పోర్టల్ లో మీరు టైప్ చేయండి")
     if service:
         data["service"] = service
     if extra:
