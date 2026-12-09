@@ -3,3 +3,4 @@ customers/
 __pycache__/
 *.pyc
 browser_profile/
+browser_profile_learn/
