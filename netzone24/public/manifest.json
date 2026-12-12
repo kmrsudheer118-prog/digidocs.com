@@ -1,0 +1,29 @@
+{
+  "name": "NETZONE Print",
+  "short_name": "NETZONE Print",
+  "description": "Upload, pay and print at NETZONE – PDF, photos, ID cards.",
+  "id": "/",
+  "start_url": "/?source=app",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f5f6f8",
+  "theme_color": "#111111",
+  "icons": [
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "share_target": {
+    "action": "/share-target",
+    "method": "POST",
+    "enctype": "multipart/form-data",
+    "params": {
+      "title": "title",
+      "text": "text",
+      "files": [
+        { "name": "files", "accept": ["application/pdf", ".pdf", "image/*", ".jpg", ".jpeg", ".png", ".webp"] }
+      ]
+    }
+  }
+}

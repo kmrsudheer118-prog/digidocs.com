@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#3b1470">
+<link rel="manifest" href="/manifest.json"><link rel="icon" href="/icon-192.png">
+<title>Online services – Voter ID, PAN, Aadhaar, certificates, job applications · NETZONE Vijayawada</title>
+<meta name="description" content="Apply for Voter ID, PAN card, Aadhaar address update, caste / income / EWS certificates and government, bank and private jobs through NETZONE, Krishnalanka, Vijayawada. Upload documents from your phone, we apply and send you the acknowledgement.">
+<style>
+:root{--y:#ffd23f;--ink:#2a0d52;--glass:rgba(255,255,255,.08);--line:rgba(255,255,255,.16);--mut:#cdb9f2}
+*{box-sizing:border-box}
+html{background:#24084a}html,body{margin:0;min-height:100%}
+body{min-height:100vh;background:linear-gradient(180deg,#4b1a85 0%,#3a1470 420px,#24084a 100%);color:#fff;font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,"Nirmala UI","Noto Sans Telugu",Arial,sans-serif;-webkit-tap-highlight-color:transparent}
+.top{position:sticky;top:0;z-index:15;display:flex;align-items:center;gap:10px;padding:10px 12px;background:rgba(43,12,84,.95);border-bottom:1px solid var(--line)}
+.top a.bk,.top button.bk{width:40px;height:40px;border-radius:12px;background:rgba(255,255,255,.12);display:grid;place-items:center;color:#fff;text-decoration:none;font-size:22px;font-weight:800;flex:none;border:0;cursor:pointer}
+.top h1{flex:1;margin:0;font-size:17px}
+.top a.my{color:#fff;text-decoration:none;font-size:20px}
+.top select{background:rgba(255,255,255,.12);color:#fff;border:1px solid var(--line);border-radius:10px;padding:6px}.top select option{color:#111}
+main{max-width:900px;margin:0 auto;padding:14px 12px 100px}
+.card{background:var(--glass);border:1px solid var(--line);border-radius:18px;padding:16px;margin-bottom:12px}
+.card h2{margin:0 0 10px;font-size:17px}
+.mut{color:var(--mut);font-size:13.5px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.chip{border:1.5px solid rgba(255,255,255,.22);background:rgba(255,255,255,.08);color:#fff;border-radius:99px;padding:9px 14px;font:inherit;font-weight:700;font-size:14px;cursor:pointer}
+.chip.on{background:var(--y);border-color:var(--y);color:var(--ink)}
+.list{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+.it{display:flex;gap:12px;align-items:center;text-align:left;background:var(--glass);border:1px solid var(--line);border-radius:16px;padding:14px;color:#fff;font:inherit;cursor:pointer}
+.it:hover{border-color:var(--y)}
+.it i{font-style:normal;font-size:30px;width:52px;height:52px;border-radius:14px;background:rgba(255,255,255,.12);display:grid;place-items:center;flex:none}
+.it b{display:block;font-size:15px}.it small{color:var(--mut)}
+.need{background:rgba(255,210,63,.1);border:1px solid rgba(255,210,63,.4);border-radius:14px;padding:12px 14px}
+.need ul{margin:6px 0 0;padding-left:20px}.need li{margin:3px 0}
+.req{color:#ff8a80;font-weight:900}
+label.l{display:block;font-weight:700;font-size:13.5px;margin:12px 0 5px;color:#eadcff}
+input,textarea,select[data-f]{width:100%;padding:12px;border:1.5px solid rgba(255,255,255,.22);border-radius:12px;font:inherit;background:rgba(255,255,255,.09);color:#fff}select[data-f] option{color:#1d1230}
+input[type=date]{color-scheme:dark}
+input::placeholder,textarea::placeholder{color:#bfa9e8}
+.magic{background:linear-gradient(135deg,#ffd23f22,#25d36622);border:1px solid #ffd23f88;border-radius:14px;padding:12px;margin-bottom:6px}.magic .bt{margin-top:8px}.filled{outline:2px solid #25d366;outline-offset:1px}.askme{outline:3px solid #ff4d4d;outline-offset:1px;background:#ff4d4d22!important}
+.doc{border:1px dashed rgba(255,255,255,.3);border-radius:14px;padding:12px;margin-top:10px}
+.doc.ok{border-style:solid;border-color:#25d366}
+.doc .h{display:flex;justify-content:space-between;gap:8px;align-items:center;font-weight:700}
+.doc .bt{display:flex;gap:8px;margin-top:8px}
+.doc .bt label{flex:1;text-align:center;background:rgba(255,255,255,.12);border-radius:12px;padding:10px;font-weight:800;cursor:pointer}
+.thumbs{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.thumbs div{position:relative;width:72px;height:72px;border-radius:10px;background:rgba(255,255,255,.12) center/cover;display:grid;place-items:center;font-size:11px;font-weight:800;text-align:center;padding:4px;overflow:hidden}
+.thumbs button{position:absolute;top:-6px;right:-6px;width:24px;height:24px;border-radius:50%;border:0;background:#ff5252;color:#fff;font-weight:900;cursor:pointer}
+.chk{display:flex;gap:10px;align-items:flex-start;margin-top:14px;font-size:14px}
+.chk input{width:24px;height:24px;flex:none;accent-color:var(--y);margin-top:2px}
+.btn{display:block;width:100%;border:0;border-radius:14px;padding:15px;font:inherit;font-weight:800;font-size:16.5px;cursor:pointer;text-align:center;text-decoration:none;background:var(--y);color:var(--ink);margin-top:14px}
+.btn.g{background:rgba(255,255,255,.12);color:#fff}.btn:disabled{opacity:.5}
+.err{color:#ffb4ab;font-weight:800;margin-top:10px}
+.bar{height:10px;border-radius:99px;background:rgba(255,255,255,.12);overflow:hidden;margin-top:10px}.bar div{height:100%;background:var(--y);width:0;transition:width .2s}
+.ok{color:#b8f5cf;font-weight:800}
+.lock{display:flex;gap:8px;align-items:center;font-size:13px;color:#b8f5cf;margin-top:8px}
+.nts{margin-bottom:14px}.nts h3{display:flex;justify-content:space-between;align-items:center;margin:0 0 8px;font-size:15px}.nts h3 a{color:var(--y);font-size:13.5px;text-decoration:none}
+.ntl{display:flex;gap:10px;overflow-x:auto;padding-bottom:6px;scroll-snap-type:x mandatory}
+.nt{flex:0 0 260px;scroll-snap-align:start;background:linear-gradient(135deg,rgba(255,210,63,.16),rgba(255,255,255,.06));border:1px solid rgba(255,210,63,.35);border-radius:16px;padding:12px;color:#fff;text-decoration:none;display:flex;flex-direction:column;gap:4px}
+.nt b{font-size:14.5px;line-height:1.3}.nt small{color:var(--mut)}.nt .dl{align-self:flex-start;background:#ff5252;color:#fff;border-radius:99px;padding:2px 9px;font-size:12px;font-weight:800}.nt .dl.g{background:#25d366;color:#05301a}
+.picked{background:rgba(37,211,102,.12);border:1px solid rgba(37,211,102,.45);border-radius:14px;padding:10px 12px;margin-bottom:12px}
+[hidden]{display:none!important}
+@media(min-width:1000px){.top{padding-left:max(24px,calc((100vw - 900px)/2));padding-right:max(24px,calc((100vw - 900px)/2))}}
+</style>
+<script src="/seo.js" defer></script>
+</head>
+<body>
+<div class="top"><a class="bk" href="/" id="bk" aria-label="Back">‹</a><h1 id="ttl">📝 Online services</h1>
+  <a class="my" href="/track#requests" aria-label="My requests">📬</a>
+  <select id="lang" aria-label="Language"><option value="en">EN</option><option value="te">తె</option><option value="hi">हि</option></select></div>
+<main id="main"><div class="card mut" style="text-align:center">Loading…</div></main>
+<script src="/nz-elig.js"></script>
+<script>
+"use strict";
+// shop counter / employee device (set from NETZONE admin → Applications → Setup): no online payment, cash at the counter
+const COUNTER = (() => { try { const c = JSON.parse(localStorage.getItem("nzCounter") || "null"); return c && c.t ? c : null; } catch { return null; } })();
+
+(() => {
+
+const API = "https://us-central1-netzone-da2c1.cloudfunctions.net";
+const $ = id => document.getElementById(id);
+const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+const money = p => "₹" + (p / 100).toLocaleString("en-IN");
+const sp = new URLSearchParams(location.search);
+let lang = (() => { try { return localStorage.getItem("nzLang") || "en"; } catch { return "en"; } })();
+const T = {
+  en: { ttl: "📝 Online services", jobs: "💼 Job applications", all: "All", id: "🪪 ID cards", cert: "📜 Certificates", job: "💼 Jobs", other: "📝 Other", forms: "📄 Forms (PDF)", dl: "Download PDF", fillOn: "Fill online – we apply", formsNote: "Download the form and print it (you can send it to print from our home page), or fill it online and we apply for you.", need: "What you need", opt: "optional",
+    photo: "📷 Camera", file: "📂 Gallery / file", name: "Your name", phone: "Your mobile number", consent: (d) => `I allow NETZONE to use these documents only for this application. They are deleted automatically ${d} days after the work is finished.`,
+    send: "Send documents", sending: "Sending…", fee: "Fee", feeLater: "The shop tells you the charges after checking.", payNow: "Pay online after sending", lock: "🔒 Only the shop can see your documents. If an OTP is needed, the shop asks for it only inside My requests while doing your application – never tell an OTP to anyone who calls you.",
+    bdT: "💰 Charges", bGovt: "Exam / Govt fee", bApp: "Application charge (NETZONE)", bAi: "AI / processing charge", bTot: "Total", bGovtLater: "Exam fee: we confirm after checking the notification", myCat: "Your category", pwdL: "PwD", fem: "Woman",
+    latest: "🔔 Job notifications & entrance exams", seeAll: "Create your profile – see only the jobs you can apply for →", left: d => d === 0 ? "Last day today" : `${d} days left`, last: "Last date", forJob: "Applying for",
+    sent: "✅ Application sent!", sentSub: "We will apply and update you in 📬 My requests. Keep your phone near you – we may call for OTP.", my: "📬 My requests", more: "Apply for another", pay: "💳 Pay now",
+    errName: "Please enter your name.", errPhone: "Please enter a valid 10-digit mobile number.", errCons: "Please tick the consent box.", errDoc: "Please add: ", errFill: "Please fill: ", big: "File must be under 5 MB.", type: "Only photos (JPG/PNG) or PDF." },
+  te: { ttl: "📝 ఆన్‌లైన్ సర్వీసులు", jobs: "💼 ఉద్యోగ దరఖాస్తులు", all: "అన్నీ", id: "🪪 ID కార్డులు", forms: "📄 ఫారాలు (PDF)", dl: "PDF డౌన్‌లోడ్", fillOn: "ఆన్‌లైన్ లో నింపండి – మేం అప్లై చేస్తాం", formsNote: "ఫారం డౌన్‌లోడ్ చేసి ప్రింట్ తీసుకోండి (మా హోమ్ పేజీ నుండి ప్రింట్ కి పంపొచ్చు), లేదా ఆన్‌లైన్ లో నింపండి – మేం అప్లై చేస్తాం.", cert: "📜 సర్టిఫికెట్లు", job: "💼 ఉద్యోగాలు", other: "📝 ఇతరాలు", need: "కావాల్సినవి", opt: "ఉంటే",
+    photo: "📷 కెమెరా", file: "📂 గ్యాలరీ / ఫైల్", name: "మీ పేరు", phone: "మీ మొబైల్ నంబర్", consent: (d) => `ఈ డాక్యుమెంట్లను ఈ అప్లికేషన్ కోసం మాత్రమే వాడుకోవడానికి NETZONE కి అనుమతిస్తున్నాను. పని అయ్యాక ${d} రోజుల్లో ఇవి ఆటోమేటిక్‌గా డిలీట్ అవుతాయి.`,
+    send: "డాక్యుమెంట్లు పంపండి", sending: "పంపుతోంది…", fee: "ఫీజు", feeLater: "చూసిన తర్వాత షాప్ ఛార్జీలు చెప్తుంది.", payNow: "పంపిన తర్వాత ఆన్‌లైన్‌లో పే చేయండి", lock: "🔒 మీ documents షాప్ మాత్రమే చూస్తుంది. OTP అవసరమైతే మీ application చేసేటప్పుడు My requests లో మాత్రమే అడుగుతాం – phone చేసి OTP అడిగే వాళ్లకు ఎప్పుడూ చెప్పకండి.",
+    bdT: "💰 ఛార్జీలు", bGovt: "పరీక్ష / ప్రభుత్వ ఫీజు", bApp: "అప్లికేషన్ ఛార్జ్ (NETZONE)", bAi: "AI / ప్రాసెసింగ్ ఛార్జ్", bTot: "మొత్తం", bGovtLater: "పరీక్ష ఫీజు: నోటిఫికేషన్ చూసి చెప్తాం", myCat: "మీ కేటగిరీ", pwdL: "దివ్యాంగులు", fem: "మహిళ",
+    latest: "🔔 ఉద్యోగ నోటిఫికేషన్లు & ఎంట్రన్స్ ఎగ్జామ్స్", seeAll: "ప్రొఫైల్ తయారు చేయండి – మీకు సరిపోయే ఉద్యోగాలు మాత్రమే చూడండి →", left: d => d === 0 ? "ఈరోజే చివరి తేదీ" : `${d} రోజులు మిగిలాయి`, last: "చివరి తేదీ", forJob: "దీనికి అప్లై",
+    sent: "✅ అప్లికేషన్ వచ్చింది!", sentSub: "మేము అప్లై చేసి 📬 నా రిక్వెస్టుల్లో అప్‌డేట్ పెడతాం. OTP కోసం కాల్ చేయొచ్చు – ఫోన్ దగ్గర ఉంచుకోండి.", my: "📬 నా రిక్వెస్టులు", more: "ఇంకోటి అప్లై", pay: "💳 ఇప్పుడే పే చేయండి",
+    errName: "మీ పేరు ఇవ్వండి.", errPhone: "సరైన 10 అంకెల మొబైల్ నంబర్ ఇవ్వండి.", errCons: "అనుమతి బాక్స్ టిక్ చేయండి.", errDoc: "ఇవి కావాలి: ", errFill: "ఇది నింపండి: ", big: "ఫైల్ 5 MB లోపు ఉండాలి.", type: "ఫోటోలు (JPG/PNG) లేదా PDF మాత్రమే." },
+  hi: { ttl: "📝 ऑनलाइन सेवाएँ", jobs: "💼 नौकरी आवेदन", all: "सभी", id: "🪪 ID कार्ड", forms: "📄 फ़ॉर्म (PDF)", dl: "PDF डाउनलोड", fillOn: "ऑनलाइन भरें – हम आवेदन करेंगे", formsNote: "फ़ॉर्म डाउनलोड करके प्रिंट करें, या ऑनलाइन भरें – हम आवेदन करेंगे।", cert: "📜 प्रमाण पत्र", job: "💼 नौकरी", other: "📝 अन्य", need: "क्या चाहिए", opt: "अगर हो",
+    photo: "📷 कैमरा", file: "📂 गैलरी / फ़ाइल", name: "आपका नाम", phone: "आपका मोबाइल नंबर", consent: (d) => `मैं NETZONE को ये दस्तावेज़ सिर्फ़ इस आवेदन के लिए इस्तेमाल करने की अनुमति देता/देती हूँ। काम पूरा होने के ${d} दिन बाद ये अपने-आप डिलीट हो जाएँगे।`,
+    send: "दस्तावेज़ भेजें", sending: "भेज रहे हैं…", fee: "फ़ीस", feeLater: "जाँच के बाद दुकान चार्ज बताएगी।", payNow: "भेजने के बाद ऑनलाइन पे करें", lock: "🔒 आपके दस्तावेज़ सिर्फ़ दुकान देखती है। OTP चाहिए तो आवेदन करते समय सिर्फ़ My requests में माँगा जाएगा – फ़ोन पर OTP माँगने वाले को कभी न बताएँ।",
+    bdT: "💰 शुल्क", bGovt: "परीक्षा / सरकारी फ़ीस", bApp: "आवेदन शुल्क (NETZONE)", bAi: "AI / प्रोसेसिंग शुल्क", bTot: "कुल", bGovtLater: "परीक्षा फ़ीस: जाँच के बाद बताएँगे", myCat: "आपकी श्रेणी", pwdL: "दिव्यांग", fem: "महिला",
+    latest: "🔔 नौकरी नोटिफ़िकेशन व प्रवेश परीक्षाएँ", seeAll: "प्रोफ़ाइल बनाएँ – सिर्फ़ अपनी योग्य नौकरियाँ देखें →", left: d => d === 0 ? "आज आख़िरी दिन" : `${d} दिन बाकी`, last: "आख़िरी तारीख", forJob: "आवेदन",
+    sent: "✅ आवेदन भेज दिया!", sentSub: "हम आवेदन करके 📬 मेरी रिक्वेस्ट में अपडेट देंगे।", my: "📬 मेरी रिक्वेस्ट", more: "एक और आवेदन", pay: "💳 अभी पे करें",
+    errName: "अपना नाम लिखें।", errPhone: "सही 10 अंकों का मोबाइल नंबर लिखें।", errCons: "अनुमति बॉक्स पर टिक करें।", errDoc: "ये जोड़ें: ", errFill: "भरें: ", big: "फ़ाइल 5 MB से कम हो।", type: "सिर्फ़ फ़ोटो (JPG/PNG) या PDF।" }
+};
+const t = k => (T[lang] && T[lang][k]) || T.en[k];
+const nm = o => (lang === "te" && o.te) ? o.te : o.en;
+$("lang").value = lang;
+$("lang").onchange = () => { lang = $("lang").value; try { localStorage.setItem("nzLang", lang); } catch {} cur ? openApp(cur, true) : list(); };
+
+let CAT = null, cat = sp.get("c") || "", cur = null, files = {}, NT = null, notice = null, CHG = null, NTALL = null;
+let prof = (() => { try { return JSON.parse(localStorage.getItem("nzProfile") || "null") || {}; } catch { return {}; } })();
+const daysLeft = d => { if (!d) return null; const t0 = new Date(new Date().toDateString()); return Math.round((new Date(d + "T00:00:00") - t0) / 864e5); };
+const fmtD = d => d ? new Date(d + "T00:00:00").toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" }) : "";
+async function loadNotices() {
+  if (NT) return NT;
+  try { const j = await fetch(`${API}/shop?notices=all`).then(r => r.json()); NTALL = j.notices || []; CHG = j.charges || null; NT = NTALL.filter(n => n.kind === "job"); } catch { NT = []; NTALL = []; }
+  return NT;
+}
+const me = (() => { try { return JSON.parse(localStorage.getItem("nzCustomer") || "{}"); } catch { return {}; } })();
+
+async function load() {
+  try { CAT = await fetch(`${API}/shop?apps=1`).then(r => r.json()); }
+  catch { $("main").innerHTML = `<div class="card">Network problem – please try again.<a class="btn" href="">↻ Retry</a></div>`; return; }
+  if (sp.get("n")) { await loadNotices(); notice = NTALL.find(x => x.id === sp.get("n")) || null; }
+  route(true);
+}
+// Back button: list ⇄ form are separate history steps, so phone Back / ‹ returns to the list, not the home page
+function route(first) {
+  const q = new URLSearchParams(location.search), a = q.get("a"), app = a && (CAT.apps.find(x => x.id === a) || (q.get("n") && (CAT.apps.find(x => x.id === (a === "exam" ? "other" : "jobGovt")) || CAT.apps.find(x => x.id === "other"))));
+  if (q.has("c") || !a) cat = q.get("c") || (first ? cat : "");
+  if (app) { if (first && history.replaceState) history.replaceState({ nz: "form", first: true }, ""); openApp(app, false, true); }
+  else list();
+}
+window.addEventListener("popstate", () => { if (CAT) route(false); });
+function list() {
+  cur = null; notice = null; $("bk").href = "/"; $("bk").onclick = null;
+  $("ttl").textContent = cat === "job" ? t("jobs") : t("ttl"); document.title = $("ttl").textContent + " · NETZONE";
+  if (cat === "job") { location.replace("/job-notifications"); return; }   // job & exam applications start from the notification itself
+  const cats = ["", "id", "cert", "other"].filter(c => !c || CAT.apps.some(x => x.cat === c)).concat((CAT.forms || []).length ? ["forms"] : []);
+  if (cat === "forms") return listForms(cats);
+  const l = CAT.apps.filter(x => x.cat !== "job" && (!cat || x.cat === cat));
+  $("main").innerHTML = `<div class="chips">${cats.map(c => `<button class="chip${c === cat ? " on" : ""}" data-c="${c}">${c ? t(c) : t("all")}</button>`).join("")}</div>
+    <div class="list">${l.map(x => `<button class="it" data-a="${esc(x.id)}"><i>${esc(x.icon)}</i><span><b>${esc(nm(x))}</b><small>${x.fee ? `${t("fee")} ${money(x.fee)} · ` : ""}${x.docs.length} ${lang === "te" ? "డాక్యుమెంట్లు" : "documents"}</small></span></button>`).join("")}</div>
+    <p class="lock">${t("lock")}</p>`;
+  if (cat === "job" || !cat) showLatest();
+  document.querySelectorAll(".chips .chip").forEach(b => b.onclick = () => { cat = b.dataset.c; history.replaceState(null, "", cat ? `?c=${cat}` : location.pathname); list(); });
+  document.querySelectorAll(".it").forEach(b => b.onclick = () => openApp(CAT.apps.find(x => x.id === b.dataset.a)));
+}
+function listForms(cats) {
+  const groups = [...new Set(CAT.forms.map(f => f.group))];
+  $("main").innerHTML = `<div class="chips">${cats.map(c => `<button class="chip${c === cat ? " on" : ""}" data-c="${c}">${c ? t(c) : t("all")}</button>`).join("")}</div>
+    <p class="mut" style="margin:0 0 10px">${t("formsNote")}</p>
+    ${groups.map(g => `<h3 style="margin:14px 0 8px;font-size:15px">${esc(g)}</h3><div class="list">${CAT.forms.filter(f => f.group === g).map(f => `<div class="it" style="cursor:default"><i>📄</i><span><b>${esc((lang === "te" && f.te) || f.title)}</b>${f.note ? `<small>${esc(f.note)}</small>` : ""}
+      <span style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap"><a class="chip" style="text-decoration:none" href="${API}/shop?form=${encodeURIComponent(f.id)}" target="_blank" rel="noopener">⬇️ ${t("dl")}</a>
+      <button class="chip" data-fill="${esc(f.id)}">✍️ ${t("fillOn")}</button></span></span></div>`).join("")}</div>`).join("")}
+    <p class="lock">${t("lock")}</p>`;
+  document.querySelectorAll(".chips .chip").forEach(b => b.onclick = () => { cat = b.dataset.c; history.replaceState(null, "", cat ? `?c=${cat}` : location.pathname); list(); });
+  document.querySelectorAll("[data-fill]").forEach(b => b.onclick = () => {
+    const f = CAT.forms.find(x => x.id === b.dataset.fill), app = CAT.apps.find(x => x.id === f.appId) || CAT.apps.find(x => x.id === "other");
+    if (!app) return; openApp(app);
+    const el = document.querySelector('[data-f="need"]') || document.querySelector('[data-f="certType"]') || document.querySelector('[data-f="job"]');
+    if (el && el.tagName !== "SELECT" && !el.value) el.value = f.title;
+  });
+}
+function showLatest() {
+  if (cur || !$("main").querySelector(".chips")) return;
+  const box = document.createElement("a"); box.className = "nts nt"; box.href = cat === "job" ? "/job-notifications" : "/job-notifications"; box.style.cssText = "flex:none;margin-bottom:14px";
+  box.innerHTML = `<b>${t("latest")}</b><small>${t("seeAll")}</small>`;
+  $("main").prepend(box);
+}
+function openApp(app, keep, fromRoute) {
+  cur = app; if (!keep) files = {};
+  if (!fromRoute && !keep) history.pushState({ nz: "form" }, "", `?a=${app.id}${notice ? "&n=" + notice.id : ""}`);
+  $("ttl").textContent = `${app.icon} ${nm(app)}`; document.title = nm(app) + " · NETZONE";
+  $("bk").onclick = e => { e.preventDefault();
+    if (history.state && history.state.nz === "form" && !history.state.first) history.back();
+    else { history.replaceState(null, "", cat ? `?c=${cat}` : location.pathname); list(); } };
+  const days = CAT.docDays || 15;
+  $("main").innerHTML = `${notice ? `<div class="picked">✅ ${t("forJob")}: <b>${esc(notice.title)}</b><br><span class="mut">${esc(notice.org)}${notice.lastDate ? ` · ${t("last")}: ${fmtD(notice.lastDate)}` : ""}${notice.fee ? " · " + esc(notice.fee) : ""}</span></div>` : ""}<div class="card need"><b>📋 ${t("need")}</b><ul>${app.docs.map(d => `<li>${esc(nm(d))} ${d.req ? `<span class="req">*</span>` : `<span class="mut">(${t("opt")})</span>`}</li>`).join("")}</ul>
+      ${app.note ? `<p style="margin:10px 0 0">💡 ${esc(app.note)}</p>` : ""}</div>
+    <div class="card">
+      ${COUNTER ? `<div class="magic" style="border-color:#25d366;background:#25d36622"><b>💵 Counter mode · ${esc(COUNTER.name)}</b><div class="mut">Customer కి online payment అడగదు – డబ్బు counter లో cash తీసుకోండి. Customer పేరు, mobile కింద టైప్ చేయండి.</div></div>` : ""}
+      ${app.fields.length >= 2 ? `<div class="magic"><b>① Documents పెట్టండి · Add your documents</b><div class="mut">Aadhaar, voter ID, 10th memo లాంటివి ఫోటో తీసి పెట్టండి – కింద వివరాలు వాటంతట అవే నిండుతాయి. టైప్ చేయాల్సిన పని లేదు.</div><div class="mut" id="mgMsg" style="margin-top:6px"></div></div>` : ""}
+      ${(() => { const isAddr = d => !d.req && ["addr", "proof"].includes(d.k), main = app.docs.filter(d => d.req || ["aadhaar", "photo"].includes(d.k)), adr = app.docs.filter(d => !main.includes(d) && isAddr(d)), more = app.docs.filter(d => !main.includes(d) && !adr.includes(d));
+        const box = d => `<div class="doc" id="d_${d.k}"><div class="h"><span>${d.kind === "img" ? "🖼" : "📄"} ${esc(nm(d))} ${d.req ? `<span class="req">*</span>` : ""}</span><span class="mut" id="n_${d.k}"></span></div>
+        <div class="thumbs" id="t_${d.k}"></div>
+        <div class="bt"><label>${t("photo")}<input type="file" accept="image/*" capture="environment" data-d="${d.k}" hidden></label><label>${t("file")}<input type="file" accept="${d.kind === "img" ? "image/*" : "image/*,application/pdf"}" multiple data-d="${d.k}" hidden></label></div></div>`;
+        return main.map(box).join("")
+          + (adr.length ? `<label class="chk" style="margin:10px 0"><input type="checkbox" id="adrOn"> <span>📍 ${lang === "te" ? "ఆధార్‌లో ఉన్న అడ్రస్ కాకుండా వేరే అడ్రస్ ఉంది – అడ్రస్ రుజువు పెడతాను" : "My address is not as in Aadhaar – I will add an address proof"}</span></label><div id="adrBox" hidden>${adr.map(box).join("")}</div>` : "")
+          + (more.length ? `<button type="button" class="btn" id="moreDocs" style="background:transparent;color:#fff;border:1.5px dashed rgba(255,255,255,.45);margin:8px 0;font-size:15px">➕ ${lang === "te" ? "ఇంకా documents add చేయండి (ఉంటే)" : "Add more documents (if any)"}</button><div id="moreBox" hidden>${more.map(box).join("")}</div>` : ""); })()}
+      ${app.fields.length ? `<div class="magic" style="margin-top:14px"><b>② వివరాలు చెక్ చేయండి · Check your details</b><div class="mut">ఆకుపచ్చ boxes documents నుండి వచ్చాయి. తప్పుంటే సరిచేయండి. ఖాళీగా ఉన్నవి మీకు తెలిస్తే నింపండి – లేకపోతే documents నుండి మేమే నింపుతాం.</div></div>` : ""}
+      ${app.fields.map(f => `<label class="l">${esc(nm(f))}${f.req ? ` <span class="req">*</span>` : ""}</label>${f.type === "textarea" ? `<textarea data-f="${f.k}" rows="2"></textarea>` : f.type === "select" ? `<select data-f="${f.k}"><option value="">–</option>${(f.opts || []).map(o => `<option>${esc(o)}</option>`).join("")}</select>` : `<input data-f="${f.k}" type="${f.type === "date" ? "date" : f.type === "number" ? "number" : "text"}"${f.type === "number" ? ' inputmode="numeric"' : ""}>`}`).join("")}
+      <label class="l">${t("name")} <span class="req">*</span></label><input id="nm" autocomplete="off" placeholder="${lang === "te" ? "Document నుండి వస్తుంది" : "Comes from the document"}">
+      <label class="l">${t("phone")} <span class="req">*</span></label><input id="ph" type="tel" inputmode="numeric" maxlength="10" value="${esc(me.phone || "")}">
+      ${notice && CHG ? `<div class="need" style="margin-top:14px"><b>${t("bdT")}</b>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin:8px 0"><select id="qCat" style="flex:1;padding:9px;border-radius:10px">${[["OC", "OC / General"], ["BC", "BC / OBC"], ["SC", "SC"], ["ST", "ST"], ["EWS", "EWS"]].map(([k, l]) => `<option value="${k}"${k === (prof.cat || "OC") ? " selected" : ""}>${t("myCat")}: ${l}</option>`).join("")}</select>
+        <label class="mut" style="display:flex;gap:6px;align-items:center"><input type="checkbox" id="qFem" style="width:20px;height:20px"${prof.gender === "female" ? " checked" : ""}> ${t("fem")}</label>
+        <label class="mut" style="display:flex;gap:6px;align-items:center"><input type="checkbox" id="qPwd" style="width:20px;height:20px"${prof.pwd ? " checked" : ""}> ${t("pwdL")}</label></div>
+        <div id="qBox"></div></div>` : ""}
+      <p class="mut" style="margin-top:12px"${notice && CHG ? " hidden" : ""}>${app.fee ? `${t("fee")}: <b style="color:#ffd23f">${money(app.fee)}</b>${app.payNow ? ` · ${t("payNow")}` : ""}` : t("feeLater")}</p>
+      <label class="chk"><input type="checkbox" id="cons"> <span>${esc(t("consent")(days))}</span></label>
+      <p class="lock">${t("lock")}</p>
+      <button class="btn" id="go">${t("send")}</button><div class="bar" id="bar" hidden><div></div></div><div class="err" id="er"></div>
+    </div>`;
+  document.querySelectorAll("input[data-d]").forEach(i => i.onchange = async () => { for (const f of [...i.files].slice(0, 4)) await addFile(i.dataset.d, f); i.value = ""; });
+  scans = 0; document.querySelectorAll("input[data-mg]").forEach(i => i.onchange = async () => { const f = i.files[0]; i.value = ""; if (f) magicFile(f); });
+  app.docs.forEach(d => drawDoc(d.k));
+  // details come ONLY from the uploaded documents (the applicant may be someone else) – never from the saved profile
+  if ($("adrOn")) $("adrOn").onchange = () => { $("adrBox").hidden = !$("adrOn").checked; };
+  if ($("moreDocs")) $("moreDocs").onclick = () => { $("moreBox").hidden = false; $("moreDocs").hidden = true; };
+  if (notice && CHG) { ["qCat", "qFem", "qPwd"].forEach(id => $(id).onchange = drawQuote); drawQuote(); }
+  if (notice) { const j = document.querySelector('[data-f="job"]') || document.querySelector('[data-f="need"]'); if (j && !j.value) j.value = `${notice.title} (${notice.org})`.slice(0, 190); }
+  document.querySelectorAll("[data-f], #nm").forEach(el => el.addEventListener("input", () => el.classList.remove("filled")));
+  $("go").onclick = submit;
+  window.scrollTo(0, 0);
+}
+const qProf = () => ({ cat: $("qCat").value, gender: $("qFem").checked ? "female" : "male", pwd: $("qPwd").checked });
+function drawQuote() {
+  const q = NZElig.quote(notice, qProf(), CHG), L = { govt: t("bGovt"), app: t("bApp"), ai: t("bAi") };
+  $("qBox").innerHTML = `<table style="width:100%;font-size:14.5px">${q.lines.map(l => `<tr><td>${L[l.k]}</td><td style="text-align:right;font-weight:800">₹${l.amount}</td></tr>`).join("")}
+    ${q.govtKnown ? "" : `<tr><td colspan="2" class="mut">${t("bGovtLater")}</td></tr>`}
+    ${q.lines.length ? "" : "<!--"}<tr><td style="border-top:1px solid rgba(255,255,255,.3);padding-top:6px"><b>${t("bTot")}</b></td><td style="text-align:right;border-top:1px solid rgba(255,255,255,.3);padding-top:6px;font-size:18px;font-weight:900;color:#ffd23f">₹${q.total}${q.govtKnown ? "" : " +"}</td></tr>${q.lines.length ? "" : "-->"}</table>
+    ${q.payNow ? `<p class="mut" style="margin:6px 0 0">${t("payNow")}</p>` : ""}`;
+}
+function shrink(file, max = 1800) {
+  return new Promise((ok, bad) => { const img = new Image(), u = URL.createObjectURL(file);
+    img.onload = () => { const k = Math.min(1, max / Math.max(img.width, img.height)), c = document.createElement("canvas"); c.width = Math.round(img.width * k); c.height = Math.round(img.height * k);
+      const x = c.getContext("2d"); x.fillStyle = "#fff"; x.fillRect(0, 0, c.width, c.height); x.drawImage(img, 0, 0, c.width, c.height); URL.revokeObjectURL(u); ok(c.toDataURL("image/jpeg", .85)); };
+    img.onerror = () => bad(Error(t("type"))); img.src = u; });
+}
+const readB64 = f => new Promise((ok, bad) => { const r = new FileReader(); r.onload = () => ok(r.result); r.onerror = bad; r.readAsDataURL(f); });
+// ---------- 🪄 auto fill from an ID photo (server asks AI to read it; Aadhaar number is never filled) ----------
+const ID_KEYS = ["aadhaar", "epicCard", "age", "addr", "proof", "dobProof", "ssc", "panCard"];
+let scans = 0;
+const emptyBoxes = () => cur.fields.filter(f => { const el = document.querySelector(`[data-f="${f.k}"]`); return el && !el.value.trim(); }).length;
+async function magicFile(f) {
+  try { if (!/^image\//.test(f.type)) throw Error("Photo only (JPG / PNG)"); const data = await shrink(f, 1600);
+    const k = ID_KEYS.find(k => cur.docs.some(d => d.k === k) && !(files[k] || []).length);
+    if (k) { (files[k] = files[k] || []).push({ name: f.name.replace(/\.(heic|heif|png|webp)$/i, ".jpg"), data, pdf: false }); drawDoc(k); }
+    await magic(data, k === "aadhaar");
+  } catch (e) { $("mgMsg").textContent = "⚠ " + e.message; }
+}
+async function magic(data, fresh, more) {
+  if (scans >= 10) return; scans++;
+  const m = $("mgMsg"); if (m) m.textContent = "⏳ Document చదువుతున్నాం… Reading your document…";
+  try {
+    const r = await post({ action: "appScan", appId: cur.id, data, ...(more && more.length ? { more } : {}) });
+    let n = 0;
+    const may = el => el && (!el.value.trim() || (fresh && el.classList.contains("filled")));   // Aadhaar: replace earlier auto values, keep what the customer typed
+    for (const [k, v] of Object.entries(r.fields || {})) { const el = document.querySelector(`[data-f="${k}"]`); if (may(el) && v) { el.value = v; el.classList.add("filled"); n++; } }
+    if (r.fields && r.fields.fullName && may($("nm"))) { $("nm").value = r.fields.fullName; $("nm").classList.add("filled"); }
+    // relation not sure (C/O) → red box until the customer picks S/O, D/O or W/O
+    const rt = document.querySelector('[data-f="relType"]');
+    if (rt && (r.ask || []).includes("relType") && !rt.value) { rt.classList.remove("filled"); rt.classList.add("askme"); rt.onchange = () => rt.classList.toggle("askme", !rt.value); }
+    const tips = [];
+    if (rt && rt.classList.contains("askme")) tips.push(`🔴 Aadhaar లో "${esc(r.relWord || "C/O")}" ఉంది – <b>Relation</b> (Father / Mother / Husband) మీరే ఎంచుకోండి.`);
+    if (r.noAddr) tips.push("📍 Address దొరకలేదు – Aadhaar <b>వెనుక వైపు (address ఉన్న side)</b> photo కూడా ఇదే box లో పెట్టండి.");
+    if (m) m.innerHTML = (n ? `✅ ${n} వివరాలు నిండాయి (ఆకుపచ్చ boxes) – ఒకసారి చెక్ చేయండి.` : "ఈ ఫోటో నుండి వివరాలు దొరకలేదు – క్లియర్ ఫోటో పెట్టండి.") + (tips.length ? "<br>" + tips.join("<br>") : "");
+  } catch (e) { if (m) m.innerHTML = "ℹ️ ఇప్పుడు ఆటో గా చదవలేకపోయాం – పర్లేదు, documents పెట్టి Send నొక్కండి, వివరాలు మేమే నింపుతాం." + `<br><small style="opacity:.7">(${esc(e.message || "")})</small>`; }
+}
+async function addFile(k, f) {
+  $("er").textContent = "";
+  try {
+    const pdf = f.type === "application/pdf" || /\.pdf$/i.test(f.name);
+    if (!pdf && !/^image\//.test(f.type)) throw Error(t("type"));
+    if (pdf && f.size > 5 * 1048576) throw Error(t("big"));
+    const data = pdf ? await readB64(f) : await shrink(f);
+    (files[k] = files[k] || []).push({ name: f.name.replace(/\.(heic|heif|png|webp)$/i, ".jpg"), data, pdf });
+    drawDoc(k);
+    const dk = cur.docs.find(d => d.k === k);
+    if (k === "aadhaar" && cur.fields.length >= 2) { const l = files.aadhaar; magic(l[0].data, true, l.slice(1, 3).map(f => f.data)); }   // all Aadhaar sides read together
+    else if (!(dk && dk.kind === "img") && cur.fields.length >= 2 && emptyBoxes() >= 1) magic(data, false);   // any document added → read it and fill the empty boxes
+  } catch (e) { $("er").textContent = "⚠ " + e.message; }
+}
+function drawDoc(k) {
+  const l = files[k] || [];
+  $("t_" + k).innerHTML = l.map((f, i) => `<div style="${f.pdf ? "" : `background-image:url(${f.data})`}">${f.pdf ? "PDF<br>" + esc(f.name.slice(0, 14)) : ""}<button data-x="${i}">×</button></div>`).join("");
+  $("t_" + k).querySelectorAll("[data-x]").forEach(b => b.onclick = () => { l.splice(+b.dataset.x, 1); drawDoc(k); });
+  $("d_" + k).classList.toggle("ok", l.length > 0); $("n_" + k).textContent = l.length ? `✓ ${l.length}` : "";
+}
+async function post(body) {
+  const r = await fetch(`${API}/shop`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+  const j = await r.json().catch(() => ({})); if (!r.ok) throw Error(j.error || "Please try again"); return j;
+}
+function err(m, el) { $("er").textContent = "⚠ " + m; (el || $("er")).scrollIntoView({ block: "center", behavior: "smooth" }); }
+async function submit() {
+  const app = cur, fields = {};
+  // details can come from the documents: if a proof is attached, empty boxes are filled by us (on the server) from it
+  const hasProof = app.docs.some(d => d.kind !== "img" && (files[d.k] || []).length);
+  for (const f of app.fields) { const el = document.querySelector(`[data-f="${f.k}"]`); fields[f.k] = el.value.trim(); if (f.req && !fields[f.k] && !hasProof) return err(t("errFill") + nm(f), el); }
+  const miss = app.docs.filter(d => d.req && !(files[d.k] || []).length);
+  if (miss.length) return err(t("errDoc") + miss.map(nm).join(", "), $("d_" + miss[0].k));
+  const name = $("nm").value.trim(), phone = $("ph").value.replace(/\D/g, "").slice(-10);
+  if (name.length < 2) return err(t("errName"), $("nm")); if (!/^[6-9]\d{9}$/.test(phone)) return err(t("errPhone"), $("ph"));
+  if (!$("cons").checked) return err(t("errCons"), $("cons"));
+  $("go").disabled = true; $("go").textContent = t("sending"); $("bar").hidden = false; $("er").textContent = "";
+  try {
+    const s = await post({ action: "appStart", appId: app.id, name, phone, fields, consent: true, autoFill: hasProof, ...(notice && CHG ? { noticeId: notice.id, profile: qProf() } : notice ? { noticeId: notice.id } : {}), pushToken: COUNTER ? "" : (() => { try { return localStorage.getItem("nzPushTok") || ""; } catch { return ""; } })(), ...(COUNTER ? { counter: COUNTER.t } : {}) });
+    const all = Object.entries(files).flatMap(([k, l]) => l.map(f => ({ k, ...f })));
+    for (let i = 0; i < all.length; i++) { await post({ action: "appFile", id: s.id, tok: s.tok, key: all[i].k, name: all[i].name, data: all[i].data }); $("bar").firstElementChild.style.width = Math.round((i + 1) / all.length * 100) + "%"; }
+    const d = await post({ action: "appDone", id: s.id, tok: s.tok });
+    try { me.name = name; me.phone = phone; localStorage.setItem("nzCustomer", JSON.stringify(me));
+      const L = JSON.parse(localStorage.getItem("nzLeads") || "[]").filter(x => x.id !== s.id); L.unshift({ id: s.id, at: Date.now() }); localStorage.setItem("nzLeads", JSON.stringify(L.slice(0, 40))); } catch {}
+    files = {};
+    $("main").innerHTML = `<div class="card" style="text-align:center"><div style="font-size:60px">✅</div><h2>${t("sent")}</h2><p class="mut">${t("sentSub")}</p>
+      ${d.payNow && d.payAmount ? `<a class="btn" href="/svc?s=my&pay=${s.id}">${t("pay")} ${money(d.payAmount)}</a>` : ""}
+      <a class="btn${d.payNow ? " g" : ""}" href="/track#requests">${t("my")}</a><button class="btn g" id="again">${t("more")}</button></div>`;
+    $("again").onclick = () => { notice = null; history.replaceState(null, "", location.pathname); list(); };
+    if (d.payNow && d.payAmount) setTimeout(() => location.href = `/svc?s=my&pay=${s.id}`, 1500);   // payment first: open the pay sheet right away
+  } catch (e) { err(e.message); $("go").disabled = false; $("go").textContent = t("send"); }
+}
+load();
+})();
+</script>
+<script src="/nz-bot.js" defer></script>
+</body>
+</html>

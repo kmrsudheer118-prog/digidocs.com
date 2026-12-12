@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#3b1470">
+<link rel="manifest" href="/manifest.json"><link rel="icon" href="/icon-192.png">
+<title>NETZONE services · Krishnalanka, Vijayawada</title>
+<meta name="description" content="NETZONE, Krishnalanka, Vijayawada: mobile & DTH recharge, bus and train tickets, new SIM numbers, mobile accessories, new & second-hand mobiles, mobile and laptop repair, ringtones.">
+<style>
+:root{--y:#ffd23f;--ink:#2a0d52;--glass:rgba(255,255,255,.08);--line:rgba(255,255,255,.16);--mut:#cdb9f2}
+*{box-sizing:border-box}
+html{background:#24084a}html,body{margin:0;min-height:100%}
+body{min-height:100vh;background:linear-gradient(180deg,#4b1a85 0%,#3a1470 420px,#24084a 100%);color:#fff;font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,"Nirmala UI","Noto Sans Telugu",Arial,sans-serif;-webkit-tap-highlight-color:transparent}
+.top{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:10px;padding:10px 12px;background:rgba(43,12,84,.94);border-bottom:1px solid var(--line)}
+.top a.bk{width:40px;height:40px;border-radius:12px;background:rgba(255,255,255,.12);display:grid;place-items:center;color:#fff;text-decoration:none;font-size:22px;font-weight:800;flex:none}
+.top h1{flex:1;margin:0;font-size:17px;display:flex;align-items:center;gap:8px;min-width:0}
+.top h1 img{width:26px;height:26px}
+.top select{background:rgba(255,255,255,.12);color:#fff;border:1px solid var(--line);border-radius:10px;padding:6px}
+.top select option{color:#111}
+.top a.my{color:#fff;text-decoration:none;font-size:20px;position:relative;padding:4px}
+.top a.my i{position:absolute;top:-2px;right:-4px;font-style:normal;background:#ff5252;color:#fff;border-radius:99px;font-size:10px;font-weight:800;padding:1px 5px}
+main{max-width:720px;margin:0 auto;padding:14px 12px 90px}
+.card{background:var(--glass);border:1px solid var(--line);border-radius:18px;padding:16px;margin-bottom:12px;box-shadow:0 8px 24px #0000002e}
+.card h2{margin:0 0 10px;font-size:17px}
+.mut{color:var(--mut);font-size:13.5px}
+.btn{display:block;width:100%;border:0;border-radius:14px;padding:14px;font:inherit;font-weight:800;font-size:16px;cursor:pointer;text-align:center;text-decoration:none;background:var(--y);color:var(--ink);margin-top:10px}
+.btn.g{background:rgba(255,255,255,.12);color:#fff}.btn.wa{background:#25d366;color:#05361a}.btn:disabled{opacity:.5}
+.row{display:flex;gap:8px}.row>*{flex:1}
+label.l{display:block;font-weight:700;font-size:13px;margin:10px 0 5px;color:#eadcff}
+input,select.f,textarea{width:100%;padding:12px;border:1.5px solid rgba(255,255,255,.22);border-radius:12px;font:inherit;background:rgba(255,255,255,.09);color:#fff}
+input::placeholder,textarea::placeholder{color:#bfa9e8}
+input[type=date]{color-scheme:dark}
+select.f option{color:#111}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1.5px solid rgba(255,255,255,.22);background:rgba(255,255,255,.08);color:#fff;border-radius:99px;padding:8px 13px;font:inherit;font-weight:700;font-size:13.5px;cursor:pointer}
+.chip.on{background:var(--y);border-color:var(--y);color:var(--ink)}
+.ops{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px}
+.op{border:2.5px solid transparent;border-radius:14px;padding:12px 6px;font:inherit;font-weight:900;font-size:14.5px;cursor:pointer;color:#fff;letter-spacing:.3px;min-height:54px;box-shadow:0 4px 12px #0003}
+.op.on{border-color:var(--y);box-shadow:0 0 0 3px #ffd23f55,0 4px 12px #0003;transform:translateY(-1px)}
+.op small{display:block;font-size:10.5px;font-weight:700;opacity:.85}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.pc{position:relative;background:var(--glass);border:1px solid var(--line);border-radius:16px;overflow:hidden;cursor:pointer;display:flex;flex-direction:column}
+.pc .im{aspect-ratio:1;background:rgba(0,0,0,.25);display:grid;place-items:center;font-size:42px}
+.pc .im img{width:100%;height:100%;object-fit:cover}
+.pc .tx{padding:9px 10px 11px}.pc b{display:block;font-size:14px;line-height:1.25}
+.pc.sold{cursor:default}.pc.sold .im,.pc.sold .tx{filter:grayscale(1) blur(1.2px);opacity:.55}
+.pc .rib{position:absolute;top:14px;left:-30px;transform:rotate(-35deg);background:#ff5252;color:#fff;font-weight:900;font-size:13px;padding:3px 40px;letter-spacing:1px;z-index:2}
+.pc .tag{position:absolute;top:8px;right:8px;background:#00d6b4;color:#003b31;font-size:10.5px;font-weight:900;border-radius:99px;padding:2px 7px}
+.pr{font-weight:900;color:var(--y);font-size:16px;margin-top:3px}.pr s{color:var(--mut);font-weight:600;font-size:12.5px;margin-left:5px}
+.badge{display:inline-block;font-size:11px;font-weight:800;border-radius:99px;padding:2px 8px;background:#ff8a80;color:#3b0000;margin-top:4px}
+.badge.ok{background:#b8f5cf;color:#05361a}.badge.y{background:var(--y);color:var(--ink)}
+.sim{display:flex;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid var(--line)}
+.sim:last-child{border-bottom:0}
+.sim .n{flex:1;font-size:19px;font-weight:900;letter-spacing:.5px}.sim .n small{display:block;font-size:12px;font-weight:600;color:var(--mut);letter-spacing:0}
+.opt{font-size:12px;font-weight:800;border-radius:8px;padding:3px 8px;background:rgba(255,255,255,.14)}
+.sbtn{border:0;border-radius:12px;padding:10px 13px;background:var(--y);color:var(--ink);font:inherit;font-weight:800;cursor:pointer}
+.rt{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.rt:last-child{border-bottom:0}
+.rt .p{width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.14);color:#fff;font-size:18px;cursor:pointer;flex:none}
+.rt .p.on{background:var(--y);color:var(--ink)}
+.rt .i{flex:1;min-width:0}.rt .i b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rt a{border-radius:12px;padding:10px 12px;background:var(--y);color:var(--ink);font-weight:800;text-decoration:none;font-size:14px}
+.soon{text-align:center;padding:34px 16px}
+.soon .ic{font-size:64px}.soon .ic img{width:72px}.soon h2{font-size:22px;margin:10px 0 4px}
+.rules{white-space:pre-line;background:rgba(255,210,63,.1);border:1px solid rgba(255,210,63,.4);border-radius:14px;padding:12px;font-size:14px}
+.chk{display:flex;gap:10px;align-items:center;margin-top:10px;font-weight:700}
+.chk input{width:22px;height:22px;accent-color:var(--y)}
+.tabs{display:flex;gap:8px;margin-bottom:12px}.tabs .chip{flex:1;text-align:center;padding:11px}
+.ov{position:fixed;inset:0;background:rgba(10,0,25,.6);display:flex;align-items:flex-end;justify-content:center;z-index:20}
+.sheet{width:100%;max-width:560px;max-height:92vh;overflow:auto;background:#36106a;border:1px solid var(--line);border-radius:22px 22px 0 0;padding:18px 16px 24px}
+.gal{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory}
+.gal img{flex:none;width:86%;max-height:320px;object-fit:contain;border-radius:14px;background:rgba(0,0,0,.25);scroll-snap-align:center}
+.gal img:only-child{width:100%}
+.ph{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.ph div{width:74px;height:74px;border-radius:12px;background:rgba(255,255,255,.1) center/cover;position:relative}
+.ph div button{position:absolute;top:-6px;right:-6px;width:24px;height:24px;border-radius:50%;border:0;background:#ff5252;color:#fff;font-weight:900;cursor:pointer}
+.ph label{width:74px;height:74px;border-radius:12px;border:2px dashed rgba(255,255,255,.35);display:grid;place-items:center;font-size:28px;cursor:pointer}
+.err{color:#ffb4ab;font-weight:700;margin-top:8px;min-height:1px}
+.ok{color:#b8f5cf;font-weight:800}
+.empty{text-align:center;color:var(--mut);padding:24px 8px}
+.rq{padding:12px 0;border-bottom:1px solid var(--line)}.rq:last-child{border-bottom:0}
+.rq .h{display:flex;justify-content:space-between;gap:8px;align-items:center}
+.st{font-size:11.5px;font-weight:900;border-radius:99px;padding:3px 9px;white-space:nowrap}
+.st.new{background:#fff4cc;color:#6b4e00}.st.applied,.st.processing{background:#e5d4ff;color:#3b1470}.st.accepted{background:#cfe3ff;color:#0b3a8a}.st.paid{background:#b8f5cf;color:#05361a}.st.done{background:#00d6b4;color:#003b31}.st.rejected{background:#ffd0cc;color:#7a1408}
+.note{background:rgba(255,255,255,.08);border-radius:10px;padding:8px 10px;margin-top:6px;font-size:14px}
+.amts{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+
+/* PC / laptop: use the full width */
+@media(min-width:1000px){
+  .top{padding-left:max(24px,calc((100vw - 1240px)/2));padding-right:max(24px,calc((100vw - 1240px)/2))}
+  main{max-width:1240px;padding:22px 24px 90px}
+  main>.card,main>.tabs{max-width:860px;margin-left:auto;margin-right:auto}
+  main>#nCard{max-width:860px}
+  .grid{grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px}
+  .ops{grid-template-columns:repeat(auto-fill,minmax(140px,1fr))}
+  .op{min-height:68px;font-size:16px}
+  .ov{align-items:center}
+  .sheet{border-radius:22px;max-width:640px}
+  .gal img{max-height:420px}
+}
+[hidden]{display:none!important}
+</style>
+<script src="/seo.js" defer></script>
+</head>
+<body>
+<div class="top"><a class="bk" href="/" aria-label="Back">‹</a><h1 id="ttl">NETZONE</h1>
+  <a class="my" href="/svc?s=my" aria-label="My requests" id="myLink">📬<i id="myN" hidden></i></a>
+  <select id="lang" aria-label="Language"><option value="en">EN</option><option value="te">తె</option><option value="hi">हि</option></select></div>
+<main id="main"><div class="empty">Loading…</div></main>
+<script src="/push.js"></script>
+<script>
+(() => {
+"use strict";
+const API = "https://us-central1-netzone-da2c1.cloudfunctions.net";
+const $ = id => document.getElementById(id);
+const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+const money = p => "₹" + (p / 100).toLocaleString("en-IN", { maximumFractionDigits: 2 });
+const S = new URLSearchParams(location.search).get("s") || "";
+const IMG = { dthNew: "/ic/dth-new.svg", sim: "/ic/sim.svg", mobileRepair: "/ic/mobile-repair.svg", pcRepair: "/ic/pc-repair.svg", bus: "/ic/bus.svg", train: "/ic/train.svg" };
+
+const META = {
+  recharge: { ic: "📱", en: "Mobile recharge", te: "మొబైల్ రీఛార్జ్", hi: "मोबाइल रिचार्ज" },
+  dth: { ic: "📡", en: "DTH recharge", te: "DTH రీఛార్జ్", hi: "DTH रिचार्ज" },
+  dthNew: { ic: "🛰️", en: "New DTH connection", te: "కొత్త DTH కనెక్షన్", hi: "नया DTH कनेक्शन" },
+  bus: { ic: "🚌", en: "Bus tickets", te: "బస్ టికెట్లు", hi: "बस टिकट" },
+  train: { ic: "🚆", en: "Train tickets", te: "ట్రైన్ టికెట్లు", hi: "ट्रेन टिकट" },
+  sim: { ic: "📶", en: "New SIM – today's numbers", te: "కొత్త SIM – ఈరోజు నంబర్లు", hi: "नया SIM – आज के नंबर" },
+  accessories: { ic: "🎧", en: "Mobile accessories", te: "మొబైల్ యాక్సెసరీస్", hi: "मोबाइल एक्सेसरीज़" },
+  newMobiles: { ic: "📲", en: "New mobiles", te: "కొత్త మొబైల్స్", hi: "नए मोबाइल" },
+  usedMobiles: { ic: "♻️", en: "Second-hand mobiles", te: "సెకండ్ హ్యాండ్ మొబైల్స్", hi: "सेकंड हैंड मोबाइल" },
+  mobileRepair: { ic: "🔧", en: "Mobile repair", te: "మొబైల్ రిపేర్", hi: "मोबाइल रिपेयर" },
+  pcRepair: { ic: "💻", en: "PC / Laptop repair", te: "PC / ల్యాప్‌టాప్ రిపేర్", hi: "PC / लैपटॉप रिपेयर" },
+  ringtones: { ic: "🎵", en: "Ringtones", te: "రింగ్‌టోన్స్", hi: "रिंगटोन" },
+  my: { ic: "📬", en: "My requests", te: "నా రిక్వెస్టులు", hi: "मेरी रिक्वेस्ट" }
+};
+const T = {
+  en: { soon: "Coming soon", soonSub: "We are adding this service. Please check again soon.", off: "This service is not available right now.", home: "← Back to home",
+    name: "Your name", phone: "Your mobile number", send: "Send request", sent: "✅ Request sent!", sentSub: "The shop will see it now. Follow it in 📬 My requests.", book: "Book", simNote: "Tap Book – we keep the number for you. Bring Aadhaar to activate.",
+    noItems: "Nothing here yet – please check again later.", order: "Order / Enquire", outStock: "Out of stock", delivery: "Delivery", dFree: "Free", dFreeAbove: a => `Free delivery above ${a}`, dItem: "Item", dCharge: "Delivery", dTotal: "Total", dNote: "Pay after the shop confirms", pickup: "🏪 Pickup at shop", local: "🛵 Local delivery", courier: "📦 Courier", addr: "Full address",
+    buy: "Buy a phone", sell: "Sell my phone", model: "Brand & model", price: "Your price ₹", cond: "Condition (scratches, battery…)", bill: "I have the original bill", box: "I have the box", rules: "Rules",
+    device: "Device (brand / model)", problem: "Problem", repairBtn: "Book repair", all: "All", play: "Play", dl: "⬇ Download", close: "Close",
+    rnum: "Mobile number to recharge", dnum: "DTH customer ID / registered number", operator: "Choose operator", amount: "Amount ₹", payNow: "💳 Pay now", payShop: "📝 Request – pay at shop",
+    rNote: "Pay now: recharge is done after the shop sees your payment. Request: pay cash at the shop.", from: "From", to: "To", date: "Journey date", pax: "Passengers", cls: "Class", time: "Preferred time / bus",
+    tNote: "Tell us your journey – we check seats and send you the fare. Pay after we confirm.", my: "My requests", noReq: "No requests yet on this phone.", pay: "💳 Pay", paidOk: "✅ Payment received!", payFail: "Payment not completed.",
+    notif: "🔔 Get notifications", notifOn: "🔔 Notifications on ✓", notifNo: "Notifications are blocked – allow them in Chrome settings.", notifSub: "Get a message when the shop accepts or finishes your request, and when new SIM numbers / phones arrive.",
+    specs: "RAM / storage / colour", neg: "Price is negotiable (buyers can make an offer)", photos: "Photos of the phone (up to 4)", post: "Send for approval", postNote: "The shop checks your phone details first. After approval it is shown to all customers.",
+    reqBuy: "🛒 Request to buy", offer: "🤝 Make an offer", yourOffer: "Your offer ₹", soldTxt: "SOLD", negTag: "Negotiable", st: { new: "Under review", accepted: "Accepted", paid: "Paid", applied: "Submitted", action: "📸 Action needed", processing: "In process", done: "Success ✅", rejected: "Not possible" }, qrT: "📸 Scan this QR with your phone and take your live photo:", qrDone: "✅ I have done it", del: "🗑 Delete", restore: "↩️ Restore", deleted: "Deleted requests", appNote: "Your documents are kept safe. Delete only hides it from this list – you can restore it.", ackDl: "📄 Download acknowledgement" },
+  te: { soon: "త్వరలో వస్తోంది", soonSub: "ఈ సర్వీస్ త్వరలో పెడుతున్నాం.", off: "ఈ సర్వీస్ ఇప్పుడు అందుబాటులో లేదు.", home: "← హోమ్‌కి",
+    name: "మీ పేరు", phone: "మీ మొబైల్ నంబర్", send: "రిక్వెస్ట్ పంపండి", sent: "✅ రిక్వెస్ట్ వచ్చింది!", sentSub: "షాప్‌కి ఇప్పుడే కనిపిస్తుంది. 📬 నా రిక్వెస్టుల్లో చూడండి.", book: "బుక్", simNote: "బుక్ నొక్కండి – నంబర్ మీ కోసం ఉంచుతాం. యాక్టివేషన్‌కి ఆధార్ తీసుకురండి.",
+    noItems: "ఇంకా ఏమీ లేవు – తర్వాత చూడండి.", order: "ఆర్డర్ / వివరాలు", outStock: "స్టాక్ లేదు", delivery: "డెలివరీ", dFree: "ఫ్రీ", dFreeAbove: a => `${a} పైన ఫ్రీ డెలివరీ`, dItem: "వస్తువు", dCharge: "డెలివరీ", dTotal: "మొత్తం", dNote: "షాప్ కన్ఫర్మ్ చేశాక పే చేయండి", pickup: "🏪 షాప్‌లో తీసుకోండి", local: "🛵 లోకల్ డెలివరీ", courier: "📦 కొరియర్", addr: "పూర్తి అడ్రస్",
+    buy: "ఫోన్ కొనండి", sell: "నా ఫోన్ అమ్మాలి", model: "బ్రాండ్ & మోడల్", price: "మీ ధర ₹", cond: "కండిషన్ (గీతలు, బ్యాటరీ…)", bill: "ఒరిజినల్ బిల్ ఉంది", box: "బాక్స్ ఉంది", rules: "నియమాలు",
+    device: "డివైస్ (బ్రాండ్ / మోడల్)", problem: "సమస్య", repairBtn: "రిపేర్ బుక్ చేయండి", all: "అన్నీ", play: "ప్లే", dl: "⬇ డౌన్‌లోడ్", close: "మూసివేయి",
+    rnum: "రీఛార్జ్ చేయాల్సిన నంబర్", dnum: "DTH కస్టమర్ ID / నంబర్", operator: "ఆపరేటర్ ఎంచుకోండి", amount: "అమౌంట్ ₹", payNow: "💳 ఇప్పుడే పే చేయండి", payShop: "📝 రిక్వెస్ట్ – షాప్‌లో క్యాష్",
+    rNote: "ఇప్పుడే పే చేస్తే, షాప్ చూసిన వెంటనే రీఛార్జ్ చేస్తారు. రిక్వెస్ట్ అయితే షాప్‌లో క్యాష్ ఇవ్వండి.", from: "ఎక్కడి నుంచి", to: "ఎక్కడికి", date: "ప్రయాణ తేదీ", pax: "ప్రయాణికులు", cls: "క్లాస్", time: "కావాల్సిన టైమ్ / బస్",
+    tNote: "మీ ప్రయాణ వివరాలు ఇవ్వండి – సీట్లు చూసి ధర పంపుతాం. కన్ఫర్మ్ అయ్యాక పే చేయండి.", my: "నా రిక్వెస్టులు", noReq: "ఈ ఫోన్‌లో ఇంకా రిక్వెస్టులు లేవు.", pay: "💳 పే", paidOk: "✅ పేమెంట్ వచ్చింది!", payFail: "పేమెంట్ పూర్తి కాలేదు.",
+    notif: "🔔 నోటిఫికేషన్లు ఆన్ చేయండి", notifOn: "🔔 నోటిఫికేషన్లు ఆన్ ✓", notifNo: "నోటిఫికేషన్లు బ్లాక్ అయ్యాయి – Chrome సెట్టింగ్స్‌లో అనుమతించండి.", notifSub: "షాప్ మీ రిక్వెస్ట్ యాక్సెప్ట్ / పూర్తి చేసినప్పుడు, కొత్త SIM నంబర్లు / ఫోన్లు వచ్చినప్పుడు మెసేజ్ వస్తుంది.",
+    specs: "RAM / స్టోరేజ్ / రంగు", neg: "ధర మాట్లాడుకోవచ్చు (కొనేవాళ్ళు ఆఫర్ ఇవ్వొచ్చు)", photos: "ఫోన్ ఫోటోలు (4 వరకు)", post: "అప్రూవల్‌కి పంపండి", postNote: "షాప్ ముందు మీ ఫోన్ వివరాలు చూస్తుంది. అప్రూవ్ అయ్యాక అందరికీ కనిపిస్తుంది.",
+    reqBuy: "🛒 కొనాలి", offer: "🤝 ఆఫర్ ఇవ్వండి", yourOffer: "మీ ఆఫర్ ₹", soldTxt: "అమ్ముడైంది", negTag: "బేరం", st: { new: "రివ్యూలో ఉంది", accepted: "యాక్సెప్ట్", paid: "పే అయింది", applied: "సబ్మిట్ చేశాం", action: "📸 మీరు చేయాల్సింది ఉంది", processing: "ప్రాసెస్‌లో", done: "విజయవంతం ✅", rejected: "కుదరదు" }, qrT: "📸 ఈ QR ని మీ ఫోన్ తో స్కాన్ చేసి లైవ్ ఫోటో తీయండి:", qrDone: "✅ చేశాను", del: "🗑 తీసేయి", restore: "↩️ తిరిగి తెచ్చు", deleted: "తీసేసినవి", appNote: "మీ డాక్యుమెంట్లు సురక్షితంగా ఉంటాయి. తీసేస్తే ఈ లిస్ట్ నుండి మాత్రమే దాగుతుంది – మళ్ళీ తెచ్చుకోవచ్చు.", ackDl: "📄 అక్నాలెడ్జ్‌మెంట్ డౌన్‌లోడ్" },
+  hi: { soon: "जल्द आ रहा है", soonSub: "यह सेवा जल्द शुरू होगी।", off: "यह सेवा अभी उपलब्ध नहीं है।", home: "← होम",
+    name: "आपका नाम", phone: "आपका मोबाइल नंबर", send: "रिक्वेस्ट भेजें", sent: "✅ रिक्वेस्ट भेज दी!", sentSub: "दुकान को अभी दिखेगी। 📬 मेरी रिक्वेस्ट में देखें।", book: "बुक", simNote: "बुक दबाएँ – नंबर आपके लिए रखेंगे। आधार लाएँ।",
+    noItems: "अभी कुछ नहीं – बाद में देखें।", order: "ऑर्डर / पूछताछ", outStock: "स्टॉक नहीं", delivery: "डिलीवरी", dFree: "मुफ़्त", dFreeAbove: a => `${a} से ऊपर मुफ़्त डिलीवरी`, dItem: "सामान", dCharge: "डिलीवरी", dTotal: "कुल", dNote: "दुकान की पुष्टि के बाद भुगतान करें", pickup: "🏪 दुकान से लें", local: "🛵 लोकल डिलीवरी", courier: "📦 कूरियर", addr: "पूरा पता",
+    buy: "फ़ोन खरीदें", sell: "मेरा फ़ोन बेचें", model: "ब्रांड और मॉडल", price: "आपकी कीमत ₹", cond: "हालत (स्क्रैच, बैटरी…)", bill: "ओरिजिनल बिल है", box: "बॉक्स है", rules: "नियम",
+    device: "डिवाइस (ब्रांड / मॉडल)", problem: "समस्या", repairBtn: "रिपेयर बुक करें", all: "सभी", play: "प्ले", dl: "⬇ डाउनलोड", close: "बंद करें",
+    rnum: "रिचार्ज करने वाला नंबर", dnum: "DTH कस्टमर ID / नंबर", operator: "ऑपरेटर चुनें", amount: "राशि ₹", payNow: "💳 अभी पे करें", payShop: "📝 रिक्वेस्ट – दुकान पर कैश",
+    rNote: "अभी पे करने पर दुकान देखते ही रिचार्ज करेगी। रिक्वेस्ट में दुकान पर कैश दें।", from: "कहाँ से", to: "कहाँ तक", date: "यात्रा तारीख", pax: "यात्री", cls: "क्लास", time: "पसंदीदा समय / बस",
+    tNote: "यात्रा की जानकारी दें – सीट देखकर किराया भेजेंगे। कन्फर्म होने पर पे करें।", my: "मेरी रिक्वेस्ट", noReq: "इस फ़ोन पर अभी कोई रिक्वेस्ट नहीं।", pay: "💳 पे", paidOk: "✅ पेमेंट मिल गया!", payFail: "पेमेंट पूरा नहीं हुआ।",
+    notif: "🔔 नोटिफिकेशन चालू करें", notifOn: "🔔 नोटिफिकेशन चालू ✓", notifNo: "नोटिफिकेशन ब्लॉक हैं – Chrome सेटिंग में अनुमति दें।", notifSub: "दुकान रिक्वेस्ट स्वीकार / पूरी करे, और नए SIM नंबर / फ़ोन आएँ तो मैसेज मिलेगा।",
+    specs: "RAM / स्टोरेज / रंग", neg: "कीमत पर मोलभाव हो सकता है", photos: "फ़ोन की फ़ोटो (4 तक)", post: "अप्रूवल के लिए भेजें", postNote: "दुकान पहले जाँच करेगी। अप्रूवल के बाद सबको दिखेगा।",
+    reqBuy: "🛒 खरीदना है", offer: "🤝 ऑफ़र दें", yourOffer: "आपका ऑफ़र ₹", soldTxt: "बिक गया", negTag: "मोलभाव", st: { new: "समीक्षा में", accepted: "स्वीकार", paid: "पे हुआ", applied: "सबमिट किया", action: "📸 आपको करना है", processing: "प्रक्रिया में", done: "सफल ✅", rejected: "संभव नहीं" }, qrT: "📸 इस QR को फ़ोन से स्कैन करके लाइव फ़ोटो लें:", qrDone: "✅ कर दिया", del: "🗑 हटाएँ", restore: "↩️ वापस लाएँ", deleted: "हटाए गए", appNote: "आपके दस्तावेज़ सुरक्षित हैं। हटाने से सिर्फ़ इस सूची से छिपता है।", ackDl: "📄 पावती डाउनलोड" }
+};
+let lang = (() => { try { return localStorage.getItem("nzLang") || "en"; } catch { return "en"; } })();
+const t = (k, ...a) => { const v = (T[lang] && T[lang][k]) || T.en[k]; return typeof v === "function" ? v(...a) : v; };
+const title = k => (META[k] && (META[k][lang] || META[k].en)) || "NETZONE";
+const icon = k => IMG[k] ? `<img src="${IMG[k]}" alt="">` : (META[k] ? META[k].ic : "🏪");
+$("lang").value = lang;
+$("lang").onchange = () => { lang = $("lang").value; try { localStorage.setItem("nzLang", lang); } catch {} render(); };
+
+let data = null, tab = "buy", cat = "", vapid = "";
+const me = (() => { try { return JSON.parse(localStorage.getItem("nzCustomer") || "{}"); } catch { return {}; } })();
+const myLeads = () => { try { return JSON.parse(localStorage.getItem("nzLeads") || "[]"); } catch { return []; } };
+const addLead = id => { try { const l = myLeads().filter(x => x.id !== id); l.unshift({ id, at: Date.now() }); localStorage.setItem("nzLeads", JSON.stringify(l.slice(0, 40))); } catch {} };
+
+async function load() {
+  try {
+    data = await fetch(`${API}/shop?s=${encodeURIComponent(S === "my" ? "" : S)}`).then(r => r.json());
+    vapid = data.vapidKey || "";
+    render();
+    if (S !== "my") refreshMyBadge();
+  } catch { $("main").innerHTML = `<div class="card empty">Network problem – please try again.<a class="btn" href="">↻ Retry</a></div>`; }
+}
+async function fetchMy() {
+  const ids = myLeads().map(x => x.id); const ph = me.phone || "";
+  if (!ids.length || !ph) return [];
+  try { return (await fetch(`${API}/shop?my=${ids.join(",")}&phone=${ph}`).then(r => r.json())).requests || []; } catch { return []; }
+}
+async function refreshMyBadge() {
+  const l = await fetchMy(); const seen = +(localStorage.getItem("nzLeadsSeen") || 0);
+  const n = l.filter(x => x.updated > seen && x.status !== "new").length + l.filter(x => x.status === "accepted" && x.payAmount && !x.paid).length;
+  $("myN").hidden = !n; $("myN").textContent = n;
+}
+
+function nameFields(pfx = "") {
+  return `<label class="l">${t("name")}</label><input id="${pfx}nm" autocomplete="name" value="${esc(me.name || "")}">
+    <label class="l">${t("phone")}</label><input id="${pfx}ph" type="tel" inputmode="numeric" maxlength="10" autocomplete="tel" value="${esc(me.phone || "")}">`;
+}
+
+function render() {
+  document.title = title(S) + " · NETZONE";
+  $("ttl").innerHTML = `${icon(S)} <span>${esc(title(S))}</span>`;
+  $("myLink").hidden = S === "my";
+  const m = $("main");
+  if (S === "my") return rMy();
+  const svc = data && data.services && data.services[S];
+  if (!META[S] || !svc || !svc.on) { m.innerHTML = `<div class="card soon"><div class="ic">🚫</div><h2>${t("off")}</h2><a class="btn g" href="/">${t("home")}</a></div>`; return; }
+  if (svc.soon) { m.innerHTML = `<div class="card soon"><div class="ic">${icon(S)}</div><h2>${t("soon")}</h2><p class="mut">${t("soonSub")}</p><a class="btn g" href="/">${t("home")}</a></div>`; return; }
+  ({ recharge: rRecharge, dth: rRecharge, dthNew: rDthNew, bus: rTicket, train: rTicket, sim: rSim, accessories: rProducts, newMobiles: rProducts, usedMobiles: rUsed, mobileRepair: rRepair, pcRepair: rRepair, ringtones: rRings })[S]();
+}
+
+/* ---------- recharge / DTH ---------- */
+const MOB_OPS = [["Jio", "#0a3a9c"], ["Airtel", "#d4001a"], ["Vi", "#e8262b,#7b2482"], ["BSNL", "#1b75bb"]];
+const DTH_OPS = [["Tata Play", "#5a1e8c"], ["Airtel DTH", "#d4001a"], ["Dish TV", "#e2231a"], ["d2h", "#7c2a8a"], ["Sun Direct", "#f28c00"]];
+const opBg = c => c.includes(",") ? `linear-gradient(135deg,${c})` : c;
+function rRecharge() {
+  const mob = S === "recharge", ops = mob ? MOB_OPS : DTH_OPS, amts = mob ? [99, 155, 199, 239, 299, 349, 399, 666, 719, 859] : [200, 250, 300, 400, 500, 1000];
+  $("main").innerHTML = `<div class="card"><label class="l" style="margin-top:0">${t("operator")}</label>
+      <div class="ops" id="ops">${ops.map(([n, c]) => `<button class="op" data-v="${esc(n)}" style="background:${opBg(c)}">${esc(n)}</button>`).join("")}</div>
+      <label class="l">${mob ? t("rnum") : t("dnum")}</label><input id="rn" type="tel" inputmode="numeric" maxlength="${mob ? 10 : 14}" value="${mob ? esc(me.phone || "") : ""}">
+      <label class="l">${t("amount")}</label><input id="ra" type="number" inputmode="numeric" min="10" max="10000">
+      <div class="amts">${amts.map(a => `<button class="chip" data-a="${a}">₹${a}</button>`).join("")}</div>
+      ${nameFields()}
+      <button class="btn" id="payNow">${t("payNow")}</button>
+      <button class="btn g" id="payShop">${t("payShop")}</button>
+      <p class="mut" style="margin:10px 0 0">${t("rNote")}</p><div class="err" id="er"></div></div>`;
+  let op = "";
+  document.querySelectorAll("#ops .op").forEach(b => b.onclick = () => { op = b.dataset.v; document.querySelectorAll("#ops .op").forEach(x => x.classList.toggle("on", x === b)); });
+  document.querySelectorAll(".amts .chip").forEach(b => b.onclick = () => { $("ra").value = b.dataset.a; document.querySelectorAll(".amts .chip").forEach(x => x.classList.toggle("on", x === b)); updPay(); });
+  const updPay = () => { const a = +$("ra").value; $("payNow").textContent = t("payNow") + (a >= 10 ? ` ₹${a}` : ""); };
+  $("ra").oninput = updPay;
+  const go = async now => {
+    const num = ($("rn").value || "").replace(/\D/g, ""), amt = +$("ra").value;
+    if (!op) return err("er", t("operator"));
+    if (mob ? !/^[6-9]\d{9}$/.test(num) : num.length < 6) return err("er", mob ? t("rnum") : t("dnum"));
+    if (!(amt >= 10 && amt <= 10000)) return err("er", t("amount") + " 10 – 10,000");
+    const r = await sendLead({ type: S, op, number: num, amount: amt, payLater: !now }, "er", true);
+    if (!r) return;
+    if (now) payFor(r.id, "er", r.payAmount); else doneSheet();
+  };
+  $("payNow").onclick = () => go(true); $("payShop").onclick = () => go(false);
+}
+function rDthNew() {
+  $("main").innerHTML = `<div class="card"><label class="l" style="margin-top:0">${t("operator")}</label>
+    <div class="ops" id="ops">${DTH_OPS.map(([n, c]) => `<button class="op" data-v="${esc(n)}" style="background:${opBg(c)}">${esc(n)}</button>`).join("")}</div>
+    <label class="l">${t("addr")}</label><textarea id="raddr" rows="2">${esc(me.address || "")}</textarea>
+    ${nameFields()}<button class="btn" id="go">${t("send")}</button><div class="err" id="er"></div></div>`;
+  let op = "";
+  document.querySelectorAll("#ops .op").forEach(b => b.onclick = () => { op = b.dataset.v; document.querySelectorAll("#ops .op").forEach(x => x.classList.toggle("on", x === b)); });
+  $("go").onclick = async () => { if (!op) return err("er", t("operator")); if (($("raddr").value || "").trim().length < 8) return err("er", t("addr"));
+    if (await sendLead({ type: "dthNew", op, item: `New DTH: ${op}`, address: $("raddr").value }, "er", true)) doneSheet(); };
+}
+
+/* ---------- bus / train tickets ---------- */
+function rTicket() {
+  const tr = S === "train", cls = tr ? ["SL", "3A", "2A", "1A", "CC", "2S", "Tatkal"] : ["AC Sleeper", "Non-AC Sleeper", "AC Seater", "Non-AC Seater"];
+  const today = new Date(Date.now() + 5.5 * 3600e3).toISOString().slice(0, 10);
+  $("main").innerHTML = `<div class="card"><p class="mut" style="margin-top:0">${t("tNote")}</p>
+    <div class="row"><div><label class="l">${t("from")}</label><input id="tf" value="Vijayawada"></div><div><label class="l">${t("to")}</label><input id="tt" placeholder="Hyderabad"></div></div>
+    <div class="row"><div><label class="l">${t("date")}</label><input id="td" type="date" min="${today}" value="${today}"></div><div><label class="l">${t("pax")}</label><input id="tp" type="number" min="1" max="9" value="1"></div></div>
+    <label class="l">${t("cls")}</label><div class="chips" id="tc">${cls.map((c, i) => `<button class="chip${i ? "" : " on"}" data-v="${esc(c)}">${esc(c)}</button>`).join("")}</div>
+    <label class="l">${t("time")}</label><input id="tm" placeholder="${tr ? "Night train / train no." : "Night 10 pm / Orange, APSRTC…"}">
+    ${nameFields()}<button class="btn" id="go">${t("send")}</button><div class="err" id="er"></div></div>`;
+  chipGroup("tc");
+  $("go").onclick = async () => {
+    const f = $("tf").value.trim(), to = $("tt").value.trim(), d = $("td").value, p = +$("tp").value || 1, c = document.querySelector("#tc .chip.on").dataset.v, tm = $("tm").value.trim();
+    if (f.length < 2) return err("er", t("from")); if (to.length < 2) return err("er", t("to")); if (!d) return err("er", t("date"));
+    const det = `${f} → ${to} · ${d} · ${p} pax · ${c}${tm ? " · " + tm : ""}`;
+    if (await sendLead({ type: S, item: `${f} → ${to} · ${d}`, details: det }, "er", true)) doneSheet();
+  };
+}
+
+/* ---------- SIM numbers ---------- */
+function rSim() {
+  const l = data.sims || [];
+  $("main").innerHTML = `<div class="card"><p class="mut" style="margin-top:0">${t("simNote")}</p>
+    ${l.length ? l.map(s => `<div class="sim"><div class="n">${esc(s.num.replace(/(\d{5})(\d{5})/, "$1 $2"))}<small>${esc(s.note)}${s.price ? (s.note ? " · " : "") + money(s.price) : ""}</small></div><span class="opt">${esc(s.op)}</span><button class="sbtn" data-n="${esc(s.num)}" data-o="${esc(s.op)}">${t("book")}</button></div>`).join("") : `<div class="empty">${t("noItems")}</div>`}
+    </div>${notifCard()}`;
+  wireNotif();
+  document.querySelectorAll(".sbtn").forEach(b => b.onclick = () => formSheet(`📶 ${b.dataset.n} · ${b.dataset.o}`, "", async lead => { if (await sendLead({ type: "sim", item: `${b.dataset.n} (${b.dataset.o})`, ...lead }, "fer", true)) doneSheet(); }));
+}
+
+/* ---------- products ---------- */
+function productGrid(list) {
+  if (!list.length) return `<div class="card empty">${t("noItems")}</div>`;
+  return `<div class="grid">${list.map((p, i) => { const sold = p.status === "sold";
+    return `<div class="pc${sold ? " sold" : ""}" data-i="${i}">${sold ? `<div class="rib">${t("soldTxt")}</div>` : ""}${p.negotiable && !sold ? `<span class="tag">${t("negTag")}</span>` : ""}
+    <div class="im">${p.img ? `<img loading="lazy" src="${API}/shop?m=${encodeURIComponent(p.img)}" alt="">` : icon(S)}</div>
+    <div class="tx"><b>${esc(p.name)}</b><div class="pr">${money(p.price)}${p.mrp > p.price ? `<s>${money(p.mrp)}</s>` : ""}</div>${p.inStock === false ? `<span class="badge">${t("outStock")}</span>` : ""}</div></div>`; }).join("")}</div>`;
+}
+function delivFee(c, m, price) { const d = (data.delivery && data.delivery[c]) || {}; if (m === "pickup") return 0; if (d.freeAbove > 0 && price >= d.freeAbove) return 0; return (m === "local" ? d.localFee : d.courierFee) || 0; }
+function delivChips(c) { const d = (data.delivery && data.delivery[c]) || { pickup: true }; const ms = ["pickup", "local", "courier"].filter(m => d[m]); return ms.length ? ms : ["pickup"]; }
+function openProduct(p) {
+  if (p.status === "sold") return;
+  const ms = delivChips(S), listing = p.kind === "listing";
+  const pics = listing ? p.photos : (p.img ? [p.img] : []);
+  formSheet(p.name, `${pics.length ? `<div class="gal">${pics.map(u => `<img src="${API}/shop?m=${encodeURIComponent(u)}" alt="">`).join("")}</div>` : ""}
+    <div class="pr" style="font-size:22px;margin-top:8px">${money(p.price)}${p.mrp > p.price ? `<s>${money(p.mrp)}</s>` : ""} ${p.negotiable ? `<span class="badge y">${t("negTag")}</span>` : ""}</div>
+    ${p.desc ? `<p style="white-space:pre-line;margin:8px 0">${esc(p.desc)}</p>` : ""}
+    ${listing ? `<div>${p.bill ? `<span class="badge ok">✓ Bill</span> ` : ""}${p.box ? `<span class="badge ok">✓ Box</span>` : ""}</div>` : ""}${p.inStock === false ? `<span class="badge">${t("outStock")}</span>` : ""}
+    <label class="l">${t("delivery")}</label><div class="chips" id="dm">${ms.map((m, i) => { const f = delivFee(S, m, p.price); return `<button class="chip${i ? "" : " on"}" data-v="${m}">${t(m)}${m === "pickup" ? "" : ` · ${f ? money(f) : t("dFree")}`}</button>`; }).join("")}</div>
+    ${(() => { const d = (data.delivery && data.delivery[S]) || {}; return d.freeAbove > 0 && ms.some(m => m !== "pickup") ? `<div style="font-size:12.5px;opacity:.85;margin-top:4px">🎁 ${t("dFreeAbove", money(d.freeAbove))}</div>` : ""; })()}
+    <div id="dtot" style="margin-top:8px;font-size:14px"></div>
+    <div id="adw" hidden><label class="l">${t("addr")}</label><textarea id="adr" rows="2">${esc(me.address || "")}</textarea></div>
+    ${p.negotiable ? `<label class="chk"><input type="checkbox" id="ofOn"> ${t("offer")}</label><div id="ofw" hidden><label class="l">${t("yourOffer")}</label><input id="ofv" type="number" inputmode="numeric"></div>` : ""}`,
+    async lead => {
+      const method = document.querySelector("#dm .chip.on").dataset.v;
+      if (method !== "pickup" && ($("adr").value || "").trim().length < 8) return err("fer", t("addr"));
+      const off = p.negotiable && $("ofOn").checked ? +$("ofv").value : 0;
+      if (p.negotiable && $("ofOn").checked && !(off > 0)) return err("fer", t("yourOffer"));
+      const r = await sendLead({ type: S === "usedMobiles" ? "buy" : "enquiry", item: `${p.name} · ${money(p.price)}${off ? ` · offer ₹${off}` : ""}`, method, address: method === "pickup" ? "" : $("adr").value,
+        listingId: listing ? p.id : "", offer: off || undefined, cat: S, itemPrice: p.price, ...lead }, "fer", true);
+      if (r) doneSheet();
+    }, listing || S === "usedMobiles" ? t("reqBuy") : t("order"));
+  const tot = v => { const f = delivFee(S, v, p.price); $("dtot").innerHTML = v === "pickup" ? "" : `${t("dItem")} ${money(p.price)} + ${t("dCharge")} ${f ? money(f) : t("dFree")} = <b>${t("dTotal")} ${money(p.price + f)}</b><div style="font-size:12px;opacity:.75">${t("dNote")}</div>`; };
+  chipGroup("dm", v => { $("adw").hidden = v === "pickup"; tot(v); }); tot(ms[0]); $("adw").hidden = ms[0] === "pickup";
+  if (p.negotiable) $("ofOn").onchange = () => { $("ofw").hidden = !$("ofOn").checked; $("fgo").textContent = $("ofOn").checked ? t("offer") : t("reqBuy"); };
+}
+function rProducts() {
+  const l = data.products || [];
+  $("main").innerHTML = productGrid(l) + notifCard();
+  wireNotif();
+  document.querySelectorAll(".pc").forEach(e => e.onclick = () => openProduct(l[+e.dataset.i]));
+}
+let photos = [];
+function rUsed() {
+  const l = [...(data.listings || []).filter(x => x.status !== "sold"), ...(data.products || []), ...(data.listings || []).filter(x => x.status === "sold")];
+  const head = `<div class="tabs"><button class="chip${tab === "buy" ? " on" : ""}" data-t="buy">🛒 ${t("buy")}</button><button class="chip${tab === "sell" ? " on" : ""}" data-t="sell">💰 ${t("sell")}</button></div>`;
+  if (tab === "buy") $("main").innerHTML = head + productGrid(l) + notifCard();
+  else $("main").innerHTML = head + `<div class="card"><h2>📋 ${t("rules")}</h2><div class="rules">${esc(data.usedRules || "")}</div></div>
+    <div class="card"><p class="mut" style="margin-top:0">${t("postNote")}</p>
+      <label class="l">${t("photos")}</label><div class="ph" id="phs"></div><input type="file" id="phIn" accept="image/*" multiple hidden>
+      <label class="l">${t("model")}</label><input id="dv" placeholder="Redmi Note 12">
+      <label class="l">${t("specs")}</label><input id="sp" placeholder="6 GB / 128 GB · Blue">
+      <label class="l">${t("cond")}</label><textarea id="cd" rows="2"></textarea>
+      <label class="l">${t("price")}</label><input id="pr" type="number" inputmode="numeric">
+      <label class="chk"><input type="checkbox" id="ng"> ${t("neg")}</label>
+      <label class="chk"><input type="checkbox" id="hb"> ${t("bill")}</label>
+      <label class="chk"><input type="checkbox" id="hx"> ${t("box")}</label>
+      ${nameFields()}<button class="btn" id="go">${t("post")}</button><div class="err" id="er"></div></div>`;
+  document.querySelectorAll(".tabs .chip").forEach(b => b.onclick = () => { tab = b.dataset.t; rUsed(); });
+  if (tab === "buy") { wireNotif(); document.querySelectorAll(".pc").forEach(e => e.onclick = () => openProduct(l[+e.dataset.i])); return; }
+  const drawPh = () => { $("phs").innerHTML = photos.map((p, i) => `<div style="background-image:url(${p})"><button data-x="${i}">×</button></div>`).join("") + (photos.length < 4 ? `<label for="phIn">＋</label>` : "");
+    $("phs").querySelectorAll("[data-x]").forEach(b => b.onclick = () => { photos.splice(+b.dataset.x, 1); drawPh(); }); };
+  drawPh();
+  $("phIn").onchange = async () => { for (const f of [...$("phIn").files].slice(0, 4 - photos.length)) { try { photos.push(await shrink(f, 1000)); } catch {} } $("phIn").value = ""; drawPh(); };
+  $("go").onclick = async () => {
+    if (!photos.length) return err("er", t("photos"));
+    if (!$("hb").checked || !$("hx").checked) return err("er", "Bill + box compulsory · బిల్ & బాక్స్ తప్పనిసరి");
+    const nm = $("nm").value.trim(), ph = ($("ph").value || "").replace(/\D/g, "");
+    if (nm.length < 2) return err("er", t("name")); if (!/^[6-9]\d{9}$/.test(ph)) return err("er", t("phone"));
+    $("go").disabled = true;
+    try {
+      const r = await post({ action: "listing", title: $("dv").value, specs: $("sp").value, condition: $("cd").value, price: +$("pr").value, negotiable: $("ng").checked,
+        hasBill: true, hasBox: true, name: nm, phone: ph, photos, pushToken: NZPush.saved() });
+      saveMe(nm, ph); addLead(r.id); photos = []; doneSheet();
+    } catch (e) { err("er", e.message); } finally { $("go").disabled = false; }
+  };
+}
+function shrink(file, max) {
+  return new Promise((ok, bad) => { const img = new Image(), u = URL.createObjectURL(file);
+    img.onload = () => { const k = Math.min(1, max / Math.max(img.width, img.height)), c = document.createElement("canvas"); c.width = Math.round(img.width * k); c.height = Math.round(img.height * k);
+      const x = c.getContext("2d"); x.fillStyle = "#fff"; x.fillRect(0, 0, c.width, c.height); x.drawImage(img, 0, 0, c.width, c.height); URL.revokeObjectURL(u); ok(c.toDataURL("image/jpeg", .8)); };
+    img.onerror = () => bad(Error("photo")); img.src = u; });
+}
+
+/* ---------- repairs ---------- */
+function rRepair() {
+  const probs = S === "mobileRepair" ? ["Screen / display", "Battery", "Charging port", "Water damage", "Speaker / mic", "Camera", "Software / hang", "Back panel"]
+    : ["Slow / hanging", "Windows install", "Virus", "Not starting", "Screen", "Keyboard", "Data recovery", "Printer / Wi-Fi setup"];
+  $("main").innerHTML = `<div class="card"><p class="mut" style="margin-top:0">${esc(data.repairNote || "")}</p>
+    <label class="l">${t("device")}</label><input id="dv" placeholder="${S === "mobileRepair" ? "Vivo Y21" : "HP laptop / Desktop"}">
+    <label class="l">${t("problem")}</label><div class="chips" id="pb">${probs.map(p => `<button class="chip" data-v="${esc(p)}">${esc(p)}</button>`).join("")}</div>
+    <textarea id="dt" rows="2" style="margin-top:8px" placeholder="…"></textarea>
+    ${nameFields()}<button class="btn" id="go">${t("repairBtn")}</button><div class="err" id="er"></div></div>`;
+  document.querySelectorAll("#pb .chip").forEach(b => b.onclick = () => b.classList.toggle("on"));
+  $("go").onclick = async () => {
+    const det = [...document.querySelectorAll("#pb .chip.on")].map(b => b.dataset.v).concat(($("dt").value || "").trim() ? [$("dt").value.trim()] : []).join(", ");
+    if (det.length < 3) return err("er", t("problem"));
+    if (await sendLead({ type: S, device: $("dv").value, details: det }, "er", true)) doneSheet();
+  };
+}
+
+/* ---------- ringtones ---------- */
+let audio = null, playing = "";
+function rRings() {
+  const all = data.ringtones || [], cats = data.ringCats || [];
+  const l = cat ? all.filter(r => r.cat === cat) : all;
+  $("main").innerHTML = `<div class="card"><div class="chips" id="rc"><button class="chip${cat ? "" : " on"}" data-v="">${t("all")}</button>${cats.map(c => `<button class="chip${cat === c ? " on" : ""}" data-v="${esc(c)}">${esc(c)}</button>`).join("")}</div></div>
+    <div class="card">${l.length ? l.map(r => `<div class="rt"><button class="p${playing === r.id ? " on" : ""}" data-id="${r.id}" aria-label="${t("play")}">${playing === r.id ? "❚❚" : "▶"}</button>
+      <div class="i"><b>${esc(r.title)}</b><span class="mut">${esc(r.cat)} · ${(r.size / 1048576).toFixed(1)} MB</span></div>
+      <a href="${API}/shop?m=media/ring/${r.id}.mp3&dl=1" download>${t("dl")}</a></div>`).join("") : `<div class="empty">${t("noItems")}</div>`}</div>`;
+  document.querySelectorAll("#rc .chip").forEach(b => b.onclick = () => { cat = b.dataset.v; rRings(); });
+  document.querySelectorAll(".rt .p").forEach(b => b.onclick = () => {
+    const rid = b.dataset.id;
+    if (audio) audio.pause();
+    if (playing === rid) { playing = ""; return rRings(); }
+    audio = new Audio(`${API}/shop?m=media/ring/${rid}.mp3`); playing = rid;
+    audio.onended = () => { playing = ""; rRings(); };
+    audio.play().catch(() => { playing = ""; rRings(); });
+    rRings();
+  });
+}
+
+/* ---------- my requests ---------- */
+async function rMy() {
+  $("main").innerHTML = `<div class="card empty">…</div>`;
+  const l = await fetchMy();
+  try { localStorage.setItem("nzLeadsSeen", String(Date.now())); } catch {}
+  const when = ms => new Date(ms).toLocaleString("en-IN", { day: "numeric", month: "short", hour: "numeric", minute: "2-digit" });
+  const vis = l.filter(x => !x.hidden), gone = l.filter(x => x.hidden);
+  const one = x => {
+    const canPay = x.payAmount > 0 && !x.paid && x.status !== "rejected" && x.status !== "done" && (["accepted", "applied", "processing", "action"].includes(x.status) || x.payNow || ["recharge", "dth"].includes(x.type));
+    return `<div class="rq"><div class="h"><b>${esc(x.label)}</b><span class="st ${x.status}">${esc((t("st") || {})[x.status] || x.status)}</span></div>
+      <div class="mut">${esc(x.item)} · ${when(x.at)}</div>${x.note ? `<div class="note">💬 ${esc(x.note)}</div>` : ""}
+      ${x.paid ? `<div class="ok" style="margin-top:6px">✓ ${money(x.payAmount)} paid (${x.paid.via})</div>` : ""}
+      ${x.refund ? `<div class="ok" style="margin-top:6px;background:#e8f0ff;color:#0b3a8a">↩️ ${money(x.refund.amount)} refund – ${x.refund.via === "razorpay" ? "reaches your account in 5–7 working days / 5–7 రోజుల్లో మీ ఖాతాలో పడుతుంది" : x.refund.status === "done" ? "returned ✓" : "the shop will return it / షాప్ వాళ్ళు తిరిగి ఇస్తారు"}</div>` : ""}
+      ${x.ack ? `<a class="btn g" href="${API}/shop?ack=${x.id}&phone=${me.phone}">${t("ackDl")}</a>` : ""}
+      ${x.otpAsk && !x.otpAsk.sent ? `<div class="note" style="text-align:center;border:2px solid #ffd23f">🔑 <b>OTP ఇప్పుడు మీ mobile కి వచ్చింది – ఇక్కడ టైప్ చేయండి</b><br><small>Type the OTP you just received</small>${x.otpAsk.note ? `<div class="mut">${esc(x.otpAsk.note)}</div>` : ""}
+        <input data-otpin="${x.id}" inputmode="numeric" autocomplete="one-time-code" maxlength="8" placeholder="OTP" style="font-size:24px;letter-spacing:6px;text-align:center;margin:8px auto;max-width:200px;display:block">
+        <button class="btn" data-otpsend="${x.id}">📤 Send OTP to NETZONE</button><div class="mut" style="font-size:12px;margin-top:4px">🔒 ఈ OTP మీ ఈ application కోసం NETZONE shop కి మాత్రమే. వేరే ఎవరికీ చెప్పకండి.</div></div>`
+      : x.otpAsk && x.otpAsk.sent ? `<div class="note">✅ OTP పంపారు – shop మీ application చేస్తోంది.</div>` : ""}
+      ${x.preview && !x.preview.ans ? `<div class="note" style="text-align:center;border:2px solid #25d366">👀 <b>మీ వివరాలు చెక్ చేయండి · Check your details</b>${x.preview.note ? `<div>${esc(x.preview.note)}</div>` : ""}
+        <a href="${API}/shop?pv=${x.id}&phone=${me.phone}&t=${x.preview.at}" target="_blank" rel="noopener"><img src="${API}/shop?pv=${x.id}&phone=${me.phone}&t=${x.preview.at}" alt="preview" style="width:100%;border-radius:10px;margin:8px 0;background:#fff"></a>
+        <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap"><button class="btn" data-pvok="${x.id}">✅ అన్నీ సరిగ్గా ఉన్నాయి</button><button class="btn" data-pvch="${x.id}" style="background:#ffd23f;color:#2a0d52">✏️ మార్చాలి</button></div></div>`
+      : x.preview && x.preview.ans ? `<div class="note">${x.preview.ans === "ok" ? "✅ మీరు వివరాలు OK చెప్పారు – shop submit చేస్తుంది." : "✏️ మీ మార్పు shop కి పంపాం."}</div>` : ""}
+      ${x.status === "action" && x.qr ? `<div class="note" style="text-align:center">${t("qrT")}<br><img src="${API}/shop?qr=${x.id}&phone=${me.phone}" alt="QR" style="width:min(240px,80%);margin:8px auto;display:block;background:#fff;border-radius:10px;padding:6px">${x.qr.note ? `<div>${esc(x.qr.note)}</div>` : ""}<button class="btn" data-qrdone="${x.id}">${t("qrDone")}</button></div>` : ""}
+      ${canPay && x.upiWait ? `<div class="note">⏳ ${PT("wait")}</div>` : ""}
+      ${canPay ? `<button class="btn${x.upiWait ? " g" : ""}" data-pay="${x.id}" data-amt="${x.payAmount}">${t("pay")} ${money(x.payAmount)}</button>` : ""}
+      <button class="btn g" style="margin-top:6px;font-size:13px;padding:8px" data-hide="${x.id}" data-h="${x.hidden ? 0 : 1}">${x.hidden ? t("restore") : t("del")}</button></div>`; };
+  $("main").innerHTML = notifCard() + `<div class="card"><h2>📬 ${t("my")}</h2>${vis.length ? vis.map(one).join("") : `<div class="empty">${t("noReq")}</div>`}<div class="err" id="er"></div>
+    ${l.some(x => x.type === "app") ? `<p class="mut" style="font-size:12.5px">🔒 ${t("appNote")}</p>` : ""}</div>
+    ${gone.length ? `<details class="card"><summary style="font-weight:800;cursor:pointer">🗑 ${t("deleted")} (${gone.length})</summary>${gone.map(one).join("")}</details>` : ""}`;
+  wireNotif();
+  document.querySelectorAll("[data-pay]").forEach(b => b.onclick = () => payFor(b.dataset.pay, "er", +b.dataset.amt));
+  { const want = new URLSearchParams(location.search).get("pay"); if (want) { history.replaceState(null, "", "?s=my"); const pb = document.querySelector(`[data-pay="${CSS.escape(want)}"]`); if (pb) pb.click(); } }
+  document.querySelectorAll("[data-hide]").forEach(b => b.onclick = async () => { b.disabled = true;
+    await fetch(`${API}/shop`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ action: "myHide", id: b.dataset.hide, phone: me.phone, hide: b.dataset.h === "1" }) }).catch(() => {}); rMy(); });
+  const POST = body => fetch(`${API}/shop`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) }).then(async r => { const j = await r.json().catch(() => ({})); if (!r.ok) throw Error(j.error || "Please try again"); return j; });
+  document.querySelectorAll("[data-otpsend]").forEach(b => b.onclick = async () => { const id = b.dataset.otpsend, v = (document.querySelector(`[data-otpin="${id}"]`).value || "").replace(/\D/g, "");
+    if (!/^\d{4,8}$/.test(v)) return alert("OTP టైప్ చేయండి (4–8 అంకెలు)"); b.disabled = true;
+    try { await POST({ action: "appOtp", id, phone: me.phone, otp: v }); } catch (e) { alert(e.message); } rMy(); });
+  document.querySelectorAll("[data-pvok],[data-pvch]").forEach(b => b.onclick = async () => { const ok = !!b.dataset.pvok, id = b.dataset.pvok || b.dataset.pvch;
+    const note = ok ? "" : prompt("ఏం మార్చాలి? · What should we change?", ""); if (!ok && !note) return; b.disabled = true;
+    try { await POST({ action: "appPreviewAns", id, phone: me.phone, ok, note }); } catch (e) { alert(e.message); } rMy(); });
+  clearTimeout(window.__myT); if (l.some(x => (x.otpAsk && !x.otpAsk.sent) || (x.preview && !x.preview.ans))) window.__myT = setTimeout(() => { if (!document.querySelector("[data-otpin]:focus")) rMy(); else window.__myT = setTimeout(rMy, 8000); }, 8000);
+  document.querySelectorAll("[data-qrdone]").forEach(b => b.onclick = async () => { b.disabled = true;
+    await fetch(`${API}/shop`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ action: "appActionDone", id: b.dataset.qrdone, phone: me.phone }) }).catch(() => {}); rMy(); });
+}
+
+/* ---------- notifications ---------- */
+function notifCard() {
+  if (!NZPush.supported() || !vapid) return "";
+  return `<div class="card" id="nCard"><button class="btn${NZPush.on ? " g" : ""}" id="nBtn" style="margin-top:0">${NZPush.on ? t("notifOn") : t("notif")}</button><p class="mut" style="margin:8px 0 0">${t("notifSub")}</p></div>`;
+}
+function wireNotif() {
+  const b = $("nBtn"); if (!b) return;
+  b.onclick = async () => {
+    try { const tok = await NZPush.enable({ vapidKey: vapid, alerts: true, ids: myLeads().map(x => x.id), phone: me.phone || "" });
+      if (tok) { b.textContent = t("notifOn"); b.classList.add("g"); } else alert(t("notifNo"));
+    } catch (e) { alert(t("notifNo")); }
+  };
+}
+
+/* ---------- payment ---------- */
+function loadRzp() { return window.Razorpay ? Promise.resolve() : new Promise((ok, bad) => { const s = document.createElement("script"); s.src = "https://checkout.razorpay.com/v1/checkout.js"; s.onload = ok; s.onerror = bad; document.head.appendChild(s); }); }
+const PAYT = {
+  en: { head: "Pay", upiApp: "📱 Pay by UPI app (PhonePe / GPay / Paytm)", scan: "or scan this QR from any UPI app", noFee: "No extra charge", to: "Paying to",
+    utr: "After paying, type the 12-digit UTR / UPI Ref. No. (see payment details in your app)", paid: "✅ I have paid – send", rz: "💳 Card / net banking / other", fee: "extra",
+    wait: "UPI payment sent – shop is checking. You will get a message when it is confirmed.", waitHead: "✅ Sent! Shop is checking your payment" },
+  te: { head: "పే చేయండి", upiApp: "📱 UPI యాప్ తో పే చేయండి (PhonePe / GPay / Paytm)", scan: "లేదా ఏ UPI యాప్ తోనైనా ఈ QR స్కాన్ చేయండి", noFee: "ఎక్స్‌ట్రా చార్జ్ లేదు", to: "పేమెంట్",
+    utr: "పే చేశాక 12 అంకెల UTR / UPI Ref. No. ఇక్కడ టైప్ చేయండి (మీ యాప్ లో పేమెంట్ వివరాల్లో ఉంటుంది)", paid: "✅ పే చేశాను – పంపండి", rz: "💳 కార్డ్ / నెట్ బ్యాంకింగ్ / ఇతర", fee: "ఎక్స్‌ట్రా",
+    wait: "UPI పేమెంట్ పంపారు – షాప్ చెక్ చేస్తోంది. కన్ఫర్మ్ అయ్యాక మెసేజ్ వస్తుంది.", waitHead: "✅ పంపారు! షాప్ మీ పేమెంట్ చెక్ చేస్తోంది" },
+  hi: { head: "पे करें", upiApp: "📱 UPI ऐप से पे करें (PhonePe / GPay / Paytm)", scan: "या किसी भी UPI ऐप से यह QR स्कैन करें", noFee: "कोई अतिरिक्त चार्ज नहीं", to: "पेमेंट",
+    utr: "पे करने के बाद 12 अंकों का UTR / UPI Ref. No. लिखें (ऐप में पेमेंट विवरण में मिलेगा)", paid: "✅ पे कर दिया – भेजें", rz: "💳 कार्ड / नेट बैंकिंग / अन्य", fee: "अतिरिक्त",
+    wait: "UPI पेमेंट भेजा – दुकान चेक कर रही है। कन्फर्म होने पर मैसेज आएगा।", waitHead: "✅ भेज दिया! दुकान आपका पेमेंट चेक कर रही है" } };
+const PT = k => (PAYT[lang] || PAYT.en)[k] || PAYT.en[k];
+let qrLib = null;
+const loadQr = () => qrLib || (qrLib = new Promise((ok, bad) => { const s = document.createElement("script"); s.src = "/qr.js"; s.onload = ok; s.onerror = () => { qrLib = null; bad(); }; document.head.appendChild(s); }));
+async function payFor(id, errId, amt) {
+  const pc = (data && data.pay) || { rz: true };
+  if (!pc.upi || !(amt > 0)) return rzPay(id, errId);
+  closeSheet();
+  const rs = (amt / 100).toFixed(2).replace(/\.00$/, "");
+  const url = `upi://pay?pa=${encodeURIComponent(pc.upi.id)}&pn=${encodeURIComponent(pc.upi.name || "NETZONE")}&am=${(amt / 100).toFixed(2)}&cu=INR&tn=${encodeURIComponent("NETZONE " + id)}`;
+  const o = document.createElement("div"); o.className = "ov";
+  o.innerHTML = `<div class="sheet" style="text-align:center"><h2 style="margin:0 0 4px">${PT("head")} ₹${rs}</h2>
+    <p class="mut" style="margin:0 0 10px">${PT("to")}: <b>${esc(pc.upi.name || "NETZONE")}</b> · ${esc(pc.upi.id)} · <span class="ok">${PT("noFee")}</span></p>
+    <a class="btn" href="${esc(url)}" style="display:block;text-decoration:none">${PT("upiApp")}</a>
+    <div id="upiQr" style="margin:10px auto 2px;width:200px;height:200px;background:#fff;border-radius:12px;padding:6px"></div><p class="mut" style="margin:0 0 10px;font-size:12.5px">${PT("scan")}</p>
+    <label class="l" style="text-align:left">${PT("utr")}</label><input id="utr" type="tel" inputmode="numeric" maxlength="12" placeholder="123456789012" style="text-align:center;font-size:20px;letter-spacing:2px">
+    <button class="btn" id="utrGo">${PT("paid")}</button><div class="err" id="uer"></div>
+    ${pc.rz ? `<button class="btn g" id="rzGo">${PT("rz")}${pc.rzFee ? ` (+₹${pc.rzFee / 100} ${PT("fee")})` : ""}</button>` : ""}
+    <button class="btn g" id="fcl">${t("close")}</button></div>`;
+  document.body.appendChild(o); $("fcl").onclick = closeSheet; o.onclick = e => { if (e.target === o) closeSheet(); };
+  loadQr().then(() => { $("upiQr").innerHTML = window.NZQR(url, 188); }).catch(() => { $("upiQr").remove(); });
+  $("utr").oninput = () => { $("utr").value = $("utr").value.replace(/\D/g, "").slice(0, 12); };
+  if ($("rzGo")) $("rzGo").onclick = () => { closeSheet(); rzPay(id, errId); };
+  $("utrGo").onclick = async () => {
+    const utr = $("utr").value.replace(/\D/g, "");
+    if (utr.length !== 12) return err("uer", PT("utr"));
+    $("utrGo").disabled = true;
+    try { const r = await post({ action: "upiClaim", id, phone: me.phone, utr }); closeSheet(); doneSheet(r.paid ? t("paidOk") : PT("waitHead")); }
+    catch (e) { err("uer", e.message); } finally { const b = $("utrGo"); if (b) b.disabled = false; }
+  };
+}
+async function rzPay(id, errId) {
+  try {
+    const o = await post({ action: "pay", id, phone: me.phone });
+    await loadRzp();
+    const rz = new Razorpay({ key: o.key_id, order_id: o.order_id, amount: o.amount, currency: "INR", name: "NETZONE", description: o.label, prefill: { name: o.name, contact: o.phone }, theme: { color: "#5f259f" },
+      handler: async resp => {
+        try { await post({ action: "payVerify", id, ...resp }); closeSheet(); doneSheet(t("paidOk")); }
+        catch (e) { err(errId, e.message); }
+      },
+      modal: { ondismiss: () => { closeSheet(); if (S !== "my") location.href = "/svc?s=my"; } } });
+    rz.on("payment.failed", () => err(errId, t("payFail")));
+    rz.open();
+  } catch (e) { err(errId, e.message); }
+}
+
+/* ---------- helpers ---------- */
+function chipGroup(id, cb) { $(id).querySelectorAll(".chip").forEach(b => b.onclick = () => { $(id).querySelectorAll(".chip").forEach(x => x.classList.toggle("on", x === b)); cb && cb(b.dataset.v); }); }
+function err(id, msg) { const e = $(id); if (e) { e.textContent = "⚠ " + msg; e.scrollIntoView({ block: "center", behavior: "smooth" }); } }
+function closeSheet() { document.querySelectorAll(".ov").forEach(o => o.remove()); }
+function formSheet(head, body, onSend, btn) {
+  closeSheet();
+  const o = document.createElement("div"); o.className = "ov";
+  o.innerHTML = `<div class="sheet"><h2 style="margin:0 0 8px">${esc(head)}</h2>${body}${nameFields("f")}
+    <button class="btn" id="fgo">${esc(btn || t("send"))}</button><div class="err" id="fer"></div><button class="btn g" id="fcl">${t("close")}</button></div>`;
+  document.body.appendChild(o);
+  o.onclick = e => { if (e.target === o) closeSheet(); };
+  $("fcl").onclick = closeSheet;
+  $("fgo").onclick = () => onSend({ name: $("fnm").value, phone: $("fph").value });
+}
+function doneSheet(head) {
+  closeSheet();
+  const o = document.createElement("div"); o.className = "ov";
+  o.innerHTML = `<div class="sheet" style="text-align:center"><div style="font-size:56px">✅</div><p class="ok" style="font-size:19px;margin:6px 0">${esc(head || t("sent"))}</p><p class="mut">${t("sentSub")}</p>
+    ${NZPush.supported() && vapid && !NZPush.on ? `<button class="btn" id="dn">${t("notif")}</button>` : ""}
+    <a class="btn${NZPush.supported() && vapid && !NZPush.on ? " g" : ""}" href="/svc?s=my">📬 ${t("my")}</a><button class="btn g" id="fcl">${t("close")}</button></div>`;
+  document.body.appendChild(o); $("fcl").onclick = closeSheet; o.onclick = e => { if (e.target === o) closeSheet(); };
+  if ($("dn")) $("dn").onclick = async () => { const tok = await NZPush.enable({ vapidKey: vapid, alerts: true, ids: myLeads().map(x => x.id), phone: me.phone || "" }).catch(() => null);
+    $("dn").textContent = tok ? t("notifOn") : t("notifNo"); };
+}
+async function post(body) {
+  const r = await fetch(`${API}/shop`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+  const j = await r.json().catch(() => ({})); if (!r.ok) throw new Error(j.error || "Please try again"); return j;
+}
+function saveMe(nm, ph, addr) { me.name = nm; me.phone = ph; if (addr) me.address = addr; try { localStorage.setItem("nzCustomer", JSON.stringify(me)); } catch {} }
+async function sendLead(lead, errId) {
+  const nm = (lead.name !== undefined ? lead.name : ($("nm") ? $("nm").value : "")).trim();
+  const ph = String(lead.phone !== undefined ? lead.phone : ($("ph") ? $("ph").value : "")).replace(/\D/g, "").slice(-10);
+  if (nm.length < 2) { err(errId, t("name")); return null; }
+  if (!/^[6-9]\d{9}$/.test(ph)) { err(errId, t("phone")); return null; }
+  const btns = document.querySelectorAll("#fgo,#go,#payNow,#payShop"); btns.forEach(b => b.disabled = true);
+  try {
+    const r = await post({ ...lead, name: nm, phone: ph, pushToken: NZPush.saved() });
+    saveMe(nm, ph, lead.address); addLead(r.id);
+    return r;
+  } catch (e) { err(errId, e.message); return null; } finally { btns.forEach(b => b.disabled = false); }
+}
+
+load();
+})();
+</script>
+<script src="/nz-bot.js" defer></script>
+</body>
+</html>
