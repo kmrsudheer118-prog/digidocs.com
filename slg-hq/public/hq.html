@@ -56,7 +56,7 @@ td select{padding:5px 6px;font-size:13px;min-width:170px}
   <div class="top"><b>🏢 SLG HQ</b><span class="sp"></span>
     <input type="month" id="month" title="Month"><span id="roleBadge" class="pill hide" style="background:#fff3d6;color:#8a5a00">👁️ Auditor – చూడటం మాత్రమే</span><small id="who"></small><button class="g" id="out">Logout</button></div>
   <div class="tabs" id="tabs">
-    <button data-t="dash" class="on">🏠 Dashboard</button><button data-t="add">➕ Entry</button><button data-t="list">📒 Entries</button>
+    <button data-t="dash" class="on">🏠 Dashboard</button><button data-t="web">🌐 Websites</button><button data-t="add">➕ Entry</button><button data-t="list">📒 Entries</button>
     <button data-t="bank">🏦 Bank</button><button data-t="rep">📊 Reports</button><button data-t="set">⚙️ Settings</button>
   </div>
   <main>
@@ -71,6 +71,13 @@ td select{padding:5px 6px;font-size:13px;min-width:170px}
         <div class="acts"><button id="dmcBtn">ఇప్పుడు sync చేయి</button></div><div id="dmcMsg" class="msg"></div>
         <p class="mut">Paid orders → Sale, refunds → minus, API charges (APINICE / custom) → Expense. మొదటిసారి నొక్కినప్పుడు Google login popup వస్తుంది – ఇదే Gmail ఎంచుకో.</p></div>
       <div class="card"><h3>Untagged bank entries</h3><div id="untag" class="mut"></div></div>
+    </section>
+
+    <!-- WEBSITES: one door to every site + its admin -->
+    <section id="t-web" class="hide">
+      <div class="card"><h3>🌐 అన్ని websites – ఒకే చోట</h3>
+        <p class="mut">ప్రతి website, దాని admin ఇక్కడి నుండే తెరువు. లెక్కలు (ఈ నెల) HQ entries నుండి వస్తాయి – NETZONE, DownloadMyCard sync అయ్యాక update అవుతాయి. Orders, ధరలు, services మార్చాలంటే ఆ site admin లోనే మార్చాలి.</p></div>
+      <div id="webCards" class="kpis" style="grid-template-columns:repeat(auto-fit,minmax(280px,1fr))"></div>
     </section>
 
     <!-- ADD ENTRY -->
@@ -222,7 +229,7 @@ document.querySelectorAll("#tabs button").forEach(b => b.onclick = () => {
 async function refresh() {
   const [a, b] = monthRange();
   try { [ENT, BANK] = await Promise.all([loadEntries(a, b), loadBank(a, b)]); } catch (e) { alert(e.message); return; }
-  drawDash(); drawList(); drawBank();
+  drawDash(); drawList(); drawBank(); drawWeb();
 }
 
 // ---------- totals ----------
@@ -260,6 +267,22 @@ function drawDash() {
   $("syncInfo").textContent = SET.nzKey ? ("చివరి sync: " + (SET.nzLast ? new Date(SET.nzLast).toLocaleString("en-IN") : "ఇంకా లేదు")) : "NETZONE link ఇంకా set చేయలేదు – Settings లో key పెట్టు.";
   const un = BANK.filter(r => !r.tag).length;
   $("untag").innerHTML = un ? `ఈ నెల <b>${un}</b> bank entries కి tag ఇవ్వాలి → 🏦 Bank tab` : "అన్నీ tag అయ్యాయి ✅ (లేదా ఈ నెల statement upload చేయలేదు)";
+}
+
+// ---------- websites ----------
+const SITES = [
+  { biz: "slgsmart", name: "SLG Smart Solutions", url: "https://slgsmartsolutions.in", admin: "/hq", adminNote: "ఈ HQ నే admin", sync: null },
+  { biz: "netzone24", name: "NETZONE", url: "https://netzone24.com", admin: "https://netzone24.com/admin", sync: "nzLast" },
+  { biz: "downloadmycard", name: "DownloadMyCard", url: "https://downloadmycard.com", admin: "https://downloadmycard.com/admin", sync: "dmcLast" }];
+function drawWeb() {
+  const t = totals(ENT), aud = ROLE === "auditor";
+  $("webCards").innerHTML = SITES.map(w => { const B = t.biz[w.biz] || { sale: 0, collection: 0, purchase: 0, expense: 0 }, p = B.sale - B.purchase - B.expense;
+    const last = w.sync ? (SET[w.sync] ? "చివరి sync: " + new Date(SET[w.sync]).toLocaleString("en-IN") : "ఇంకా sync కాలేదు") : "Entries చేతితో / bank tags నుండి";
+    return `<div class="card" style="margin:0"><h3>${esc(w.name)}</h3><div class="mut">${esc(w.url.replace("https://", ""))}</div>
+      <table style="margin-top:8px"><tr><td>Sales (ఈ నెల)</td><td class="n">${rs(B.sale)}</td></tr>${B.collection ? `<tr><td class="mut">Collections</td><td class="n mut">${rs(B.collection)}</td></tr>` : ""}
+      <tr><td>ఖర్చులు + Purchases</td><td class="n">${rs(B.expense + B.purchase)}</td></tr><tr><th>లాభం</th><th class="n ${p < 0 ? "neg" : "pos"}">${rs(p)}</th></tr></table>
+      <div class="mut" style="margin-top:6px">${esc(last)}</div>
+      <div class="acts"><a href="${w.url}" target="_blank" rel="noopener"><button class="g">🌐 Website</button></a>${aud ? "" : w.biz === "slgsmart" ? `<button class="g" disabled title="${esc(w.adminNote)}">🔐 ${esc(w.adminNote)}</button>` : `<a href="${w.admin}" target="_blank" rel="noopener"><button>🔐 Admin</button></a>`}</div></div>`; }).join("");
 }
 
 // ---------- add entry ----------
