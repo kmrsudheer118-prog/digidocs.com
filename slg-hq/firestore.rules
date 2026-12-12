@@ -1,0 +1,29 @@
+rules_version = '2';
+// SLG Smart Solutions HQ
+// Owners (below) can read and write everything.
+// Auditors (emails saved in HQ → Settings → Auditor access) can only READ
+// entries, bank rows, bill photos and company details. They can never see the
+// NETZONE key (settings/main) and can never change anything.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() {
+      return request.auth != null && request.auth.token.email_verified == true;
+    }
+    function owner() {
+      return signedIn()
+        && request.auth.token.email in ['slgsmartsolutions@gmail.com', 'sudheergrandhi2024@gmail.com'];
+    }
+    function auditor() {
+      return signedIn()
+        && exists(/databases/$(database)/documents/settings/access)
+        && request.auth.token.email.lower() in get(/databases/$(database)/documents/settings/access).data.auditors;
+    }
+    match /{document=**} {
+      allow read, write: if owner();
+    }
+    match /entries/{id} { allow read: if auditor(); }
+    match /bankRows/{id} { allow read: if auditor(); }
+    match /bills/{id} { allow read: if auditor(); }
+    match /settings/company { allow read: if auditor(); }
+  }
+}
