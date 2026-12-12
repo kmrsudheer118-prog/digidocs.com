@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#3b1470">
+<link rel="manifest" href="/manifest.json"><link rel="icon" href="/icon-192.png">
+<title>Passport photo maker & photo editor · NETZONE Vijayawada</title>
+<meta name="description" content="Free passport size photo maker (35×45 mm, 2×2 inch) with 4×6 sheet, and a simple photo editor: crop, rotate, zoom, brightness, contrast, auto enhance, border. Print at NETZONE, Krishnalanka, Vijayawada.">
+<style>
+:root{--y:#ffd23f;--ink:#2a0d52;--glass:rgba(255,255,255,.08);--line:rgba(255,255,255,.16);--mut:#cdb9f2}
+*{box-sizing:border-box}
+html{background:#24084a}html,body{margin:0;min-height:100%}
+body{min-height:100vh;background:linear-gradient(180deg,#4b1a85 0%,#3a1470 420px,#24084a 100%);color:#fff;font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,"Nirmala UI","Noto Sans Telugu",Arial,sans-serif;-webkit-tap-highlight-color:transparent}
+.top{position:sticky;top:0;z-index:15;display:flex;align-items:center;gap:10px;padding:10px 12px;background:rgba(43,12,84,.95);border-bottom:1px solid var(--line)}
+.top a.bk{width:40px;height:40px;border-radius:12px;background:rgba(255,255,255,.12);display:grid;place-items:center;color:#fff;text-decoration:none;font-size:22px;font-weight:800;flex:none}
+.top h1{flex:1;margin:0;font-size:17px}
+.top select{background:rgba(255,255,255,.12);color:#fff;border:1px solid var(--line);border-radius:10px;padding:6px}.top select option{color:#111}
+main{max-width:1240px;margin:0 auto;padding:12px 12px 120px}
+.tabs{display:flex;gap:8px;margin-bottom:12px}
+.chip{border:1.5px solid rgba(255,255,255,.22);background:rgba(255,255,255,.08);color:#fff;border-radius:99px;padding:8px 13px;font:inherit;font-weight:700;font-size:13.5px;cursor:pointer}
+.chip.on{background:var(--y);border-color:var(--y);color:var(--ink)}
+.tabs .chip{flex:1;text-align:center;padding:11px;font-size:15px}
+.card{background:var(--glass);border:1px solid var(--line);border-radius:18px;padding:14px;margin-bottom:12px}
+.card h3{margin:0 0 10px;font-size:15.5px}
+.mut{color:var(--mut);font-size:13px}
+.up{text-align:center;padding:34px 16px}
+.up .ic{font-size:60px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:0;border-radius:14px;padding:13px 18px;font:inherit;font-weight:800;font-size:15.5px;cursor:pointer;background:var(--y);color:var(--ink);text-decoration:none}
+.btn.g{background:rgba(255,255,255,.12);color:#fff}
+.btn.w{width:100%}
+.row{display:flex;gap:8px;flex-wrap:wrap}.row>.btn{flex:1}
+.work{display:grid;gap:12px}
+.stagecard{position:sticky;top:62px;z-index:5;background:rgba(40,10,80,.96)}
+#stage{position:relative;margin:0 auto;touch-action:none;cursor:grab;border-radius:6px;overflow:hidden;box-shadow:0 10px 30px #0008;background:repeating-conic-gradient(#ddd 0 25%,#fff 0 50%) 0 0/16px 16px}
+#stage.drag{cursor:grabbing}
+#view{display:block;width:100%;height:100%}
+#guide{position:absolute;inset:0;pointer-events:none}
+.hint{text-align:center;color:var(--mut);font-size:12.5px;margin-top:8px}
+.qbar{display:flex;gap:6px;justify-content:center;margin-top:10px;flex-wrap:wrap}
+.qb{width:46px;height:42px;border-radius:12px;border:0;background:rgba(255,255,255,.12);color:#fff;font-size:19px;font-weight:800;cursor:pointer}
+.qb:active{background:var(--y);color:var(--ink)}.qb:disabled{opacity:.35}
+#restore.on,#bgRm.on{background:#00d6b4!important;color:#003b31!important}
+.lay{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:8px 0 12px}
+.lay button{border:2px solid rgba(255,255,255,.22);background:rgba(255,255,255,.08);color:#fff;border-radius:14px;padding:8px 4px 6px;cursor:pointer;font:inherit;font-weight:800;font-size:13px}
+.lay button.on{border-color:var(--y);background:rgba(255,210,63,.18)}
+.lay svg{display:block;width:100%;height:auto;margin-bottom:4px}
+.ttabs{display:flex;gap:6px;overflow-x:auto;margin-bottom:10px;scrollbar-width:none}
+.ttabs .chip{flex:none}
+.sl{display:grid;grid-template-columns:112px 1fr 44px;gap:8px;align-items:center;margin:10px 0;font-size:14px}
+.sl input{width:100%;accent-color:var(--y)}
+.sl output{text-align:right;font-weight:700;color:var(--y)}
+.sw{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.sw button{width:38px;height:38px;border-radius:50%;border:3px solid rgba(255,255,255,.3);cursor:pointer}
+.sw button.on{border-color:var(--y);box-shadow:0 0 0 2px var(--y)}
+.sw input[type=color]{width:38px;height:38px;border:0;border-radius:50%;padding:0;background:none;cursor:pointer}
+.tog{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:10px 0;font-weight:700}
+.tog input{width:24px;height:24px;accent-color:var(--y)}
+.duo{display:flex;gap:12px;align-items:center;justify-content:center}
+#stage{flex:none;margin:0!important}
+#mini{flex:1 1 0;min-width:0;max-width:520px;text-align:center}
+#mini .mt{font-weight:800;font-size:13px;color:var(--y);margin-bottom:6px}
+#mini .mi{font-size:12px;color:var(--mut);margin-top:6px}
+#sheet{width:100%;height:auto;display:block;border-radius:6px;box-shadow:0 8px 24px #0007;background:#fff}
+.acts{display:grid;gap:8px;margin-top:4px}
+.note{background:rgba(255,210,63,.1);border:1px solid rgba(255,210,63,.35);border-radius:12px;padding:10px;font-size:13.5px}
+@media(max-width:959px){
+  .work{grid-template-columns:minmax(0,1fr)}
+  .work>div:first-child{display:contents}            /* lets the photo + 4×6 preview stay pinned while scrolling the tools */
+  .stagecard{top:60px;padding:10px;border-radius:0 0 18px 18px;margin:0 -12px 12px;background:#33106a!important;box-shadow:0 10px 24px #0008}
+  .qbar{flex-wrap:nowrap}.qb{width:auto;flex:1 1 0;min-width:0;padding:0;font-size:16px}
+  .duo{min-width:0}#mini{min-width:0}
+  .qbar{margin-top:6px;gap:5px}.qb{width:40px;height:36px;font-size:17px}
+  #restore{margin-top:6px!important;padding:9px!important;font-size:14.5px}
+  .hint{display:none}
+}
+[hidden]{display:none!important}
+@media(min-width:960px){
+  .top{padding-left:max(24px,calc((100vw - 1240px)/2));padding-right:max(24px,calc((100vw - 1240px)/2))}
+  .work{grid-template-columns:minmax(0,1fr) 420px;align-items:start}
+  .stagecard{top:74px}
+  .tools{max-height:none}
+}
+</style>
+<script src="/seo.js" defer></script>
+</head>
+<body>
+<div class="top"><a class="bk" href="/" aria-label="Back">‹</a><h1 id="ttl">📸 Photo studio</h1>
+  <select id="lang" aria-label="Language"><option value="en">EN</option><option value="te">తె</option><option value="hi">हि</option></select></div>
+<main>
+  <div class="tabs"><button class="chip on" data-m="passport" id="mPass">📸 Passport photo</button><button class="chip" data-m="edit" id="mEdit">🖼 Photo editor</button></div>
+
+  <div class="card up" id="upBox">
+    <div class="ic">🖼️</div>
+    <h2 id="upT" style="margin:8px 0 4px">Choose a photo</h2>
+    <p class="mut" id="upS">From gallery or take a new one with the camera. Your photo stays on your phone until you print.</p>
+    <div class="row" style="max-width:460px;margin:14px auto 0">
+      <label class="btn" for="fIn">📂 <span id="lGal">Gallery</span></label>
+      <label class="btn g" for="cIn">📷 <span id="lCam">Camera</span></label>
+    </div>
+    <input type="file" id="fIn" accept="image/*" hidden><input type="file" id="cIn" accept="image/*" capture="user" hidden>
+  </div>
+
+  <div class="work" id="work" hidden>
+    <div>
+      <div class="card stagecard">
+        <div class="duo">
+          <div id="stage"><canvas id="view"></canvas><svg id="guide" viewBox="0 0 100 100" preserveAspectRatio="none"></svg></div>
+          <div id="mini"><div class="mt" id="miniT">4×6 print</div><canvas id="sheet"></canvas><div class="mi" id="sheetInfo"></div></div>
+        </div>
+        <div class="hint" id="hint">☝ Drag to move · 🤏 pinch / scroll to zoom</div>
+        <div class="qbar">
+          <button class="qb" id="undo" title="Back step" disabled>↶</button><button class="qb" id="redo" title="Forward step" disabled>↷</button>
+          <button class="qb" id="zOut" title="Zoom out">－</button><button class="qb" id="zIn" title="Zoom in">＋</button>
+          <button class="qb" id="rL" title="Rotate left">⟲</button><button class="qb" id="rR" title="Rotate right">⟳</button>
+          <button class="qb" id="flip" title="Mirror">⇋</button><button class="qb" id="reset" title="Reset">↺</button>
+          <button class="qb" id="newPh" title="Another photo">📂</button>
+        </div>
+        <div class="row" style="margin-top:8px;gap:6px">
+          <button class="btn" id="oneClick" style="flex:1.2">🚀 <span id="lOne">1-click studio</span></button>
+          <button class="btn g" id="bgRm" style="flex:1">✂️ <span id="lBgRm">Remove BG</span></button>
+        </div>
+        <button class="btn g w" id="restore" style="margin-top:6px">🪄 <span id="lRest">Auto restore</span></button>
+        <div id="aiMsg" class="mi" style="text-align:center;margin-top:6px;color:#ffd23f;font-weight:700" hidden></div>
+      </div>
+      <div id="sheetCard" hidden><div id="sheetWrap"></div></div>
+    </div>
+
+    <div class="tools">
+      <div class="card">
+        <div class="ttabs" id="ttabs">
+          <button class="chip on" data-t="size">📐 <span id="tSize">Size</span></button>
+          <button class="chip" data-t="light">✨ <span id="tLight">Light &amp; colour</span></button>
+          <button class="chip" data-t="border">🔲 <span id="tBorder">Border</span></button>
+          <button class="chip" data-t="pos">🎯 <span id="tPos">Position</span></button>
+        </div>
+
+        <div data-p="size">
+          <div id="passSizes">
+            <label class="mut" id="lSheet">Photos on 4×6 paper (35×45 mm each)</label>
+            <div class="lay" id="lay"></div>
+            <div class="tog"><span id="lGuide">Face guide (not printed)</span><input type="checkbox" id="guideOn" checked></div>
+            <label class="mut" id="lBg">Background colour (after ✂️ Remove BG)</label>
+            <div class="sw" id="bgSw"></div>
+            <p class="note" id="passNote" style="margin-top:12px">Tip: face straight, both ears visible, plain light background. Head (chin to top of hair) should fill about ¾ of the photo height.</p>
+          </div>
+          <div id="editSizes" hidden>
+            <label class="mut" id="lCrop">Crop shape</label>
+            <div class="row" id="crop" style="margin:6px 0 10px"></div>
+          </div>
+        </div>
+
+        <div data-p="light" hidden>
+          <div class="tog"><span>✨ <span id="lAuto">Auto enhance</span></span><input type="checkbox" id="auto"></div>
+          <div class="sl"><span id="lBri">☀ Brightness</span><input type="range" id="bri" min="-60" max="60" value="0"><output></output></div>
+          <div class="sl"><span id="lCon">◑ Contrast</span><input type="range" id="con" min="-60" max="60" value="0"><output></output></div>
+          <div class="sl"><span id="lSat">🎨 Colour</span><input type="range" id="sat" min="-100" max="80" value="0"><output></output></div>
+          <div class="sl"><span id="lWarm">🌡 Warmth</span><input type="range" id="warm" min="-40" max="40" value="0"><output></output></div>
+          <div class="sl"><span id="lSharp">🔍 Clarity</span><input type="range" id="shp" min="0" max="100" value="0"><output></output></div>
+          <div class="sl"><span id="lSkin">🧴 Skin smooth</span><input type="range" id="skin" min="0" max="100" value="0"><output></output></div>
+          <div class="tog"><span id="lBw">⚫ Black &amp; white</span><input type="checkbox" id="bw"></div>
+          <button class="btn g w" id="lightReset">↺ <span id="lLR">Reset light &amp; colour</span></button>
+        </div>
+
+        <div data-p="border" hidden>
+          <div class="sl"><span id="lThick">Thickness</span><input type="range" id="stk" min="0" max="30" value="0"><output></output></div>
+          <label class="mut" id="lBc">Border colour</label>
+          <div class="sw" id="stSw"></div>
+          <p class="mut" style="margin-top:10px" id="lBn">Like "Stroke" in Photoshop – a clean line around the photo.</p>
+        </div>
+
+        <div data-p="pos" hidden>
+          <div class="sl"><span id="lZoom">🔍 Zoom</span><input type="range" id="zoom" min="30" max="400" value="100"><output></output></div>
+          <div class="sl"><span id="lStr">📐 Straighten</span><input type="range" id="ang" min="-20" max="20" step="0.5" value="0"><output></output></div>
+          <div class="row"><button class="btn g" id="rL2">⟲ 90°</button><button class="btn g" id="rR2">⟳ 90°</button><button class="btn g" id="flip2">⇋ <span id="lMir">Mirror</span></button></div>
+          <div class="row" style="margin-top:8px"><button class="btn g" id="fitC">⤢ <span id="lFill">Fill</span></button><button class="btn g" id="fitI">⊡ <span id="lFit">Fit whole photo</span></button></div>
+        </div>
+      </div>
+
+
+      <div class="card acts">
+        <button class="btn w" id="printBtn">🖨 <span id="lPrint">Print at NETZONE</span></button>
+        <div class="row"><button class="btn g" id="dlOne">⬇ <span id="lDl1">Photo</span></button><button class="btn g" id="dlSheet">⬇ <span id="lDl2">Sheet</span></button></div>
+        <p class="mut" style="margin:0" id="lFree">Free to use · download and keep, or print at our shop.</p>
+      </div>
+    </div>
+  </div>
+</main>
+<script>
+(() => {
+"use strict";
+const $ = id => document.getElementById(id);
+const MM = v => Math.round(v * 300 / 25.4);           // mm → pixels at 300 dpi
+const PASS = [
+  { k: "35x45", w: 35, h: 45, en: "35×45 mm · India passport / visa / forms" },
+  { k: "51x51", w: 51, h: 51, en: "2×2 inch · US visa" },
+  { k: "30x40", w: 30, h: 40, en: "30×40 mm" },
+  { k: "25x35", w: 25, h: 35, en: "25×35 mm · stamp size" }
+];
+const SHEETS = [{ k: "4x6", w: 152.4, h: 101.6, en: "4×6 inch photo paper" }];
+const LAYS = { 1: [1, 1], 2: [2, 1], 4: [2, 2], 8: [4, 2] };   // photos → [columns, rows] on 4×6
+const CROPS = [["orig", "Original"], ["1:1", "1:1"], ["4:5", "4:5"], ["3:4", "3:4"], ["4:3", "4:3"], ["16:9", "16:9"], ["9:16", "9:16"]];
+const BGS = ["#ffffff", "#e8f1ff", "#cfe3ff", "#dcdcdc", "#ff3b30"];
+const STC = ["#ffffff", "#000000", "#808080", "#ffd23f"];
+
+const L = {
+  te: { ttl: "📸 ఫోటో స్టూడియో", mPass: "📸 పాస్‌పోర్ట్ ఫోటో", mEdit: "🖼 ఫోటో ఎడిటర్", upT: "ఫోటో ఎంచుకోండి", upS: "గ్యాలరీ నుంచి లేదా కెమెరాతో కొత్తగా తీయండి. ప్రింట్ చేసే వరకు ఫోటో మీ ఫోన్‌లోనే ఉంటుంది.", lGal: "గ్యాలరీ", lCam: "కెమెరా",
+    hint: "☝ వేలితో జరపండి · 🤏 రెండు వేళ్ళతో జూమ్", sheetT: "ప్రింట్ షీట్ ప్రివ్యూ", miniT: "4×6 ప్రింట్", tSize: "సైజు", tLight: "లైట్ & రంగు", tBorder: "బార్డర్", tPos: "పొజిషన్", lPs: "ఫోటో సైజు", lSheet: "4×6 పేపర్ మీద ఎన్ని ఫోటోలు (ఒక్కోటి 35×45 mm)", lRest: "ఆటో రీస్టోర్", lOne: "1-క్లిక్ స్టూడియో", lBgRm: "BG తీసేయి", lSkin: "🧴 స్కిన్ స్మూత్", lGuide: "ముఖం గైడ్ (ప్రింట్ అవ్వదు)",
+    lBg: "బ్యాక్‌గ్రౌండ్ రంగు", passNote: "టిప్: ముఖం నేరుగా, రెండు చెవులు కనిపించాలి, సాదా లేత బ్యాక్‌గ్రౌండ్. గడ్డం నుంచి తల పై వరకు ఫోటోలో ¾ ఉండాలి.", lCrop: "క్రాప్ షేప్", lAuto: "ఆటో ఎన్‌హాన్స్", lBri: "☀ బ్రైట్‌నెస్", lCon: "◑ కాంట్రాస్ట్", lSat: "🎨 రంగు", lWarm: "🌡 వెచ్చదనం",
+    lSharp: "🔍 షార్ప్‌నెస్", lBw: "⚫ బ్లాక్ & వైట్", lLR: "లైట్ & రంగు రీసెట్", lThick: "మందం", lBc: "బార్డర్ రంగు", lBn: "ఫోటోషాప్‌లో \"Stroke\" లాగా – ఫోటో చుట్టూ గీత.", lZoom: "🔍 జూమ్", lStr: "📐 నేరుగా", lMir: "మిర్రర్", lFill: "నింపు", lFit: "మొత్తం ఫోటో",
+    lPrint: "NETZONE లో ప్రింట్", lDl1: "ఫోటో", lDl2: "షీట్", lFree: "ఉచితం · డౌన్‌లోడ్ చేసుకోండి లేదా మా షాప్‌లో ప్రింట్ చేయండి.", per: "ఫోటోలు" },
+  hi: { ttl: "📸 फोटो स्टूडियो", mPass: "📸 पासपोर्ट फोटो", mEdit: "🖼 फोटो एडिटर", upT: "फोटो चुनें", upS: "गैलरी से या कैमरा से नई फोटो लें। प्रिंट तक फोटो आपके फ़ोन में ही रहती है।", lGal: "गैलरी", lCam: "कैमरा",
+    hint: "☝ उँगली से खिसकाएँ · 🤏 दो उँगलियों से ज़ूम", sheetT: "प्रिंट शीट प्रीव्यू", miniT: "4×6 प्रिंट", tSize: "साइज़", tLight: "लाइट और रंग", tBorder: "बॉर्डर", tPos: "पोज़िशन", lPs: "फोटो साइज़", lSheet: "4×6 पेपर पर कितनी फोटो (हर एक 35×45 mm)", lRest: "ऑटो रिस्टोर", lOne: "1-क्लिक स्टूडियो", lBgRm: "BG हटाएँ", lSkin: "🧴 स्किन स्मूथ", lGuide: "चेहरा गाइड (प्रिंट नहीं होगा)",
+    lBg: "बैकग्राउंड रंग", passNote: "टिप: चेहरा सीधा, दोनों कान दिखें, सादा हल्का बैकग्राउंड।", lCrop: "क्रॉप शेप", lAuto: "ऑटो एन्हांस", lBri: "☀ ब्राइटनेस", lCon: "◑ कॉन्ट्रास्ट", lSat: "🎨 रंग", lWarm: "🌡 गर्माहट",
+    lSharp: "🔍 शार्पनेस", lBw: "⚫ ब्लैक एंड व्हाइट", lLR: "लाइट और रंग रीसेट", lThick: "मोटाई", lBc: "बॉर्डर रंग", lBn: "फ़ोटोशॉप के \"Stroke\" जैसा।", lZoom: "🔍 ज़ूम", lStr: "📐 सीधा", lMir: "मिरर", lFill: "भरें", lFit: "पूरी फोटो",
+    lPrint: "NETZONE पर प्रिंट", lDl1: "फोटो", lDl2: "शीट", lFree: "मुफ़्त · डाउनलोड करें या हमारी दुकान पर प्रिंट करें।", per: "फोटो" }
+};
+let lang = (() => { try { return localStorage.getItem("nzLang") || "en"; } catch { return "en"; } })();
+const EN = {}; Object.keys(L.te).forEach(k => { const e = $(k); if (e) EN[k] = e.textContent; });
+EN.per = "photos";
+function applyLang() {
+  $("lang").value = lang;
+  Object.keys(L.te).forEach(k => { const e = $(k); if (e) e.textContent = (lang !== "en" && L[lang][k]) || EN[k]; });
+  drawSheet();
+}
+$("lang").onchange = () => { lang = $("lang").value; try { localStorage.setItem("nzLang", lang); } catch {} applyLang(); };
+
+/* ---------- state ---------- */
+const S = { mode: new URLSearchParams(location.search).get("m") === "edit" ? "edit" : "passport", src: null, zoom: 1, px: 0, py: 0, rot: 0, ang: 0, flip: false,
+  bri: 0, con: 0, sat: 0, warm: 0, shp: 0, skin: 0, auto: false, rest: false, bgOff: false, bw: false, bg: "#ffffff", stk: 0, stc: "#ffffff", pass: "35x45", sheet: "4x6", count: 8, crop: "orig", guide: true };
+let autoLUT = null;
+
+/* ---------- photo in ---------- */
+async function loadFile(f) {
+  if (!f || !/^image\//.test(f.type || "image/")) return;
+  const url = URL.createObjectURL(f);
+  const img = await new Promise((ok, bad) => { const i = new Image(); i.onload = () => ok(i); i.onerror = bad; i.src = url; });
+  const k = Math.min(1, 2600 / Math.max(img.naturalWidth, img.naturalHeight));
+  const c = document.createElement("canvas"); c.width = Math.round(img.naturalWidth * k); c.height = Math.round(img.naturalHeight * k);
+  c.getContext("2d").drawImage(img, 0, 0, c.width, c.height); URL.revokeObjectURL(url);
+  S.src = c; S.cut = null; S.wb = null; S.bgOff = false; resetPos(); autoLUT = null; hist = []; hi = -1;
+  $("upBox").hidden = true; $("work").hidden = false;
+  layout(); render(); commit();
+}
+$("fIn").onchange = e => { loadFile(e.target.files[0]); e.target.value = ""; };
+$("cIn").onchange = e => { loadFile(e.target.files[0]); e.target.value = ""; };
+$("newPh").onclick = () => $("fIn").click();
+
+/* ---------- frame (output size) ---------- */
+function frame() {
+  if (S.mode === "passport") { const p = PASS.find(x => x.k === S.pass); return { w: MM(p.w), h: MM(p.h) }; }
+  const s = S.src; const odd = S.rot % 2; const sw = odd ? s.height : s.width, sh = odd ? s.width : s.height;
+  if (S.crop === "orig") return { w: sw, h: sh };
+  const [a, b] = S.crop.split(":").map(Number), r = a / b;
+  let w = Math.min(sw, sh * r); return { w: Math.round(w), h: Math.round(w / r) };
+}
+
+/* ---------- drawing ---------- */
+function drawPhoto(ctx, W, H, forOutput) {
+  const s = S.bgOff && S.cut ? S.cut : S.src, odd = S.rot % 2, iw = odd ? s.height : s.width, ih = odd ? s.width : s.height;
+  const cover = Math.max(W / iw, H / ih), off = S.bgOff && S.cut, out = ctx;
+  if (off) { const t = document.createElement("canvas"); t.width = W; t.height = H; ctx = t.getContext("2d"); }   // person only, background added after
+  ctx.save(); if (!off) { ctx.fillStyle = S.mode === "passport" ? S.bg : "#ffffff"; ctx.fillRect(0, 0, W, H); }
+  ctx.translate(W / 2 + S.px * W, H / 2 + S.py * H);
+  ctx.rotate((S.rot * 90 + S.ang) * Math.PI / 180);
+  ctx.scale((S.flip ? -1 : 1) * cover * S.zoom, cover * S.zoom);
+  ctx.imageSmoothingQuality = "high";
+  ctx.drawImage(s, -s.width / 2, -s.height / 2);
+  ctx.restore();
+  adjust(ctx, W, H);
+  if (off) { out.fillStyle = S.bg; out.fillRect(0, 0, W, H); out.drawImage(ctx.canvas, 0, 0); ctx = out; }
+  if (S.stk > 0) { const t = S.stk / 300 * Math.min(W, H) * (forOutput ? 1 : 1); ctx.lineWidth = t; ctx.strokeStyle = S.stc; ctx.strokeRect(t / 2, t / 2, W - t, H - t); }
+}
+function buildAuto(d) {   // auto levels on brightness only (keeps natural colours), gentle and capped
+  const hist = new Uint32Array(256); let n = 0;
+  for (let i = 0; i < d.length; i += 16) { if (d[i + 3] < 128) continue; hist[(d[i] * 77 + d[i + 1] * 150 + d[i + 2] * 29) >> 8]++; n++; }
+  if (!n) return [0, 1, 2].map(() => Uint8ClampedArray.from({ length: 256 }, (_, v) => v));
+  let lo = 0, hi = 255, a = 0; while (lo < 255 && (a += hist[lo]) < n * .005) lo++; a = 0; while (hi > 0 && (a += hist[hi]) < n * .005) hi--;
+  const gain = Math.min(1.6, 255 / Math.max(40, hi - lo)), t = new Uint8ClampedArray(256);
+  for (let v = 0; v < 256; v++) t[v] = .3 * v + .7 * ((v - lo) * gain);
+  return [t, t, t];
+}
+function restoreFix(d, W, H) {
+  // 1) colour cast: grey-world white balance measured on the whole original photo, gentle
+  if (!S.wb) { const t = document.createElement("canvas"); t.width = 64; t.height = 64; const x = t.getContext("2d"); x.drawImage(S.src, 0, 0, 64, 64);
+    const q = x.getImageData(0, 0, 64, 64).data; let sr = 0, sg = 0, sb = 0; for (let i = 0; i < q.length; i += 4) { sr += q[i]; sg += q[i + 1]; sb += q[i + 2]; }
+    const avg = (sr + sg + sb) / 3, cl = v => Math.max(.85, Math.min(1.15, v)); S.wb = [cl(1 + (avg / sr - 1) * .35), cl(1 + (avg / sg - 1) * .35), cl(1 + (avg / sb - 1) * .35)]; }
+  const [kr, kg, kb] = S.wb;
+  for (let i = 0; i < d.length; i += 4) { d[i] *= kr; d[i + 1] *= kg; d[i + 2] *= kb; }
+  // 2) clean grain/noise but keep edges (smooth only where neighbours are similar)
+  if (W * H < 6e6) {
+    const o = new Uint8ClampedArray(d), w4 = W * 4;
+    for (let y = 1; y < H - 1; y++) for (let x = 1; x < W - 1; x++) { const i = y * w4 + x * 4;
+      for (let k = 0; k < 3; k++) { const v = o[i + k], m = (o[i + k - 4] + o[i + k + 4] + o[i + k - w4] + o[i + k + w4] + o[i + k - w4 - 4] + o[i + k - w4 + 4] + o[i + k + w4 - 4] + o[i + k + w4 + 4]) / 8;
+        if (Math.abs(v - m) < 18) d[i + k] = v * .45 + m * .55; } }
+  }
+}
+// smooths only skin-coloured areas and only where the tone is even – eyes, hair and edges stay sharp
+function skinSmooth(d, W, H, k) {
+  const w4 = W * 4, th = 10 + k * 26, mix = Math.min(.9, .35 + k * .55), r = Math.max(1, Math.round(Math.min(W, H) / 260));
+  for (let pass = 0; pass < (k > .5 ? 2 : 1); pass++) {
+    const o = new Uint8ClampedArray(d);
+    for (let y = r; y < H - r; y++) for (let x = r; x < W - r; x++) {
+      const i = y * w4 + x * 4, R = o[i], G = o[i + 1], B = o[i + 2];
+      if (!(R > 90 && G > 40 && B > 25 && R > G && R > B && R - Math.min(G, B) > 12)) continue;
+      for (let c = 0; c < 3; c++) { const v = o[i + c]; let s = 0, n = 0;
+        for (const [dx, dy] of [[-r, 0], [r, 0], [0, -r], [0, r], [-r, -r], [r, r], [-r, r], [r, -r]]) { const u = o[i + c + dy * w4 + dx * 4]; if (Math.abs(u - v) < th) { s += u; n++; } }
+        if (n) d[i + c] = v * (1 - mix) + (s / n) * mix; }
+    }
+  }
+}
+function adjust(ctx, W, H) {
+  const plain = !S.auto && !S.rest && !S.bri && !S.con && !S.sat && !S.warm && !S.shp && !S.skin && !S.bw;
+  if (plain) return;
+  const im = ctx.getImageData(0, 0, W, H), d = im.data;
+  if (S.rest) restoreFix(d, W, H);
+  const A = S.auto || S.rest;
+  if (A && !autoLUT) autoLUT = buildAuto(d);
+  const lut = A ? autoLUT : null;
+  const b = S.bri * 1.4, cf = 1 + (S.con + (A ? 5 : 0) + (S.rest ? 4 : 0)) / 100, sat = 1 + (S.sat + (A ? 8 : 0) + (S.rest ? 6 : 0)) / 100, wm = S.warm * .8;
+  for (let i = 0; i < d.length; i += 4) {
+    let r = d[i], g = d[i + 1], bl = d[i + 2];
+    if (lut) { r = lut[0][r]; g = lut[1][g]; bl = lut[2][bl]; }
+    r = (r - 128) * cf + 128 + b + wm; g = (g - 128) * cf + 128 + b; bl = (bl - 128) * cf + 128 + b - wm;
+    const y = .299 * r + .587 * g + .114 * bl;
+    if (S.bw) { r = g = bl = y; } else if (sat !== 1) { r = y + (r - y) * sat; g = y + (g - y) * sat; bl = y + (bl - y) * sat; }
+    d[i] = r; d[i + 1] = g; d[i + 2] = bl;
+  }
+  if (S.skin > 0 && W * H < 6e6) skinSmooth(d, W, H, S.skin / 100);
+  const amt = (S.shp + (A ? 25 : 0) + (S.rest ? 20 : 0)) / 100;
+  if (amt > 0 && W * H < 9e6) {   // unsharp mask (3×3)
+    const o = new Uint8ClampedArray(d), w4 = W * 4;
+    for (let y = 1; y < H - 1; y++) for (let x = 1; x < W - 1; x++) { const i = y * w4 + x * 4;
+      for (let k = 0; k < 3; k++) { const v = o[i + k], blur = (o[i + k - 4] + o[i + k + 4] + o[i + k - w4] + o[i + k + w4]) / 4; d[i + k] = v + (v - blur) * amt * 1.6; } }
+  }
+  ctx.putImageData(im, 0, 0);
+}
+
+/* ---------- live view ---------- */
+let vw = 300, vh = 300, raf = 0;
+function layout() {
+  const f = frame(), duo = S.mode === "passport", full = $("stage").closest(".card").clientWidth - 28;
+  const box = duo ? (full - 12) * .5 : full, maxH = Math.min(innerHeight * (innerWidth >= 960 ? .62 : .4), 560);
+  $("mini").hidden = !duo;
+  const r = f.w / f.h; vw = Math.min(box, maxH * r, 520); vh = vw / r;
+  $("stage").style.width = vw + "px"; $("stage").style.height = vh + "px";
+  drawGuide();
+}
+function render() { cancelAnimationFrame(raf); raf = requestAnimationFrame(() => { if (!S.src) return;
+  const dpr = Math.min(2, devicePixelRatio || 1), cv = $("view"), W = Math.round(vw * dpr), H = Math.round(vh * dpr);
+  if (cv.width !== W || cv.height !== H) { cv.width = W; cv.height = H; }
+  drawPhoto(cv.getContext("2d"), W, H, false); drawSheet(); syncUI(); }); }
+function drawGuide() {
+  const g = $("guide");
+  g.innerHTML = S.mode === "passport" && S.guide ? `<ellipse cx="50" cy="44" rx="${S.pass === "51x51" ? 22 : 27}" ry="${S.pass === "51x51" ? 29 : 31}" fill="none" stroke="#00d6b4" stroke-width=".6" stroke-dasharray="2 1.4" vector-effect="non-scaling-stroke"/>
+    <line x1="10" x2="90" y1="12" y2="12" stroke="#ffd23f" stroke-width=".5" stroke-dasharray="2 2" vector-effect="non-scaling-stroke"/><line x1="10" x2="90" y1="78" y2="78" stroke="#ffd23f" stroke-width=".5" stroke-dasharray="2 2" vector-effect="non-scaling-stroke"/>
+    <line x1="50" x2="50" y1="4" y2="96" stroke="#fff" stroke-opacity=".35" stroke-width=".4" vector-effect="non-scaling-stroke"/>` : "";
+}
+
+/* ---------- print sheet ---------- */
+function sheetSpec() {
+  const sh = SHEETS.find(x => x.k === S.sheet), f = frame(), W = MM(sh.w), H = MM(sh.h), gap = MM(1.5), m = MM(2);
+  let cols = Math.max(1, Math.floor((W - 2 * m + gap) / (f.w + gap))), rows = Math.max(1, Math.floor((H - 2 * m + gap) / (f.h + gap)));
+  if (S.mode === "passport" && LAYS[S.count]) { const [c, r] = LAYS[S.count]; cols = Math.min(cols, c); rows = Math.min(rows, r); }
+  return { W, H, f, gap, cols, rows, n: cols * rows };
+}
+function composeSheet(ctx, scale, photo) {
+  const sp = sheetSpec(), W = sp.W * scale, H = sp.H * scale, fw = sp.f.w * scale, fh = sp.f.h * scale, g = sp.gap * scale;
+  ctx.fillStyle = "#fff"; ctx.fillRect(0, 0, W, H);
+  const gw = sp.cols * fw + (sp.cols - 1) * g, gh = sp.rows * fh + (sp.rows - 1) * g, x0 = (W - gw) / 2, y0 = (H - gh) / 2;
+  for (let r = 0; r < sp.rows; r++) for (let c = 0; c < sp.cols; c++) ctx.drawImage(photo, x0 + c * (fw + g), y0 + r * (fh + g), fw, fh);
+  ctx.strokeStyle = "#c8c8c8"; ctx.lineWidth = Math.max(1, scale * 2);   // cutting lines
+  for (let c = 0; c <= sp.cols; c++) { const x = x0 + c * (fw + g) - g / 2; ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, y0 * .7); ctx.moveTo(x, H); ctx.lineTo(x, H - y0 * .7); ctx.stroke(); }
+  for (let r = 0; r <= sp.rows; r++) { const y = y0 + r * (fh + g) - g / 2; ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(x0 * .7, y); ctx.moveTo(W, y); ctx.lineTo(W - x0 * .7, y); ctx.stroke(); }
+  return sp;
+}
+function drawSheet() {
+  if (!S.src || S.mode !== "passport") return;
+  const sp = sheetSpec(), maxW = Math.min(($("mini").clientWidth || 180) * (devicePixelRatio || 1), 1240), scale = maxW / sp.W, cv = $("sheet");
+  cv.width = Math.round(sp.W * scale); cv.height = Math.round(sp.H * scale);
+  composeSheet(cv.getContext("2d"), scale, $("view"));
+  const sh = SHEETS.find(x => x.k === S.sheet);
+  $("sheetInfo").textContent = `${sp.n} ${(lang !== "en" && L[lang].per) || "photos"} · 35×45 mm`;
+}
+
+/* ---------- output files ---------- */
+function photoCanvas() { const f = frame(), c = document.createElement("canvas"); c.width = f.w; c.height = f.h; autoLUT = null; drawPhoto(c.getContext("2d"), f.w, f.h, true); autoLUT = null; return c; }
+function sheetCanvas() { const p = photoCanvas(), sp = sheetSpec(), c = document.createElement("canvas"); c.width = sp.W; c.height = sp.H; composeSheet(c.getContext("2d"), 1, p); return c; }
+const toBlob = c => new Promise(ok => c.toBlob(ok, "image/jpeg", .95));
+async function download(c, name) { const b = await toBlob(c), a = document.createElement("a"); a.href = URL.createObjectURL(b); a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); }
+$("dlOne").onclick = () => download(photoCanvas(), S.mode === "passport" ? `passport-photo-${S.pass}mm.jpg` : "photo-netzone.jpg");
+$("dlSheet").onclick = () => download(sheetCanvas(), `passport-4x6-${S.count}photos.jpg`);
+$("printBtn").onclick = async () => {
+  $("printBtn").disabled = true;
+  try {
+    const c = S.mode === "passport" ? sheetCanvas() : photoCanvas(), b = await toBlob(c);
+    const name = S.mode === "passport" ? `passport-4x6-${S.count}photos.jpg` : "photo-netzone.jpg";
+    const cache = await caches.open("nz-shared");
+    for (const k of await cache.keys()) await cache.delete(k);
+    await cache.put("/shared/0", new Response(b, { headers: { "Content-Type": "image/jpeg", "X-File-Name": encodeURIComponent(name) } }));
+    location.href = S.mode === "passport" ? "/?shared=1&svc=passport" : "/?shared=1";
+  } catch (e) { alert("Could not prepare the photo – please use Download, then upload it on the home page."); $("printBtn").disabled = false; }
+};
+
+/* ---------- ✂️ background remove (Google MediaPipe selfie segmentation, runs on the phone, Apache-2.0) ---------- */
+const MP = "https://cdn.jsdelivr.net/npm/@mediapipe/selfie_segmentation@0.1.1675465747";
+const loadJs = src => new Promise((ok, bad) => { if (document.querySelector(`script[src="${src}"]`)) return ok(); const s = document.createElement("script"); s.src = src; s.crossOrigin = "anonymous"; s.onload = ok; s.onerror = bad; document.head.appendChild(s); });
+function aiMsg(t) { $("aiMsg").hidden = !t; $("aiMsg").textContent = t || ""; }
+async function makeCutout() {
+  if (S.cut) return S.cut;
+  aiMsg({ te: "⏳ AI బ్యాక్‌గ్రౌండ్ తీసేస్తోంది… (మొదటిసారి కొంచెం టైమ్)", hi: "⏳ AI बैकग्राउंड हटा रहा है…" }[lang] || "⏳ AI is removing the background… (first time takes a few seconds)");
+  await loadJs(`${MP}/selfie_segmentation.js`);
+  const src = S.src, k = Math.min(1, 1024 / Math.max(src.width, src.height)), inp = document.createElement("canvas");
+  inp.width = Math.round(src.width * k); inp.height = Math.round(src.height * k); inp.getContext("2d").drawImage(src, 0, 0, inp.width, inp.height);
+  const seg = new SelfieSegmentation({ locateFile: f => `${MP}/${f}` });
+  seg.setOptions({ modelSelection: 0, selfieMode: false });
+  const res = await new Promise((ok, bad) => { seg.onResults(ok); seg.send({ image: inp }).catch(bad); setTimeout(() => bad(new Error("timeout")), 45000); });
+  const m = document.createElement("canvas"); m.width = src.width; m.height = src.height; const mc = m.getContext("2d");
+  try { mc.filter = `blur(${Math.max(1, Math.round(src.width / 500))}px)`; } catch {}
+  mc.drawImage(res.segmentationMask, 0, 0, m.width, m.height); mc.filter = "none";
+  const md = mc.getImageData(0, 0, m.width, m.height), a = md.data;
+  for (let i = 0; i < a.length; i += 4) { const v = Math.max(a[i], a[i + 3] === 255 ? a[i] : a[i + 3]) / 255, t = Math.min(1, Math.max(0, (v - .35) / .3)); a[i + 3] = 255 * t * t * (3 - 2 * t); a[i] = a[i + 1] = a[i + 2] = 255; }
+  mc.putImageData(md, 0, 0);
+  const cut = document.createElement("canvas"); cut.width = src.width; cut.height = src.height; const cc = cut.getContext("2d");
+  cc.drawImage(m, 0, 0); cc.globalCompositeOperation = "source-in"; cc.drawImage(src, 0, 0);
+  try { seg.close(); } catch {}
+  S.cut = cut; aiMsg(""); return cut;
+}
+async function toggleBg(force) {
+  const on = force !== undefined ? force : !S.bgOff;
+  if (on) { try { $("bgRm").disabled = $("oneClick").disabled = true; await makeCutout(); } catch (e) { aiMsg(""); alert({ te: "బ్యాక్‌గ్రౌండ్ తీయడం కుదరలేదు – ఇంటర్నెట్ చెక్ చేసి మళ్ళీ ప్రయత్నించండి.", hi: "बैकग्राउंड नहीं हट पाया – इंटरनेट देखकर फिर कोशिश करें।" }[lang] || "Could not remove the background – check internet and try again."); return false; } finally { $("bgRm").disabled = $("oneClick").disabled = false; } }
+  S.bgOff = on; autoLUT = null; render(); return true;
+}
+$("bgRm").onclick = async () => { if (await toggleBg()) commit(); };
+$("oneClick").onclick = async () => {   // 1-click studio: clean background + light + skin + clarity + thin border
+  const ok = S.mode === "passport" ? await toggleBg(true) : true;
+  Object.assign(S, { auto: true, rest: true, skin: 35, shp: 30, stk: S.stk || 3, stc: S.stk ? S.stc : "#000000" });
+  if (!ok) S.bgOff = false;
+  autoLUT = null; buildTools(); render(); commit();
+};
+
+/* ---------- back step / forward step ---------- */
+const KEYS = ["zoom", "px", "py", "rot", "ang", "flip", "bri", "con", "sat", "warm", "shp", "skin", "auto", "rest", "bgOff", "bw", "bg", "stk", "stc", "count", "crop", "pass"];
+let hist = [], hi = -1;
+const snap = () => JSON.stringify(KEYS.map(k => S[k]));
+function commit() { const s = snap(); if (hist[hi] === s) return; hist = hist.slice(0, hi + 1); hist.push(s); if (hist.length > 60) hist.shift(); hi = hist.length - 1; undoUI(); }
+function restoreSnap(s) { JSON.parse(s).forEach((v, i) => S[KEYS[i]] = v); if (!S.cut) S.bgOff = false; autoLUT = null; buildTools(); layout(); render(); undoUI(); }
+function undoUI() { $("undo").disabled = hi <= 0; $("redo").disabled = hi >= hist.length - 1; $("restore").classList.toggle("on", S.rest); $("bgRm").classList.toggle("on", S.bgOff); }
+$("undo").onclick = () => { if (hi > 0) restoreSnap(hist[--hi]); };
+$("redo").onclick = () => { if (hi < hist.length - 1) restoreSnap(hist[++hi]); };
+$("restore").onclick = () => { S.rest = !S.rest; autoLUT = null; render(); commit(); };
+document.addEventListener("change", e => { if (e.target.closest(".tools")) commit(); });
+document.addEventListener("click", e => { if (e.target.closest(".qbar,.tools .row,.sw,#crop") && !e.target.closest("#undo,#redo")) setTimeout(commit, 0); });
+
+/* ---------- controls ---------- */
+function resetPos() { Object.assign(S, { zoom: 1, px: 0, py: 0, rot: 0, ang: 0, flip: false }); }
+function syncUI() {
+  const set = (id, v, txt) => { $(id).value = v; $(id).nextElementSibling.textContent = txt; };
+  set("zoom", Math.round(S.zoom * 100), Math.round(S.zoom * 100) + "%"); set("ang", S.ang, S.ang + "°");
+  ["bri", "con", "sat", "warm", "shp", "skin"].forEach(k => set(k, S[k], (S[k] > 0 && k !== "shp" && k !== "skin" ? "+" : "") + S[k]));
+  set("stk", S.stk, (S.stk / 10).toFixed(1) + "mm");
+  $("auto").checked = S.auto; $("bw").checked = S.bw; $("guideOn").checked = S.guide;
+}
+const zoomBy = f => { S.zoom = Math.max(.3, Math.min(6, S.zoom * f)); render(); };
+$("zIn").onclick = () => zoomBy(1.1); $("zOut").onclick = () => zoomBy(1 / 1.1);
+const rot = d => { S.rot = (S.rot + d + 4) % 4; if (S.mode === "edit") layout(); render(); };
+$("rL").onclick = $("rL2").onclick = () => rot(-1); $("rR").onclick = $("rR2").onclick = () => rot(1);
+$("flip").onclick = $("flip2").onclick = () => { S.flip = !S.flip; render(); };
+$("reset").onclick = () => { resetPos(); layout(); render(); };
+$("fitC").onclick = () => { S.zoom = 1; S.px = S.py = 0; render(); };
+$("fitI").onclick = () => { const s = S.src, f = frame(), odd = S.rot % 2, iw = odd ? s.height : s.width, ih = odd ? s.width : s.height;
+  S.zoom = Math.min(f.w / iw, f.h / ih) / Math.max(f.w / iw, f.h / ih); S.px = S.py = 0; render(); };
+$("zoom").oninput = e => { S.zoom = e.target.value / 100; render(); };
+$("ang").oninput = e => { S.ang = +e.target.value; render(); };
+["bri", "con", "sat", "warm", "shp", "skin"].forEach(k => $(k).oninput = e => { S[k] = +e.target.value; render(); });
+$("stk").oninput = e => { S.stk = +e.target.value; render(); };
+$("auto").onchange = e => { S.auto = e.target.checked; autoLUT = null; render(); };
+$("bw").onchange = e => { S.bw = e.target.checked; render(); };
+$("guideOn").onchange = e => { S.guide = e.target.checked; drawGuide(); };
+$("lightReset").onclick = () => { Object.assign(S, { bri: 0, con: 0, sat: 0, warm: 0, shp: 0, skin: 0, auto: false, rest: false, bw: false }); autoLUT = null; render(); commit(); };
+function swatches(id, list, key, custom) {
+  $(id).innerHTML = list.map(c => `<button data-c="${c}" style="background:${c}" class="${S[key] === c ? "on" : ""}" aria-label="${c}"></button>`).join("") + (custom ? `<input type="color" value="${S[key]}" aria-label="custom">` : "");
+  $(id).querySelectorAll("button").forEach(b => b.onclick = () => { S[key] = b.dataset.c; swatches(id, list, key, custom); render(); });
+  const ci = $(id).querySelector("input"); if (ci) ci.oninput = () => { S[key] = ci.value; $(id).querySelectorAll("button").forEach(b => b.classList.remove("on")); render(); };
+}
+function chipRow(id, list, key, label, after) {
+  $(id).innerHTML = list.map(o => `<button class="chip${S[key] === o.k ? " on" : ""}" data-k="${o.k}" style="flex:1 1 auto">${label(o)}</button>`).join("");
+  $(id).querySelectorAll(".chip").forEach(b => b.onclick = () => { S[key] = b.dataset.k; chipRow(id, list, key, label, after); after && after(); });
+}
+function layIcon(n) { const [c, r] = LAYS[n], w = 60, hh = 40, pw = 9, ph = 11.5, g = 2.2, gw = c * pw + (c - 1) * g, gh = r * ph + (r - 1) * g, x0 = (w - gw) / 2, y0 = (hh - gh) / 2;
+  let s = `<svg viewBox="0 0 ${w} ${hh}"><rect x="1" y="1" width="${w - 2}" height="${hh - 2}" rx="3" fill="#fff"/>`;
+  for (let j = 0; j < r; j++) for (let i = 0; i < c; i++) s += `<rect x="${x0 + i * (pw + g)}" y="${y0 + j * (ph + g)}" width="${pw}" height="${ph}" rx="1" fill="#7c4dff"/>`;
+  return s + "</svg>"; }
+function buildLay() {
+  $("lay").innerHTML = [1, 2, 4, 8].map(n => `<button data-n="${n}" class="${S.count === n ? "on" : ""}">${layIcon(n)}${n}</button>`).join("");
+  $("lay").querySelectorAll("button").forEach(b => b.onclick = () => { S.count = +b.dataset.n; buildLay(); drawSheet(); commit(); });
+}
+function buildTools() {
+  buildLay();
+  chipRow("crop", CROPS.map(([k, n]) => ({ k, n })), "crop", o => o.n, () => { layout(); render(); });
+  swatches("bgSw", BGS, "bg", true); swatches("stSw", STC, "stc", true);
+}
+$("ttabs").onclick = e => { const b = e.target.closest(".chip"); if (!b) return; $("ttabs").querySelectorAll(".chip").forEach(x => x.classList.toggle("on", x === b));
+  document.querySelectorAll("[data-p]").forEach(p => p.hidden = p.dataset.p !== b.dataset.t); };
+function setMode(m) {
+  S.mode = m; $("mPass").classList.toggle("on", m === "passport"); $("mEdit").classList.toggle("on", m === "edit");
+  $("passSizes").hidden = m !== "passport"; $("editSizes").hidden = m !== "edit"; $("dlSheet").hidden = m !== "passport";
+  history.replaceState(null, "", m === "edit" ? "?m=edit" : "?m=passport");
+  if (S.src) { resetPos(); layout(); render(); } drawGuide();
+}
+document.querySelectorAll(".tabs .chip").forEach(b => b.onclick = () => setMode(b.dataset.m));
+
+/* ---------- touch: drag to move, pinch to zoom ---------- */
+const pts = new Map(); let last = null;
+const st = $("stage");
+st.addEventListener("pointerdown", e => { st.setPointerCapture(e.pointerId); pts.set(e.pointerId, { x: e.clientX, y: e.clientY }); st.classList.add("drag"); last = null; });
+st.addEventListener("pointermove", e => {
+  if (!pts.has(e.pointerId)) return; const p = pts.get(e.pointerId), nx = e.clientX, ny = e.clientY;
+  if (pts.size === 1) { S.px += (nx - p.x) / vw; S.py += (ny - p.y) / vh; }
+  else if (pts.size === 2) { const [a, b] = [...pts.values()], other = a === p ? b : a; const d = Math.hypot(nx - other.x, ny - other.y);
+    if (last) S.zoom = Math.max(.3, Math.min(6, S.zoom * d / last)); last = d; }
+  pts.set(e.pointerId, { x: nx, y: ny }); render();
+});
+const up = e => { pts.delete(e.pointerId); last = null; if (!pts.size) { st.classList.remove("drag"); commit(); } };
+st.addEventListener("pointerup", up); st.addEventListener("pointercancel", up);
+let wt = 0; st.addEventListener("wheel", e => { e.preventDefault(); zoomBy(e.deltaY < 0 ? 1.06 : 1 / 1.06); clearTimeout(wt); wt = setTimeout(commit, 400); }, { passive: false });
+window.addEventListener("resize", () => { if (S.src) { layout(); render(); } });
+
+buildTools(); setMode(S.mode); applyLang();
+})();
+</script>
+<script src="/nz-bot.js" defer></script>
+</body>
+</html>

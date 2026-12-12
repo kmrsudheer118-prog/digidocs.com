@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#3b1470">
+<link rel="manifest" href="/manifest.json"><link rel="icon" href="/icon-192.png">
+<title>Exam photo & signature resizer – IBPS, SBI, SSC, RRB, JEE, NEET, UPSC, APPSC · NETZONE</title>
+<meta name="description" content="Free tool: resize your photo, signature, thumb impression and declaration to the exact pixels and KB for IBPS, SBI, SSC, RRB, NTA (JEE Main / NEET), UPSC and APPSC forms. Works on your phone, nothing is uploaded.">
+<style>
+:root{--y:#ffd23f;--ink:#2a0d52;--glass:rgba(255,255,255,.08);--line:rgba(255,255,255,.16);--mut:#cdb9f2}
+*{box-sizing:border-box}
+html{background:#24084a}html,body{margin:0;min-height:100%}
+body{min-height:100vh;background:linear-gradient(180deg,#4b1a85 0%,#3a1470 420px,#24084a 100%);color:#fff;font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,"Nirmala UI","Noto Sans Telugu",Arial,sans-serif;-webkit-tap-highlight-color:transparent}
+.top{position:sticky;top:0;z-index:15;display:flex;align-items:center;gap:10px;padding:10px 12px;background:rgba(43,12,84,.95);border-bottom:1px solid var(--line)}
+.top a.bk{width:40px;height:40px;border-radius:12px;background:rgba(255,255,255,.12);display:grid;place-items:center;color:#fff;text-decoration:none;font-size:22px;font-weight:800;flex:none}
+.top h1{flex:1;margin:0;font-size:17px}
+.top select{background:rgba(255,255,255,.12);color:#fff;border:1px solid var(--line);border-radius:10px;padding:6px}.top select option{color:#111}
+main{max-width:980px;margin:0 auto;padding:14px 12px 100px}
+.card{background:var(--glass);border:1px solid var(--line);border-radius:18px;padding:14px;margin-bottom:12px}
+.card h3{margin:0 0 8px;font-size:15px}
+.mut{color:var(--mut);font-size:13px}
+.chips{display:flex;gap:7px;flex-wrap:wrap}
+.chip{border:1.5px solid rgba(255,255,255,.22);background:rgba(255,255,255,.08);color:#fff;border-radius:99px;padding:8px 12px;font:inherit;font-weight:700;font-size:13.5px;cursor:pointer}
+.chip.on{background:var(--y);border-color:var(--y);color:var(--ink)}
+.spec{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+.spec b{background:rgba(255,255,255,.1);border-radius:10px;padding:6px 10px;font-size:13.5px}
+.note{background:rgba(255,210,63,.1);border:1px solid rgba(255,210,63,.35);border-radius:12px;padding:9px 11px;font-size:13.5px;margin-top:10px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:0;border-radius:14px;padding:13px 16px;font:inherit;font-weight:800;font-size:15.5px;cursor:pointer;background:var(--y);color:var(--ink);text-decoration:none}
+.btn.g{background:rgba(255,255,255,.12);color:#fff}.w{width:100%}
+.row{display:flex;gap:8px;flex-wrap:wrap}.row>.btn{flex:1}
+.work{display:grid;gap:12px}
+#stage{position:relative;margin:0 auto;touch-action:none;cursor:grab;border-radius:6px;overflow:hidden;background:#fff;box-shadow:0 10px 30px #0008}
+#view{display:block;width:100%;height:100%}
+.qbar{display:flex;gap:6px;justify-content:center;margin-top:10px}
+.qb{flex:1;max-width:54px;height:40px;border-radius:12px;border:0;background:rgba(255,255,255,.12);color:#fff;font-size:18px;font-weight:800;cursor:pointer}
+.tog{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:10px 0;font-weight:700}
+.tog input[type=checkbox]{width:24px;height:24px;accent-color:var(--y)}
+input[type=text],input[type=date]{width:100%;padding:10px;border:1.5px solid rgba(255,255,255,.22);border-radius:12px;font:inherit;background:rgba(255,255,255,.09);color:#fff;color-scheme:dark}
+.res{display:flex;gap:12px;align-items:center;margin-top:10px;flex-wrap:wrap}
+.res img{max-height:110px;max-width:45%;border-radius:6px;background:#fff;box-shadow:0 4px 14px #0006}
+.res .ok{color:#7dffa8;font-weight:900}.res .bad{color:#ff8a80;font-weight:900}
+.sl{display:grid;grid-template-columns:96px 1fr 40px;gap:8px;align-items:center;margin:8px 0;font-size:14px}.sl input{accent-color:var(--y)}
+.sl output{text-align:right;color:var(--y);font-weight:700}
+[hidden]{display:none!important}
+@media(min-width:960px){.top{padding-left:max(24px,calc((100vw - 980px)/2));padding-right:max(24px,calc((100vw - 980px)/2))}.work{grid-template-columns:minmax(0,1fr) 400px;align-items:start}}
+</style>
+<script src="/seo.js" defer></script>
+</head>
+<body>
+<div class="top"><a class="bk" href="/" aria-label="Back">‹</a><h1 id="ttl">📐 Exam photo & signature</h1>
+  <select id="lang" aria-label="Language"><option value="en">EN</option><option value="te">తె</option><option value="hi">हि</option></select></div>
+<main>
+  <div class="card"><h3 id="l1">1. Choose the exam</h3><div class="chips" id="exams"></div>
+    <h3 id="l2" style="margin-top:14px">2. What are you uploading?</h3><div class="chips" id="docs"></div>
+    <div class="spec" id="spec"></div><div class="note" id="note" hidden></div>
+    <p class="mut" style="margin:10px 0 0" id="warn">Sizes are from the latest notifications we know – always check the official notification of your exam before uploading.</p>
+  </div>
+  <div class="card" id="up" style="text-align:center">
+    <div class="row" style="max-width:460px;margin:0 auto"><label class="btn" for="fIn">📂 <span id="lGal">Gallery</span></label><label class="btn g" for="cIn">📷 <span id="lCam">Camera</span></label></div>
+    <input type="file" id="fIn" accept="image/*" hidden><input type="file" id="cIn" accept="image/*" capture="environment" hidden>
+    <p class="mut" id="l3" style="margin:10px 0 0">For signature / thumb: sign on plain white paper with a black pen and take a clear photo in daylight. Nothing is uploaded – it all happens on your phone.</p>
+  </div>
+  <div class="work" id="work" hidden>
+    <div class="card"><div id="stage"><canvas id="view"></canvas></div>
+      <div class="qbar"><button class="qb" id="zOut">－</button><button class="qb" id="zIn">＋</button><button class="qb" id="rL">⟲</button><button class="qb" id="rR">⟳</button><button class="qb" id="reset">↺</button><label class="qb" for="fIn" style="display:grid;place-items:center">📂</label></div>
+      <p class="mut" style="text-align:center;margin:8px 0 0" id="l4">☝ Drag to move · 🤏 pinch / scroll to zoom</p></div>
+    <div>
+      <div class="card">
+        <div class="tog" id="cleanRow"><span id="lClean">✨ Clean white paper (signature / thumb)</span><input type="checkbox" id="clean"></div>
+        <div class="sl"><span id="lBri">☀ Light</span><input type="range" id="bri" min="-50" max="50" value="0"><output></output></div>
+        <div class="sl"><span id="lCon">◑ Contrast</span><input type="range" id="con" min="-40" max="60" value="0"><output></output></div>
+        <div id="nameRow"><div class="tog"><span id="lNd">🏷 Name & date on photo</span><input type="checkbox" id="nd"></div>
+          <div id="ndBox" hidden class="row"><input type="text" id="ndName" placeholder="NAME" style="flex:2"><input type="date" id="ndDate" style="flex:1.3"></div></div>
+      </div>
+      <div class="card">
+        <div class="res"><img id="outImg" alt=""><div><div id="outInfo" style="font-weight:800"></div><div id="outKb"></div></div></div>
+        <button class="btn w" id="dl" style="margin-top:12px">⬇ <span id="lDl">Download</span></button>
+        <p class="mut" style="margin:8px 0 0" id="lFree">Free tool by NETZONE · upload this file in your exam form.</p>
+      </div>
+    </div>
+  </div>
+</main>
+<script>
+(() => {
+"use strict";
+const API = "https://us-central1-netzone-da2c1.cloudfunctions.net";
+const $ = id => document.getElementById(id);
+const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+const L = { te: { ttl: "📐 ఎగ్జామ్ ఫోటో & సంతకం", l1: "1. ఎగ్జామ్ ఎంచుకోండి", l2: "2. ఏం అప్‌లోడ్ చేస్తున్నారు?", warn: "సైజులు తాజా నోటిఫికేషన్ల నుంచి తీసుకున్నాం – అప్‌లోడ్ చేసే ముందు మీ ఎగ్జామ్ అధికారిక నోటిఫికేషన్ ఒకసారి చూడండి.",
+    lGal: "గ్యాలరీ", lCam: "కెమెరా", l3: "సంతకం / వేలిముద్ర: తెల్ల పేపర్ మీద నల్ల పెన్‌తో చేసి, పగటి వెలుతురులో ఫోటో తీయండి. ఏదీ అప్‌లోడ్ అవ్వదు – అంతా మీ ఫోన్‌లోనే.", l4: "☝ వేలితో జరపండి · 🤏 జూమ్",
+    lClean: "✨ తెల్ల పేపర్ శుభ్రం (సంతకం / వేలిముద్ర)", lBri: "☀ లైట్", lCon: "◑ కాంట్రాస్ట్", lNd: "🏷 ఫోటో మీద పేరు & తేదీ", lDl: "డౌన్‌లోడ్", lFree: "NETZONE ఉచిత టూల్ · ఈ ఫైల్‌ని మీ ఎగ్జామ్ ఫారమ్‌లో అప్‌లోడ్ చేయండి." },
+  hi: { ttl: "📐 परीक्षा फोटो और हस्ताक्षर", l1: "1. परीक्षा चुनें", l2: "2. क्या अपलोड कर रहे हैं?", warn: "साइज़ ताज़ा नोटिफ़िकेशन से हैं – अपलोड से पहले अपनी परीक्षा का आधिकारिक नोटिफ़िकेशन ज़रूर देखें।",
+    lGal: "गैलरी", lCam: "कैमरा", l3: "हस्ताक्षर / अँगूठा: सफ़ेद कागज़ पर काले पेन से करें और दिन की रोशनी में फोटो लें। कुछ भी अपलोड नहीं होता।", l4: "☝ खिसकाएँ · 🤏 ज़ूम",
+    lClean: "✨ सफ़ेद कागज़ साफ़ करें", lBri: "☀ रोशनी", lCon: "◑ कॉन्ट्रास्ट", lNd: "🏷 फोटो पर नाम और तारीख", lDl: "डाउनलोड", lFree: "NETZONE का मुफ़्त टूल।" } };
+let lang = (() => { try { return localStorage.getItem("nzLang") || "en"; } catch { return "en"; } })();
+const EN = {}; Object.keys(L.te).forEach(k => { if ($(k)) EN[k] = $(k).textContent; });
+function applyLang() { $("lang").value = lang; Object.keys(L.te).forEach(k => { if ($(k)) $(k).textContent = (lang !== "en" && L[lang][k]) || EN[k]; }); }
+$("lang").onchange = () => { lang = $("lang").value; try { localStorage.setItem("nzLang", lang); } catch {} applyLang(); };
+
+let P = [], exam = "", pre = null, src = null;
+const S = { zoom: 1, px: 0, py: 0, rot: 0, bri: 0, con: 0, clean: false, nd: false };
+const FALLBACK = [{ exam: "Passport size (general)", doc: "Photo", w: 413, h: 531, min: 20, max: 100, note: "35×45 mm" }];
+
+async function load() {
+  try { P = (await fetch(`${API}/shop?apps=1`).then(r => r.json())).presets || []; } catch { P = []; }
+  if (!P.length) P = FALLBACK;
+  exam = P[0].exam; drawExams();
+}
+function drawExams() {
+  const ex = [...new Set(P.map(p => p.exam))];
+  $("exams").innerHTML = ex.map(e => `<button class="chip${e === exam ? " on" : ""}" data-e="${esc(e)}">${esc(e)}</button>`).join("");
+  $("exams").querySelectorAll(".chip").forEach(b => b.onclick = () => { exam = b.dataset.e; pre = null; drawExams(); });
+  const ds = P.filter(p => p.exam === exam); if (!pre || pre.exam !== exam) pre = ds[0];
+  $("docs").innerHTML = ds.map((p, i) => `<button class="chip${p === pre ? " on" : ""}" data-i="${i}">${esc(p.doc)}</button>`).join("");
+  $("docs").querySelectorAll(".chip").forEach(b => b.onclick = () => { pre = ds[+b.dataset.i]; drawExams(); });
+  $("spec").innerHTML = `<b>📏 ${pre.w} × ${pre.h} px</b><b>💾 ${pre.min}–${pre.max} KB</b><b>🖼 JPG</b>`;
+  $("note").hidden = !pre.note; $("note").textContent = "💡 " + (pre.note || "");
+  const sig = /sign|thumb|declar/i.test(pre.doc);
+  $("cleanRow").hidden = !sig; $("nameRow").hidden = sig; if (sig && !src) S.clean = true;
+  if (/name/i.test(pre.note || "") && !sig) { S.nd = true; } $("nd").checked = S.nd; $("ndBox").hidden = !S.nd; $("clean").checked = S.clean;
+  if (src) { S.zoom = 1; S.px = S.py = 0; layout(); render(); }
+}
+
+/* ---------- image in ---------- */
+async function loadFile(f) {
+  if (!f) return;
+  const url = URL.createObjectURL(f);
+  const img = await new Promise((ok, bad) => { const i = new Image(); i.onload = () => ok(i); i.onerror = bad; i.src = url; });
+  const k = Math.min(1, 2400 / Math.max(img.naturalWidth, img.naturalHeight)), c = document.createElement("canvas");
+  c.width = Math.round(img.naturalWidth * k); c.height = Math.round(img.naturalHeight * k); c.getContext("2d").drawImage(img, 0, 0, c.width, c.height); URL.revokeObjectURL(url);
+  src = c; Object.assign(S, { zoom: 1, px: 0, py: 0, rot: 0 }); $("work").hidden = false; $("up").hidden = true; layout(); render();
+}
+$("fIn").onchange = e => { loadFile(e.target.files[0]); e.target.value = ""; };
+$("cIn").onchange = e => { loadFile(e.target.files[0]); e.target.value = ""; };
+
+/* ---------- draw ---------- */
+function draw(ctx, W, H) {
+  const odd = S.rot % 2, iw = odd ? src.height : src.width, ih = odd ? src.width : src.height, cover = Math.max(W / iw, H / ih);
+  ctx.save(); ctx.fillStyle = "#fff"; ctx.fillRect(0, 0, W, H);
+  ctx.translate(W / 2 + S.px * W, H / 2 + S.py * H); ctx.rotate(S.rot * Math.PI / 2); ctx.scale(cover * S.zoom, cover * S.zoom);
+  ctx.imageSmoothingQuality = "high"; ctx.drawImage(src, -src.width / 2, -src.height / 2); ctx.restore();
+  if (S.bri || S.con || S.clean) {
+    const im = ctx.getImageData(0, 0, W, H), d = im.data, cf = 1 + S.con / 100, b = S.bri * 1.5;
+    let lo = 255, hi = 0; if (S.clean) { const h = new Uint32Array(256); for (let i = 0; i < d.length; i += 8) h[(d[i] * 77 + d[i + 1] * 150 + d[i + 2] * 29) >> 8]++; let a = 0, n = d.length / 8; for (lo = 0; lo < 255 && (a += h[lo]) < n * .02; lo++); hi = 255; a = 0; for (; hi > 0 && (a += h[hi]) < n * .25; hi--); }
+    for (let i = 0; i < d.length; i += 4) {
+      let r = d[i], g = d[i + 1], bl = d[i + 2];
+      if (S.clean) { let y = (r * 77 + g * 150 + bl * 29) >> 8; y = (y - lo) / Math.max(30, hi - lo); y = y > .82 ? 255 : Math.max(0, y) * 255 * .9; const ink = y < 200;   // white paper, dark ink, keep a little ink colour
+        r = ink ? y * .6 + r * .1 : 255; g = ink ? y * .6 + g * .1 : 255; bl = ink ? y * .6 + bl * .25 : 255; }
+      d[i] = (r - 128) * cf + 128 + b; d[i + 1] = (g - 128) * cf + 128 + b; d[i + 2] = (bl - 128) * cf + 128 + b;
+    }
+    ctx.putImageData(im, 0, 0);
+  }
+  if (S.nd && !/sign|thumb|declar/i.test(pre.doc)) {   // name + date strip at the bottom
+    const sh = Math.round(H * .14); ctx.fillStyle = "#fff"; ctx.fillRect(0, H - sh, W, sh); ctx.fillStyle = "#000"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+    const nm = ($("ndName").value || "").toUpperCase(), dt = $("ndDate").value ? $("ndDate").value.split("-").reverse().join("-") : "";
+    ctx.font = `bold ${Math.round(sh * .36)}px Arial`; ctx.fillText(nm, W / 2, H - sh * .66, W * .94);
+    ctx.font = `${Math.round(sh * .3)}px Arial`; ctx.fillText(dt, W / 2, H - sh * .24, W * .94);
+  }
+}
+let vw = 300, vh = 300, raf = 0, outBlob = null, tmr = 0;
+function layout() {
+  const box = $("stage").parentElement.clientWidth - 28, r = pre.w / pre.h, maxH = Math.min(innerHeight * .5, 520);
+  vw = Math.min(box, maxH * r); vh = vw / r; $("stage").style.width = vw + "px"; $("stage").style.height = vh + "px";
+}
+function render() { cancelAnimationFrame(raf); raf = requestAnimationFrame(() => { if (!src) return;
+  const dpr = Math.min(2, devicePixelRatio || 1), cv = $("view"); cv.width = Math.round(vw * dpr); cv.height = Math.round(vh * dpr); draw(cv.getContext("2d"), cv.width, cv.height);
+  ["bri", "con"].forEach(k => { $(k).value = S[k]; $(k).nextElementSibling.textContent = S[k]; });
+  clearTimeout(tmr); tmr = setTimeout(makeOut, 250); }); }
+
+/* ---------- exact pixels + KB ---------- */
+const toBlob = (c, q) => new Promise(ok => c.toBlob(ok, "image/jpeg", q));
+async function padTo(blob, minBytes) {   // add a JPEG comment so tiny files reach the minimum KB (picture unchanged)
+  const buf = new Uint8Array(await blob.arrayBuffer()), need = minBytes - buf.length + 64; if (need <= 0) return blob;
+  const segs = [], n = Math.ceil(need / 65000); let left = need;
+  for (let i = 0; i < n; i++) { const len = Math.min(65000, left); left -= len; const s = new Uint8Array(len + 4); s[0] = 0xff; s[1] = 0xfe; s[2] = (len + 2) >> 8; s[3] = (len + 2) & 255; s.fill(32, 4); segs.push(s); }
+  return new Blob([buf.slice(0, 2), ...segs, buf.slice(2)], { type: "image/jpeg" });
+}
+async function makeOut() {
+  const c = document.createElement("canvas"); c.width = pre.w; c.height = pre.h; draw(c.getContext("2d"), pre.w, pre.h);
+  const max = pre.max * 1024 - 300, min = pre.min * 1024 + 300;
+  let lo = .2, hi = .96, best = await toBlob(c, hi);
+  if (best.size > max) { best = null; for (let i = 0; i < 9; i++) { const q = (lo + hi) / 2, b = await toBlob(c, q); if (b.size <= max) { best = b; lo = q; } else hi = q; } if (!best) best = await toBlob(c, .2); }
+  if (best.size < min) best = await padTo(best, min);
+  outBlob = best; const kb = best.size / 1024, ok = kb >= pre.min && kb <= pre.max;
+  if ($("outImg").src) URL.revokeObjectURL($("outImg").src); $("outImg").src = URL.createObjectURL(best);
+  $("outInfo").textContent = `${pre.w} × ${pre.h} px · JPG`;
+  $("outKb").innerHTML = `<span class="${ok ? "ok" : "bad"}">${kb.toFixed(1)} KB ${ok ? "✓" : "✗"}</span> <span class="mut">(${pre.min}–${pre.max} KB)</span>`;
+}
+$("dl").onclick = () => { if (!outBlob) return; const a = document.createElement("a"), base = /sign/i.test(pre.doc) ? "signature" : /thumb/i.test(pre.doc) ? "thumb" : /declar/i.test(pre.doc) ? "declaration" : "photo";
+  a.href = URL.createObjectURL(outBlob); a.download = `${base}.jpg`; document.body.appendChild(a); a.click(); a.remove(); };
+
+/* ---------- controls ---------- */
+const zoomBy = f => { S.zoom = Math.max(.3, Math.min(8, S.zoom * f)); render(); };
+$("zIn").onclick = () => zoomBy(1.12); $("zOut").onclick = () => zoomBy(1 / 1.12);
+$("rL").onclick = () => { S.rot = (S.rot + 3) % 4; render(); }; $("rR").onclick = () => { S.rot = (S.rot + 1) % 4; render(); };
+$("reset").onclick = () => { Object.assign(S, { zoom: 1, px: 0, py: 0, rot: 0, bri: 0, con: 0 }); render(); };
+$("bri").oninput = e => { S.bri = +e.target.value; render(); }; $("con").oninput = e => { S.con = +e.target.value; render(); };
+$("clean").onchange = e => { S.clean = e.target.checked; render(); };
+$("nd").onchange = e => { S.nd = e.target.checked; $("ndBox").hidden = !S.nd; render(); };
+$("ndName").oninput = render; $("ndDate").oninput = render;
+$("ndDate").value = new Date(Date.now() + 5.5 * 3600e3).toISOString().slice(0, 10);
+try { const me = JSON.parse(localStorage.getItem("nzCustomer") || "{}"); if (me.name) $("ndName").value = me.name; } catch {}
+const pts = new Map(); let last = null; const st = $("stage");
+st.addEventListener("pointerdown", e => { st.setPointerCapture(e.pointerId); pts.set(e.pointerId, { x: e.clientX, y: e.clientY }); last = null; });
+st.addEventListener("pointermove", e => { if (!pts.has(e.pointerId)) return; const p = pts.get(e.pointerId);
+  if (pts.size === 1) { S.px += (e.clientX - p.x) / vw; S.py += (e.clientY - p.y) / vh; }
+  else { const o = [...pts.entries()].find(([k]) => k !== e.pointerId)[1], d = Math.hypot(e.clientX - o.x, e.clientY - o.y); if (last) S.zoom = Math.max(.3, Math.min(8, S.zoom * d / last)); last = d; }
+  pts.set(e.pointerId, { x: e.clientX, y: e.clientY }); render(); });
+const up = e => { pts.delete(e.pointerId); last = null; }; st.addEventListener("pointerup", up); st.addEventListener("pointercancel", up);
+st.addEventListener("wheel", e => { e.preventDefault(); zoomBy(e.deltaY < 0 ? 1.06 : 1 / 1.06); }, { passive: false });
+window.addEventListener("resize", () => { if (src) { layout(); render(); } });
+applyLang(); load();
+})();
+</script>
+<script src="/nz-bot.js" defer></script>
+</body>
+</html>

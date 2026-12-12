@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#3b1470">
+<link rel="manifest" href="/manifest.json"><link rel="icon" href="/icon-192.png">
+<title>Free resume maker, bio-data & marriage bio-data (Telugu / English) – 30 colour templates · NETZONE</title>
+<meta name="description" content="Make your resume, job bio-data or marriage bio-data in Telugu or English on your phone. 30 colour templates with or without photo for 10th, Inter, ITI, Diploma, Degree and PG. Download PDF for ₹30. NETZONE, Vijayawada.">
+<style>
+:root{--y:#ffd23f;--ink:#2a0d52;--glass:rgba(255,255,255,.08);--line:rgba(255,255,255,.16);--mut:#cdb9f2}
+*{box-sizing:border-box}html{background:#24084a}html,body{margin:0;min-height:100%}
+body{min-height:100vh;background:linear-gradient(180deg,#4b1a85 0%,#3a1470 420px,#24084a 100%);color:#fff;font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,"Nirmala UI","Noto Sans Telugu",Arial,sans-serif;-webkit-tap-highlight-color:transparent}
+.top{position:sticky;top:0;z-index:15;display:flex;align-items:center;gap:10px;padding:10px 12px;background:rgba(43,12,84,.95);border-bottom:1px solid var(--line)}
+.top a.bk{width:40px;height:40px;border-radius:12px;background:rgba(255,255,255,.12);display:grid;place-items:center;color:#fff;text-decoration:none;font-size:22px;font-weight:800;flex:none}
+.top h1{flex:1;margin:0;font-size:17px}.top select{background:rgba(255,255,255,.12);color:#fff;border:1px solid var(--line);border-radius:10px;padding:6px}.top select option{color:#111}
+main{max-width:1100px;margin:0 auto;padding:14px 12px 120px}
+.tabs{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:10px}
+.tab{border:1.5px solid rgba(255,255,255,.22);background:rgba(255,255,255,.08);color:#fff;border-radius:14px;padding:10px 6px;font:inherit;font-weight:800;font-size:14px;cursor:pointer}
+.tab.on{background:var(--y);border-color:var(--y);color:var(--ink)}
+.price{background:linear-gradient(135deg,rgba(255,210,63,.2),rgba(255,255,255,.06));border:1px solid rgba(255,210,63,.45);border-radius:14px;padding:10px 12px;margin-bottom:10px;font-size:14px}
+.price b{color:var(--y);font-size:16px}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 10px}
+.chip{border:1.5px solid rgba(255,255,255,.22);background:rgba(255,255,255,.08);color:#fff;border-radius:99px;padding:7px 12px;font:inherit;font-weight:700;font-size:13px;cursor:pointer}.chip.on{background:#fff;color:var(--ink)}
+.gal{display:grid;grid-auto-flow:column;grid-auto-columns:132px;grid-template-rows:auto;gap:10px;overflow-x:auto;padding-bottom:8px;scroll-snap-type:x proximity}.gal .th{scroll-snap-align:start}
+@media(min-width:960px){.gal{grid-auto-columns:150px}}
+@media(max-width:959px){.pv{order:-1}}
+.th{background:#fff;border-radius:12px;overflow:hidden;cursor:pointer;border:3px solid transparent;position:relative}
+.th.on{border-color:var(--y)}.th .sc{width:794px;height:1123px;transform-origin:0 0;pointer-events:none}
+.th .lb{position:absolute;left:0;right:0;bottom:0;background:rgba(43,12,84,.88);color:#fff;font-size:12px;font-weight:700;padding:4px 6px;display:flex;justify-content:space-between}
+.wrap{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;margin-top:14px}
+@media(min-width:960px){.wrap{grid-template-columns:420px minmax(0,1fr)}.pv{position:sticky;top:70px;align-self:start}}
+.ed{background:#fff;color:#1d0b3a;border-radius:18px;padding:14px}
+.ed h3{margin:14px 0 6px;font-size:15px;color:#3b1470}.ed h3:first-child{margin-top:0}
+.ed label{display:block;font-weight:700;font-size:13px;margin:8px 0 3px}
+.ed input,.ed select,.ed textarea{width:100%;padding:10px;border:2px solid #ddd3f0;border-radius:10px;font:inherit;font-size:14.5px;background:#fff;color:#1d0b3a}
+.ed .two{display:grid;grid-template-columns:1fr 1fr;gap:0 8px}
+.row{border:1.5px dashed #ddd3f0;border-radius:10px;padding:8px;margin:6px 0;position:relative}
+.row .x{position:absolute;top:4px;right:6px;border:0;background:none;font-size:18px;cursor:pointer;color:#b00}
+.add{border:0;background:#efe7ff;color:#3b1470;font-weight:800;border-radius:10px;padding:8px 12px;cursor:pointer;margin-top:4px}
+.pv{background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:18px;padding:10px}
+.paper{position:relative;overflow:hidden;background:#fff;border-radius:6px;margin:0 auto;box-shadow:0 10px 30px rgba(0,0,0,.4)}
+.paper .sc{width:794px;height:1123px;transform-origin:0 0}
+.wm{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none;font-size:46px;font-weight:900;color:rgba(80,30,140,.13);transform:rotate(-30deg);letter-spacing:4px;text-align:center}
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:20;background:rgba(36,8,74,.97);border-top:1px solid var(--line);padding:10px 12px calc(10px + env(safe-area-inset-bottom));display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.btn{border:0;border-radius:12px;padding:12px 16px;font:inherit;font-weight:900;font-size:15px;cursor:pointer;background:var(--y);color:var(--ink);text-decoration:none;text-align:center}
+.btn.g{background:rgba(255,255,255,.14);color:#fff}
+.mut{color:var(--mut)}.err{color:#ffb4b4;font-weight:700}.ok{color:#9af0bf;font-weight:800}
+.dlg{position:fixed;inset:0;z-index:30;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;padding:16px}
+.dlg .in{background:#fff;color:#1d0b3a;border-radius:18px;padding:18px;max-width:380px;width:100%}
+.dlg input{width:100%;padding:11px;border:2px solid #ddd3f0;border-radius:10px;font:inherit;margin:4px 0 8px}
+[hidden]{display:none!important}
+</style>
+<script src="/seo.js" defer></script>
+</head>
+<body>
+<div class="top"><a class="bk" href="/" aria-label="Back">‹</a><h1 id="ttl">📄 Resume &amp; marriage bio-data</h1>
+  <select id="lang" aria-label="Language"><option value="en">EN</option><option value="te">తె</option></select></div>
+<main>
+  <div class="tabs"><button class="tab" data-d="resume">📄 Resume</button><button class="tab" data-d="marriage">💍 Marriage</button></div>
+  <div class="price" id="price"></div>
+  <div class="chips" id="fil"></div>
+  <div class="gal" id="gal"></div>
+  <div class="wrap"><div class="ed" id="ed"></div><div class="pv"><div class="paper" id="paper"><div class="sc" id="sheet"></div><div class="wm" id="wm">NETZONE<br>PREVIEW</div></div><div id="more"></div></div></div>
+</main>
+<div class="bar"><span class="mut" id="barTxt" style="align-self:center;font-size:13px"></span><button class="btn" id="dlBtn"></button><button class="btn g" id="prBtn" hidden></button></div>
+<div class="dlg" id="dlg" hidden><div class="in" id="dlgIn"></div></div>
+<script src="/rz-tpl.js"></script>
+<script>
+(() => {
+"use strict";
+const API = "https://us-central1-netzone-da2c1.cloudfunctions.net";
+const $ = id => document.getElementById(id);
+const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+const nl = s => esc(s).replace(/\n/g, "<br/>");
+let lang = (() => { try { return localStorage.getItem("nzLang") === "te" ? "te" : "en"; } catch { return "en"; } })();
+let PRICE = 3000;
+const L = {
+  en: { resume: "📄 Resume", biodata: "🧾 Bio-data", marriage: "💍 Marriage bio-data", price: p => `30 colour templates · with or without photo · <b>Download PDF ₹${p}</b> · edit free, pay only to download`,
+    all: "All", wp: "With photo", np: "Without photo", dl: p => `⬇️ Download PDF · ₹${p}`, dlAgain: "⬇️ Download PDF again", pr: "🖨️ Print at NETZONE", paid: "✅ Paid – download unlocked",
+    name: "Your name", phone: "Mobile number", payT: "Download your PDF", paySub: p => `Pay ₹${p} and the colour PDF downloads at once.`, pay: p => `Pay ₹${p}`, cancel: "Cancel", making: "Making your PDF…",
+    done: "✅ Downloaded! Check your Downloads folder.", prNote: "Near our shop? Tap 🖨️ Print at NETZONE – the file opens on our print page.", fail: "Could not make the PDF on this phone – the print window opens, choose 'Save as PDF'.",
+    photo: "Photo", addPhoto: "Add photo", rmPhoto: "Remove photo", usePhoto: "Show photo on this template", level: "Your highest education", addRow: "➕ Add", tpl: "Template" },
+  te: { resume: "📄 రెజ్యూమ్", biodata: "🧾 బయో-డేటా", marriage: "💍 పెళ్ళి బయో-డేటా", price: p => `30 కలర్ టెంప్లేట్లు · ఫోటో తో / లేకుండా · <b>PDF డౌన్‌లోడ్ ₹${p}</b> · ఎడిట్ ఉచితం, డౌన్‌లోడ్ కి మాత్రమే కట్టండి`,
+    all: "అన్నీ", wp: "ఫోటో తో", np: "ఫోటో లేకుండా", dl: p => `⬇️ PDF డౌన్‌లోడ్ · ₹${p}`, dlAgain: "⬇️ మళ్ళీ డౌన్‌లోడ్", pr: "🖨️ NETZONE లో ప్రింట్", paid: "✅ కట్టారు – డౌన్‌లోడ్ ఓపెన్",
+    name: "మీ పేరు", phone: "మొబైల్ నంబర్", payT: "మీ PDF డౌన్‌లోడ్", paySub: p => `₹${p} కట్టగానే కలర్ PDF వెంటనే డౌన్‌లోడ్ అవుతుంది.`, pay: p => `₹${p} కట్టండి`, cancel: "రద్దు", making: "PDF తయారవుతోంది…",
+    done: "✅ డౌన్‌లోడ్ అయింది! Downloads ఫోల్డర్ చూడండి.", prNote: "మా షాప్ దగ్గర్లో ఉన్నారా? 🖨️ NETZONE లో ప్రింట్ నొక్కండి – ఫైల్ మా ప్రింట్ పేజీలో ఓపెన్ అవుతుంది.", fail: "ఈ ఫోన్ లో PDF తయారు కాలేదు – ప్రింట్ విండో ఓపెన్ అవుతుంది, 'Save as PDF' ఎంచుకోండి.",
+    photo: "ఫోటో", addPhoto: "ఫోటో పెట్టండి", rmPhoto: "ఫోటో తీసేయి", usePhoto: "ఈ టెంప్లేట్ లో ఫోటో చూపించు", level: "మీ అత్యధిక చదువు", addRow: "➕ జోడించు", tpl: "టెంప్లేట్" } };
+const t = (k, ...a) => { const v = (L[lang] || L.en)[k]; return typeof v === "function" ? v(...a) : v; };
+
+/* ---------- templates ----------
+   Resume: #1–#5 sidebar (5 colours) + 25 by profession, each with its own design.  Marriage bio-data (Telugu): 6 designs × 5 colours. */
+const SECT = {
+  software: { n: "💻 Software / IT", role: "Software developer", obj: "To work as a software developer in a growing IT company, build useful products and keep learning new technologies.", skills: "Java, Python, HTML, CSS, JavaScript, SQL, Git", skillsT: "Technical skills", extraT: "Projects & GitHub / LinkedIn", ex: "Online shopping website – HTML, CSS, JavaScript, Firebase\ngithub.com/yourname · linkedin.com/in/yourname" },
+  marketing: { n: "📈 Marketing / sales", role: "Sales & marketing executive", obj: "To grow sales for a reputed company using strong customer relationships, field experience and digital marketing.", skills: "Field sales, Lead generation, Negotiation, Customer relationship, Social media marketing, MS Excel", skillsT: "Key skills", extraT: "Achievements", ex: "Achieved 120% of monthly sales target for 6 months\nOpened 40 new dealer accounts in Krishna district" },
+  accounts: { n: "🧮 Accounts / bank", role: "Accountant", obj: "To work as an accountant in a reputed organisation and handle accounts, GST and banking work accurately.", skills: "Tally Prime, GST returns, TDS, MS Excel, Bank reconciliation, Billing", skillsT: "Accounting skills", extraT: "Software known", ex: "Tally Prime with GST, Busy, Zoho Books, MS Excel (VLOOKUP, pivot tables)" },
+  teaching: { n: "👩‍🏫 Teaching", role: "Teacher", obj: "To teach with patience and creativity, help every student understand concepts clearly and grow as an educator.", skills: "Lesson planning, Classroom management, Spoken English, Smart-class tools", skillsT: "Teaching skills", extraT: "Subjects & classes handled", ex: "Mathematics & Physical science – classes 6 to 10 (State & CBSE syllabus)" },
+  health: { n: "🩺 Healthcare", role: "Staff nurse", obj: "To give safe and caring patient service in a reputed hospital and keep improving my clinical skills.", skills: "Patient care, Vital signs, IV & injections, First aid, Medicine dispensing, Hospital records", skillsT: "Clinical skills", extraT: "Registration / licence", ex: "AP Nurses & Midwives Council – Reg. No. ………" },
+  tech: { n: "🔧 Technician (ITI / Diploma)", role: "Electrician", obj: "To work as a skilled technician, do quality work with full safety and grow with the company.", skills: "House & industrial wiring, Motor rewinding, Panel boards, Fault finding, Safety practices", skillsT: "Trade skills", extraT: "Tools & machines", ex: "Multimeter, Megger, Clamp meter, Drilling & welding machines" },
+  fresher: { n: "🎓 Fresher", role: "Fresher", obj: "To start my career in a good organisation where I can learn quickly, work hard and grow.", skills: "MS Office, Typing, Internet, Communication, Teamwork", skillsT: "Skills", extraT: "Strengths", ex: "Quick learner · Punctual · Team player · Positive attitude" },
+  office: { n: "🏛 Office / govt job", role: "Office assistant", obj: "To work sincerely in an office / government organisation and handle records, typing and public work efficiently.", skills: "MS Office, Typing (English & Telugu), Data entry, Filing, Internet", skillsT: "Skills", extraT: "Computer knowledge", ex: "MS Word, Excel, PowerPoint, e-Office, Internet & email" },
+  retail: { n: "🛵 Retail / delivery / driver", role: "Delivery executive", obj: "To work honestly and on time, give good service to customers and grow with the company.", skills: "Customer service, Billing, Two-wheeler driving, Local area knowledge, Cash handling", skillsT: "Skills", extraT: "Licence & vehicle", ex: "Two-wheeler & LMV driving licence · Own bike · Smartphone with GPS" } };
+const PRO = ["software", "marketing", "accounts", "teaching", "health"];
+const SIDE = [["#1f3a68", "#e8eef8"], ["#7a1f2b", "#f8e9eb"], ["#1e6b4a", "#e6f4ec"], ["#4b1a85", "#efe7ff"], ["#8a5a00", "#fbf1dc"]];
+const LYN = { side: "Sidebar", timeline: "Timeline", dark: "Dark header", compact: "Compact", ribbon: "Ribbon", accent: "Accent bars", cards: "Cards", serif: "Elegant", initials: "Initials" };
+const R25 = [["software", "timeline", "#1565c0", 1], ["software", "dark", "#00897b", 1], ["software", "compact", "#283593", 0], ["software", "accent", "#0d47a1", 1],
+  ["marketing", "ribbon", "#d84315", 1], ["marketing", "accent", "#6a1b9a", 0], ["marketing", "cards", "#ef6c00", 1], ["marketing", "timeline", "#bf360c", 0],
+  ["accounts", "serif", "#1b3a5c", 0], ["accounts", "compact", "#2e7d32", 0], ["accounts", "timeline", "#37474f", 1],
+  ["teaching", "cards", "#00838f", 1], ["teaching", "initials", "#5d4037", 0], ["teaching", "ribbon", "#283593", 1],
+  ["health", "accent", "#00796b", 1], ["health", "timeline", "#ad1457", 1], ["health", "serif", "#004d40", 0],
+  ["tech", "compact", "#e65100", 1], ["tech", "initials", "#455a64", 0],
+  ["fresher", "cards", "#3949ab", 1], ["fresher", "initials", "#7b1fa2", 0], ["fresher", "timeline", "#0277bd", 0],
+  ["office", "serif", "#4e342e", 0], ["office", "accent", "#1a237e", 1], ["retail", "compact", "#c62828", 0]];
+const tint = c => { const n = parseInt(c.slice(1), 16), r = n >> 16, g = (n >> 8) & 255, b = n & 255, m = v => Math.round(v + (255 - v) * 0.9); return `rgb(${m(r)},${m(g)},${m(b)})`; };
+const RZSET = [["navyPro", "software"], ["blueHeader", "software"], ["indianCV", "fresher"], ["creative", "marketing"], ["rightBlue", "accounts"], ["indianGrey", "teaching"], ["tealDoctor", "health"], ["sideStars", "tech"], ["classic", "office"],
+  ["orangeCol", "fresher"], ["gulf", "accounts"], ["blackOrange", "marketing"], ["labelCol", "tech"], ["blueBanner", "accounts"], ["purpleGrid", "retail"], ["corporate", "marketing"], ["ats", "software"], ["yellowCharcoal", "office"]];
+const OLD7 = [0, 1, 6, 9, 12, 13, 14];
+const TPLS_R = SIDE.map((t, i) => ({ id: `side-${i + 1}`, no: i + 1, ly: { k: "side", photo: true, n: "Sidebar" }, th: { c: t[0], l: t[1] }, sector: "", group: "normal", style: "in" }))
+  .concat(RZSET.map((r, i) => { const d = RZ.D[r[0]]; return { id: `rz-${r[0]}`, no: i + 6, ly: { k: "rz", rz: r[0], photo: d.photo, n: d.n }, th: { c: d.C, l: tint(d.C) }, sector: r[1], group: PRO.includes(r[1]) ? "pro" : "normal", style: d.style }; }))
+  .concat(OLD7.map((j, i) => { const r = R25[j]; return { id: `${r[0]}-${r[1]}-${j}`, no: i + 24, ly: { k: r[1], photo: !!r[3], n: LYN[r[1]] }, th: { c: r[2], l: tint(r[2]) }, sector: r[0], group: PRO.includes(r[0]) ? "pro" : "normal", style: "in" }; }));
+const MNAME = { temple: "Temple arch", double: "Royal border", floral: "Floral", band: "Header band", leftband: "Side band", mandala: "Mandala", kolam: "Muggu border", card: "Card", corners: "Corners", toran: "Toranam", split: "Two column", wave: "Wave", royal: "Golden night", minimal: "Minimal", medallion: "Medallion" };
+const MPAL = { maroon: ["#7b1e1e", "#fdf3e7", "#c9a227"], green: ["#1b5e20", "#f1f8e9", "#c9a227"], blue: ["#1a3a7a", "#eef3fc", "#d4a017"], pink: ["#ad1457", "#fdeef4", "#e0a100"], saffron: ["#c2410c", "#fff4e8", "#7b1e1e"],
+  purple: ["#5b2a86", "#f5effb", "#d4a017"], teal: ["#00695c", "#e8f6f3", "#b8860b"], peach: ["#d1495b", "#fff2ee", "#2a9d8f"], navy: ["#0f1d3a", "#fff", "#e0b84a", "#22386a"], wine: ["#3d0a16", "#fff", "#e0b84a", "#6b1428"], black: ["#151515", "#fff", "#d4af37", "#2e2e2e"], olive: ["#556b2f", "#f6f8ee", "#b5651d"] };
+const MSET = [["temple", "maroon", "orn", "colon", 0], ["double", "blue", "bar", "dots", 0], ["floral", "pink", "pill", "grid", 0], ["band", "green", "tab", "zebra", 1], ["leftband", "saffron", "under", "colon", 0],
+  ["mandala", "purple", "side", "grid", 2], ["kolam", "teal", "bar", "table", 0], ["card", "maroon", "under", "zebra", 0], ["corners", "olive", "side", "dots", 1], ["toran", "green", "orn", "grid", 0],
+  ["split", "blue", "under", "colon", 0], ["wave", "peach", "pill", "grid", 0], ["royal", "navy", "side", "colon", 0], ["minimal", "black", "under", "dots", 2], ["medallion", "saffron", "tab", "grid", 0],
+  ["temple", "green", "pill", "grid", 1], ["double", "maroon", "orn", "colon", 2], ["floral", "purple", "side", "colon", 1], ["band", "pink", "bar", "dots", 0], ["leftband", "teal", "tab", "grid", 2],
+  ["mandala", "maroon", "orn", "dots", 0], ["kolam", "saffron", "pill", "colon", 1], ["card", "teal", "bar", "grid", 2], ["corners", "pink", "orn", "table", 0], ["toran", "maroon", "side", "zebra", 1],
+  ["split", "purple", "side", "grid", 1], ["wave", "blue", "tab", "colon", 1], ["royal", "wine", "orn", "grid", 1], ["minimal", "olive", "side", "zebra", 0], ["medallion", "pink", "under", "colon", 2]];
+const TPLS_M = MSET.map((m, i) => { const P = MPAL[m[1]]; return { id: `m2-${m[0]}-${m[1]}`, no: i + 1, ly: { k: m[0], photo: true, n: MNAME[m[0]] }, th: { c: P[0], l: P[1], g: P[2], c2: P[3] }, v: { sh: m[2], rs: m[3], ti: m[4] }, sector: "", group: "" }; });
+const tplList = () => doc === "marriage" ? TPLS_M : TPLS_R;
+const TPLS = TPLS_R;
+
+/* ---------- fields ---------- */
+const LEVELS = ["10th", "Inter", "ITI", "Diploma", "Degree", "PG"];
+const EDU_ROWS = { "10th": [["SSC (10th)", "", "", ""]], Inter: [["Intermediate (MPC / BiPC / MEC / CEC)", "", "", ""], ["SSC (10th)", "", "", ""]], ITI: [["ITI – trade", "", "", ""], ["SSC (10th)", "", "", ""]],
+  Diploma: [["Diploma – branch", "", "", ""], ["SSC (10th)", "", "", ""]], Degree: [["Degree (B.Sc / B.Com / B.A / B.Tech)", "", "", ""], ["Intermediate", "", "", ""], ["SSC (10th)", "", "", ""]],
+  PG: [["Post graduation", "", "", ""], ["Degree", "", "", ""], ["Intermediate", "", "", ""], ["SSC (10th)", "", "", ""]] };
+const OBJ = { "10th": "To work hard in a good organisation, learn new skills and grow with the company.", Inter: "To start my career in a reputed organisation where I can use my skills, learn quickly and grow.",
+  ITI: "To work as a skilled technician, apply my trade knowledge safely and grow with the organisation.", Diploma: "To build a career as a technical professional, use my diploma knowledge and keep learning.",
+  Degree: "To obtain a challenging position in a reputed organisation where I can use my knowledge and skills for the growth of the company and myself.", PG: "To contribute my knowledge and experience to a growth-oriented organisation and take up responsibility." };
+// key, English, Telugu, type
+const MAR = [["name", "Name", "పేరు"], ["dob", "Date of birth", "పుట్టిన తేదీ", "date"], ["btime", "Time of birth", "పుట్టిన సమయం"], ["bplace", "Place of birth", "పుట్టిన స్థలం"], ["religion", "Religion / caste", "మతం / కులం"],
+  ["gotram", "Gotram", "గోత్రం"], ["star", "Star (nakshatram)", "నక్షత్రం"], ["raasi", "Raasi", "రాశి"], ["height", "Height", "ఎత్తు"], ["complexion", "Complexion", "రంగు"], ["edu", "Education", "చదువు"], ["job", "Job", "ఉద్యోగం"], ["income", "Income", "ఆదాయం"],
+  ["father", "Father – name & occupation", "తండ్రి – పేరు & వృత్తి"], ["mother", "Mother – name & occupation", "తల్లి – పేరు & వృత్తి"], ["brothers", "Brothers", "సోదరులు"], ["sisters", "Sisters", "సోదరీమణులు"], ["uncle", "Maternal uncle", "మేనమామ"],
+  ["property", "Property", "ఆస్తి వివరాలు"], ["address", "Address", "చిరునామా", "area"], ["phone", "Contact number", "సంప్రదించవలసిన నంబర్"]];
+const SEC = { personal: ["Personal details", "వ్యక్తిగత వివరాలు"], family: ["Family details", "కుటుంబ వివరాలు"], contact: ["Contact", "సంప్రదించండి"], decl: ["Declaration", "ప్రకటన"] };
+
+const pathDoc = /marriage/.test(location.pathname) ? "marriage" : "resume";
+let st = load() || {};
+let doc = st.doc === "marriage" ? "marriage" : pathDoc; if (pathDoc !== "resume") doc = pathDoc;
+let filter = "";
+function blank(d) {
+  if (d === "resume") return { level: "Degree", name: "", role: "", phone: "", email: "", address: "", objective: OBJ.Degree, edu: EDU_ROWS.Degree.map(r => [...r]), skills: "MS Office, Typing (English & Telugu), Internet",
+    exp: [], projects: "", certs: "", langs: "Telugu, English, Hindi", hobbies: "", father: "", dob: "", gender: "", marital: "Single", nationality: "Indian", place: "Vijayawada" };
+  return { header: true };
+}
+function cur() { st.docs = st.docs || {}; if (!st.docs[doc] || !tplList().some(x => x.id === st.docs[doc].tpl)) st.docs[doc] = { ...(st.docs[doc] || { usePhoto: true, data: blank(doc) }), tpl: tplList()[0].id }; return st.docs[doc]; }
+function load() { try { return JSON.parse(localStorage.getItem("nzResume") || "null"); } catch { return null; } }
+function save() { try { localStorage.setItem("nzResume", JSON.stringify(st)); } catch { try { const c = JSON.parse(JSON.stringify(st)); Object.values(c.docs || {}).forEach(x => delete x.photo); localStorage.setItem("nzResume", JSON.stringify(c)); } catch {} } }
+
+/* ---------- render one page (XHTML-safe, all styles inline) ---------- */
+function render(d, tp, data, opt = {}) {
+  if (d === "resume" && tp.ly.k === "side") data = { ...data, skills: plain(data.skills), langs: plain(data.langs) };
+  if (d === "marriage") return renderMarriage(tp, data, opt);
+  if (tp.ly.k === "rz") return fitRZ(tp, data, opt);
+  if (tp.ly.k !== "side") return renderPro(tp, data, opt);
+  const C = tp.th.c, LC = tp.th.l, ly = tp.ly.k, te = lang === "te" && d !== "resume";
+  const photoOn = tp.ly.photo && opt.usePhoto !== false && opt.photo;
+  const lab = (en, tl) => te ? tl : en;
+  const title = d === "resume" ? "" : d === "biodata" ? lab("BIO-DATA", "బయో-డేటా") : lab("MARRIAGE BIO-DATA", "వివాహ బయో-డేటా");
+  const kv = list => list.filter(f => data[f[0]]).map(f => `<tr><td style="padding:5px 10px 5px 0;color:#555;width:38%;vertical-align:top">${esc(lab(f[1], f[2]))}</td><td style="padding:5px 0;font-weight:600;vertical-align:top">${nl(data[f[0]])}</td></tr>`).join("");
+  const H = (txt) => ly === "boxed" ? `<div style="background:${C};color:#fff;padding:5px 10px;font-weight:700;font-size:15px;margin:14px 0 8px;border-radius:4px">${esc(txt)}</div>`
+    : ly === "minimal" ? `<div style="font-weight:800;font-size:13px;letter-spacing:2px;color:${C};margin:16px 0 6px;text-transform:uppercase">${esc(txt)}</div>`
+    : `<div style="font-weight:800;font-size:16px;color:${C};border-bottom:2px solid ${C};padding-bottom:3px;margin:16px 0 8px">${esc(txt)}</div>`;
+  const photo = photoOn ? `<img src="${opt.photo}" alt="" style="width:120px;height:150px;object-fit:cover;border:3px solid ${ly === "side" ? "#fff" : C};border-radius:6px"/>` : "";
+  let body = "", side = "";
+  if (d === "resume") {
+    const edu = (data.edu || []).filter(r => r.some(Boolean));
+    const eduT = edu.length ? `<table style="width:100%;border-collapse:collapse;font-size:13.5px"><tr style="background:${LC}"><th style="text-align:left;padding:6px;border:1px solid #ccc">Course</th><th style="text-align:left;padding:6px;border:1px solid #ccc">School / college / board</th><th style="padding:6px;border:1px solid #ccc">Year</th><th style="padding:6px;border:1px solid #ccc">Marks</th></tr>${edu.map(r => `<tr>${r.map((c, i) => `<td style="padding:6px;border:1px solid #ccc;${i > 1 ? "text-align:center" : ""}">${esc(c)}</td>`).join("")}</tr>`).join("")}</table>` : "";
+    const exp = (data.exp || []).filter(r => r.some(Boolean)).map(r => `<div style="margin-bottom:8px"><b>${esc(r[0])}</b>${r[1] ? ` – ${esc(r[1])}` : ""}${r[2] ? ` <span style="color:#666">(${esc(r[2])})</span>` : ""}${r[3] ? `<div style="font-size:13.5px">${nl(r[3])}</div>` : ""}</div>`).join("");
+    const pers = kv([["father", "Father's name"], ["dob", "Date of birth"], ["gender", "Gender"], ["marital", "Marital status"], ["nationality", "Nationality"], ["langs", "Languages known"], ["hobbies", "Hobbies"]].map(x => [x[0], x[1], x[1]]));
+    const skills = String(data.skills || "").split(",").map(x => x.trim()).filter(Boolean);
+    const contact = [data.phone && `📞 ${esc(data.phone)}`, data.email && `✉️ ${esc(data.email)}`, data.address && `📍 ${nl(data.address)}`].filter(Boolean);
+    const main = `${data.objective ? H("Career objective") + `<div style="font-size:14px">${nl(data.objective)}</div>` : ""}${eduT ? H("Education") + eduT : ""}
+      ${exp ? H("Experience") + exp : ""}${data.projects ? H("Projects") + `<div style="font-size:14px">${nl(data.projects)}</div>` : ""}${data.certs ? H("Certifications / courses") + `<div style="font-size:14px">${nl(data.certs)}</div>` : ""}
+      ${ly !== "side" && skills.length ? H("Skills") + `<div style="font-size:14px">${skills.map(esc).join(" · ")}</div>` : ""}
+      ${pers ? H("Personal details") + `<table style="font-size:14px;border-collapse:collapse;width:100%">${pers}</table>` : ""}
+      ${H("Declaration")}<div style="font-size:14px">I hereby declare that the above information is true to the best of my knowledge.</div>
+      <div style="display:flex;justify-content:space-between;margin-top:26px;font-size:14px"><div>Place: ${esc(data.place || "")}<br/>Date: </div><div style="text-align:right"><br/>(${esc(data.name || "")})</div></div>`;
+    if (ly === "side") {
+      side = `<div style="text-align:center;margin-bottom:14px">${photo}</div><div style="font-size:24px;font-weight:800;line-height:1.2">${esc(data.name || "Your name")}</div><div style="opacity:.85;margin:4px 0 14px">${esc(data.role || "")}</div>
+        <div style="font-weight:800;border-bottom:1px solid rgba(255,255,255,.5);margin:9px 0 5px">CONTACT</div><div style="font-size:13px;line-height:1.7">${contact.join("<br/>")}</div>
+        ${skills.length ? `<div style="font-weight:800;border-bottom:1px solid rgba(255,255,255,.5);margin:16px 0 6px">SKILLS</div><div style="font-size:13px;line-height:1.8">${skills.map(s => "• " + esc(s)).join("<br/>")}</div>` : ""}`;
+      body = main;
+    } else {
+      const head = ly === "band" ? `<div style="background:${C};color:#fff;margin:-40px -44px 10px;padding:28px 44px;display:flex;justify-content:space-between;align-items:center;gap:16px"><div><div style="font-size:30px;font-weight:800">${esc(data.name || "Your name")}</div><div style="opacity:.9">${esc(data.role || "")}</div><div style="font-size:13px;margin-top:8px;line-height:1.6">${contact.join(" &#160; ")}</div></div>${photo}</div>`
+        : ly === "classic" ? `<div style="text-align:center;border-bottom:3px double ${C};padding-bottom:10px"><div style="font-size:30px;font-weight:800;color:${C};letter-spacing:1px">${esc((data.name || "Your name").toUpperCase())}</div><div>${esc(data.role || "")}</div><div style="font-size:13px;margin-top:6px">${contact.join(" &#160;|&#160; ")}</div></div>`
+        : `<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:16px;border-bottom:4px solid ${C};padding-bottom:10px"><div><div style="font-size:28px;font-weight:800;color:${C}">${esc(data.name || "Your name")}</div><div>${esc(data.role || "")}</div><div style="font-size:13px;margin-top:6px;line-height:1.6">${contact.join("<br/>")}</div></div>${photo}</div>`;
+      body = head + (ly === "twocol" ? `<div style="display:flex;gap:20px"><div style="flex:1">${main}</div></div>` : main);
+    }
+  } else {
+    const list = MAR;
+    const fam = d === "marriage" ? ["father", "mother", "brothers", "sisters", "uncle", "property"] : [];
+    const contactK = ["address", "phone", "email"];
+    const p1 = list.filter(f => !fam.includes(f[0]) && !contactK.includes(f[0])), p2 = list.filter(f => fam.includes(f[0])), p3 = list.filter(f => contactK.includes(f[0]));
+    const tbl = rows => rows ? `<table style="width:100%;border-collapse:collapse;font-size:15px">${rows}</table>` : "";
+    const top = d === "marriage" && data.header !== false ? `<div style="text-align:center;color:${C};font-weight:800;font-size:17px">${lab("|| Sri Ganeshaya Namaha ||", "॥ శ్రీ గణేశాయ నమః ॥")}</div>` : "";
+    const ttlEl = `<div style="text-align:center;font-size:26px;font-weight:900;letter-spacing:3px;color:${ly === "band" ? "#fff" : C};${ly === "band" ? `background:${C};margin:-40px -44px 14px;padding:22px` : "margin:6px 0 14px"}">${esc(title)}</div>`;
+    const ph = photo ? `<div style="float:right;margin:0 0 10px 14px">${photo}</div>` : "";
+    body = top + ttlEl + ph + H(lab(SEC.personal[0], SEC.personal[1])) + tbl(kv(p1)) + (p2.length ? H(lab(SEC.family[0], SEC.family[1])) + tbl(kv(p2)) : "") + H(lab(SEC.contact[0], SEC.contact[1])) + tbl(kv(p3))
+      + (d === "biodata" ? H(lab(SEC.decl[0], SEC.decl[1])) + `<div style="font-size:14px">${lab("I hereby declare that the above details are true to the best of my knowledge.", "పై వివరాలు నాకు తెలిసినంత వరకు నిజమని ప్రకటిస్తున్నాను.")}</div><div style="text-align:right;margin-top:30px">(${esc(data.name || "")})</div>` : "");
+    if (ly === "side") { side = `<div style="text-align:center;margin-top:20px">${photo || ""}</div><div style="text-align:center;font-size:20px;font-weight:800;margin-top:12px">${esc(data.name || "")}</div>`; body = body.replace(ph, ""); }
+  }
+  const deco = d === "marriage" ? `border:6px double ${C};outline:2px solid ${LC};outline-offset:-14px;` : ly === "classic" ? `border:2px solid ${C};outline:1px solid ${C};outline-offset:-6px;` : "";
+  const font = `font-family:${te ? "'Noto Sans Telugu','Nirmala UI','Mandali','Gautami'," : ""}'Segoe UI',Roboto,Arial,sans-serif`;
+  const pageStyle = `width:794px;height:1123px;background:#fff;color:#1d1d1d;${font};font-size:14px;line-height:1.45;box-sizing:border-box;overflow:hidden;position:relative;${deco}`;
+  if (side) return `<div style="${pageStyle};display:flex"><div style="width:250px;background:${C};color:#fff;padding:36px 22px;box-sizing:border-box">${side}</div><div style="flex:1;padding:40px 36px;box-sizing:border-box">${body}</div></div>`;
+  return `<div style="${pageStyle};padding:40px 44px">${ly === "minimal" ? `<div style="position:absolute;left:0;top:0;bottom:0;width:10px;background:${C}"></div>` : ""}${body}</div>`;
+}
+
+/* ---------- profession resume designs ---------- */
+/* ---------- picture-based designs (rz-tpl.js), shrunk automatically so everything fits on one A4 page ---------- */
+let MEAS = null;
+function fitRZ(tp, data, opt) {
+  const o = { ...opt, S: SECT[tp.sector] || SECT.fresher }; let sc = 1, h = "";
+  if (!MEAS) { MEAS = document.createElement("div"); MEAS.style.cssText = "position:fixed;left:-9999px;top:0;width:794px;visibility:hidden;pointer-events:none"; document.body.appendChild(MEAS); }
+  for (let k = 0; k < 4; k++) { h = RZ.render(tp, data, { ...o, sc }); MEAS.innerHTML = h; const c = MEAS.querySelector("[data-c]"), need = c.offsetHeight, lim = 1123 / sc;
+    if (need <= lim + 1) break; sc = Math.max(0.66, sc * lim / need * 0.99); if (sc === 0.66 && k) { h = RZ.render(tp, data, { ...o, sc }); break; } }
+  MEAS.innerHTML = ""; return h;
+}
+const plain = s => String(s || "").split(",").map(x => x.trim().replace(/\s*[:–-]\s*[1-5]$/, "")).filter(Boolean).join(", ");
+function renderPro(tp, data, opt) {
+  data = { ...data, skills: plain(data.skills), langs: plain(data.langs) };
+  const S = SECT[tp.sector] || SECT.fresher, C = tp.th.c, LC = tp.th.l, ly = tp.ly.k;
+  const photoOn = tp.ly.photo && opt.usePhoto !== false && opt.photo;
+  const pic = (st) => photoOn ? `<img src="${opt.photo}" alt="" style="object-fit:cover;${st}"/>` : "";
+  const name = esc(data.name || "Your name"), role = esc(data.role || S.role);
+  const contact = [data.phone && `☎ ${esc(data.phone)}`, data.email && `✉ ${esc(data.email)}`, data.address && `⌂ ${esc(String(data.address).replace(/\n/g, ", "))}`].filter(Boolean);
+  const skills = String(data.skills || "").split(",").map(x => x.trim()).filter(Boolean);
+  const chips = (bg, fg) => skills.map(x => `<span style="display:inline-block;background:${bg};color:${fg};border-radius:12px;padding:3px 10px;margin:0 5px 6px 0;font-size:12.5px">${esc(x)}</span>`).join("");
+  const edu = (data.edu || []).filter(r => r.some(Boolean)), exp = (data.exp || []).filter(r => r.some(Boolean));
+  const pers = [["Father's name", data.father], ["Date of birth", data.dob], ["Gender", data.gender], ["Marital status", data.marital], ["Nationality", data.nationality], ["Languages", data.langs], ["Hobbies", data.hobbies]].filter(x => x[1]);
+  const persGrid = pers.length ? `<table style="width:100%;border-collapse:collapse;font-size:13.5px">${pers.map(x => `<tr><td style="padding:3px 8px 3px 0;color:#666;width:38%">${x[0]}</td><td style="padding:3px 0;font-weight:600">${esc(x[1])}</td></tr>`).join("")}</table>` : "";
+  const decl = `<div style="font-size:13px;margin-top:6px">I hereby declare that the above information is true to the best of my knowledge.</div><div style="display:flex;justify-content:space-between;margin-top:22px;font-size:13px"><div>Place: ${esc(data.place || "")}<br/>Date:</div><div style="text-align:right"><br/>(${name})</div></div>`;
+  const extra = data.extra ? `<div style="font-size:13.5px">${nl(data.extra)}</div>` : "";
+  const eduRows = edu.map(r => ({ t: r[0], s: r[1], y: r[2], m: r[3] })), expRows = exp.map(r => ({ t: r[0], s: r[1], y: r[2], d: r[3] }));
+  const listItems = (rows, isExp) => rows.map(r => `<div style="margin-bottom:9px"><b>${esc(r.t)}</b>${r.s ? ` – ${esc(r.s)}` : ""}<span style="float:right;color:#666;font-size:12.5px">${esc(r.y || "")}</span>${!isExp && r.m ? `<div style="font-size:12.5px;color:#555">Marks: ${esc(r.m)}</div>` : ""}${isExp && r.d ? `<div style="font-size:13px;color:#333">${nl(r.d)}</div>` : ""}</div>`).join("");
+  const timeline = (rows, isExp) => rows.map(r => `<div style="display:flex;gap:12px"><div style="width:78px;flex:none;font-size:12px;color:#666;padding-top:2px;text-align:right">${esc(r.y || "")}</div><div style="flex:none;width:12px;position:relative"><div style="width:11px;height:11px;border-radius:50%;background:${C};margin-top:4px"></div><div style="position:absolute;left:5px;top:16px;bottom:-4px;width:2px;background:${LC}"></div></div><div style="flex:1;padding-bottom:12px"><b>${esc(r.t)}</b>${r.s ? `<div style="font-size:13px;color:#444">${esc(r.s)}</div>` : ""}${!isExp && r.m ? `<div style="font-size:12.5px;color:#666">Marks: ${esc(r.m)}</div>` : ""}${isExp && r.d ? `<div style="font-size:13px">${nl(r.d)}</div>` : ""}</div></div>`).join("");
+  const eduTable = edu.length ? `<table style="width:100%;border-collapse:collapse;font-size:13px"><tr style="background:${LC};color:${C}"><th style="text-align:left;padding:5px">Course</th><th style="text-align:left;padding:5px">Institute / board</th><th style="padding:5px">Year</th><th style="padding:5px">Marks</th></tr>${edu.map(r => `<tr>${r.map((c, i) => `<td style="padding:5px;border-bottom:1px solid #e5e5e5;${i > 1 ? "text-align:center" : ""}">${esc(c)}</td>`).join("")}</tr>`).join("")}</table>` : "";
+  const font = ly === "serif" ? "Georgia,'Times New Roman',serif" : "'Segoe UI',Roboto,Arial,sans-serif";
+  const page = (inner, extraSt = "") => `<div style="width:794px;height:1123px;background:#fff;color:#1d1d1d;font-family:${font};font-size:14px;line-height:1.45;box-sizing:border-box;overflow:hidden;position:relative;${extraSt}">${inner}</div>`;
+  let H = {
+    timeline: t => `<div style="font-size:15px;font-weight:800;color:${C};letter-spacing:1px;margin:16px 0 8px;text-transform:uppercase">${t}</div>`,
+    dark: t => `<div style="font-size:14px;font-weight:800;color:${C};border-bottom:2px solid ${C};margin:14px 0 7px;padding-bottom:2px;text-transform:uppercase">${t}</div>`,
+    compact: t => `<div style="font-size:13.5px;font-weight:800;color:#fff;background:${C};display:inline-block;padding:2px 10px;border-radius:3px;margin:9px 0 5px">${t}</div>`,
+    ribbon: t => `<div style="margin:16px 0 8px -44px;background:${C};color:#fff;font-weight:800;padding:5px 22px 5px 44px;border-radius:0 18px 18px 0;display:inline-block;font-size:14.5px">${t}</div>`,
+    accent: t => `<div style="border-left:6px solid ${C};background:${LC};padding:4px 10px;font-weight:800;color:${C};margin:14px 0 7px;font-size:14.5px">${t}</div>`,
+    cards: t => `<div style="font-weight:800;color:${C};margin-bottom:6px;font-size:14.5px">${t}</div>`,
+    serif: t => `<div style="display:flex;align-items:center;gap:10px;margin:16px 0 8px;color:${C}"><div style="flex:1;border-top:1px solid ${C}"></div><div style="font-variant:small-caps;letter-spacing:2px;font-size:16px;font-weight:700">${t}</div><div style="flex:1;border-top:1px solid ${C}"></div></div>`,
+    initials: t => `<div style="display:flex;align-items:center;gap:8px;margin:15px 0 7px;font-weight:800;font-size:15px;color:#222"><span style="width:10px;height:10px;background:${C};display:inline-block;transform:rotate(45deg)"></span>${t}</div>` }[ly];
+  const H0 = H; H = t => H0(esc(t));
+  const sec = (t, body) => body ? H(t) + body : "";
+  const mainBlocks = (expFn, eduFn) => sec("Career objective", data.objective ? `<div style="font-size:13.5px">${nl(data.objective)}</div>` : "")
+    + sec(tp.sector === "fresher" || !exp.length ? "" : "Experience", expRows.length ? expFn(expRows, true) : "") + sec("Education", eduRows.length ? eduFn(eduRows) : "")
+    + sec(S.extraT, extra) + sec("Projects", data.projects ? `<div style="font-size:13.5px">${nl(data.projects)}</div>` : "") + sec("Certifications", data.certs ? `<div style="font-size:13.5px">${nl(data.certs)}</div>` : "");
+  if (ly === "timeline") return page(`<div style="padding:40px 44px"><div style="display:flex;justify-content:space-between;align-items:center;gap:18px;border-bottom:3px solid ${C};padding-bottom:12px"><div><div style="font-size:31px;font-weight:800;color:${C}">${name}</div><div style="font-size:16px;color:#444">${role}</div><div style="font-size:12.5px;margin-top:6px;color:#333">${contact.join(" &#160;·&#160; ")}</div></div>${pic(`width:104px;height:104px;border-radius:50%;border:4px solid ${LC}`)}</div>
+    ${mainBlocks(rows => timeline(rows, true), rows => timeline(rows, false))}${sec(S.skillsT, skills.length ? chips(LC, C) : "")}${sec("Personal details", persGrid)}${H("Declaration")}${decl}</div>`);
+  if (ly === "dark") return page(`<div style="background:#1f2933;color:#fff;padding:28px 40px;display:flex;align-items:center;gap:20px;border-bottom:6px solid ${C}">${pic(`width:110px;height:110px;border-radius:50%;border:4px solid ${C}`)}<div><div style="font-size:32px;font-weight:800">${name}</div><div style="color:${LC};font-size:16px">${role}</div></div></div>
+    <div style="display:flex;height:960px"><div style="width:236px;background:${LC};padding:18px 18px;box-sizing:border-box;font-size:13px">${H("Contact")}${contact.join("<br/>")}${sec(S.skillsT, skills.map(x => `<div style="margin:3px 0">▸ ${esc(x)}</div>`).join(""))}${sec("Languages", esc(data.langs || ""))}</div>
+    <div style="flex:1;padding:6px 30px">${mainBlocks(listItems, () => eduTable)}${sec("Personal details", persGrid)}${H("Declaration")}${decl}</div></div>`);
+  if (ly === "compact") return page(`<div style="padding:34px 40px"><div style="display:flex;justify-content:space-between;align-items:flex-end;border-bottom:2px solid ${C};padding-bottom:8px"><div><div style="font-size:28px;font-weight:800;color:#111">${name}</div><div style="color:${C};font-weight:700">${role}</div></div><div style="text-align:right;font-size:12.5px;line-height:1.6">${contact.join("<br/>")}</div></div>
+    <div style="display:flex;gap:18px"><div style="flex:1.6">${mainBlocks(listItems, listItems)}</div><div style="flex:1;background:${LC};border-radius:10px;padding:10px 14px;margin-top:12px">${photoOn ? `<div style="text-align:center;margin:6px 0">${pic(`width:96px;height:118px;border-radius:8px`)}</div>` : ""}${sec(S.skillsT, skills.map(x => `<div style="font-size:13px;margin:2px 0">• ${esc(x)}</div>`).join(""))}${sec("Personal", persGrid)}</div></div>${H("Declaration")}${decl}</div>`);
+  if (ly === "ribbon") return page(`<div style="padding:40px 44px"><div style="display:flex;justify-content:space-between;align-items:center;gap:16px"><div><div style="font-size:33px;font-weight:900;color:${C};line-height:1.1">${name}</div><div style="font-size:16px;margin-top:4px">${role}</div><div style="font-size:12.5px;margin-top:8px">${contact.join("<br/>")}</div></div>${pic(`width:118px;height:140px;border-radius:10px;border:3px solid ${C}`)}</div>
+    ${mainBlocks(listItems, () => eduTable)}${sec(S.skillsT, skills.length ? chips(LC, C) : "")}${sec("Personal details", persGrid)}${H("Declaration")}${decl}</div>`);
+  if (ly === "accent") return page(`<div style="display:flex;min-height:150px"><div style="flex:1;padding:34px 40px"><div style="font-size:31px;font-weight:800">${name}</div><div style="font-size:16px;color:${C};font-weight:700">${role}</div></div><div style="width:270px;background:${C};color:#fff;padding:22px;box-sizing:border-box;font-size:12.5px;line-height:1.7;display:flex;gap:12px;align-items:center">${pic(`width:80px;height:96px;border-radius:6px;border:2px solid #fff`)}<div>${contact.join("<br/>")}</div></div></div>
+    <div style="padding:0 40px 30px">${mainBlocks(listItems, () => eduTable)}${sec(S.skillsT, skills.length ? chips("#fff", C).replace(/background:#fff/g, `background:#fff;border:1px solid ${C}`) : "")}${sec("Personal details", persGrid)}${H("Declaration")}${decl}</div>`);
+  if (ly === "cards") { const card = (t, b, full) => b ? `<div style="background:#fff;border-radius:12px;padding:12px 14px;${full ? "grid-column:1 / -1;" : ""}border:1px solid #e3e3e3">${H(t)}${b}</div>` : "";
+    return page(`<div style="padding:28px 30px"><div style="background:${C};color:#fff;border-radius:16px;padding:20px 24px;display:flex;align-items:center;gap:18px">${pic(`width:96px;height:96px;border-radius:50%;border:3px solid #fff`)}<div><div style="font-size:29px;font-weight:800">${name}</div><div style="opacity:.92">${role}</div><div style="font-size:12.5px;margin-top:6px">${contact.join(" &#160;·&#160; ")}</div></div></div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px">${card("Career objective", data.objective ? `<div style="font-size:13.5px">${nl(data.objective)}</div>` : "", true)}${card("Experience", expRows.length ? listItems(expRows, true) : "", true)}${card("Education", eduRows.length ? listItems(eduRows, false) : "", true)}
+    ${card(S.skillsT, skills.length ? chips(LC, C) : "")}${card(S.extraT, extra)}${card("Personal details", persGrid)}${card("Declaration", decl)}</div></div>`, `background:${LC}`); }
+  if (ly === "serif") return page(`<div style="padding:44px 56px"><div style="text-align:center"><div style="font-size:34px;font-variant:small-caps;letter-spacing:3px;color:${C}">${name}</div><div style="font-style:italic;font-size:16px">${role}</div><div style="font-size:12.5px;margin-top:8px">${contact.join(" &#160;|&#160; ")}</div><div style="border-top:3px double ${C};margin-top:12px"></div></div>
+    ${mainBlocks(listItems, () => eduTable)}${sec(S.skillsT, skills.length ? `<div style="text-align:center;font-size:13.5px">${skills.map(esc).join(" · ")}</div>` : "")}${sec("Personal details", persGrid)}${H("Declaration")}${decl}</div>`);
+  const ini = String(data.name || "Your Name").split(/\s+/).filter(Boolean).slice(0, 2).map(w => w[0].toUpperCase()).join("");
+  return page(`<div style="padding:40px 44px"><div style="display:flex;align-items:center;gap:18px"><div style="width:86px;height:86px;border-radius:50%;background:${C};color:#fff;display:flex;align-items:center;justify-content:center;font-size:32px;font-weight:800;flex:none">${esc(ini)}</div><div style="flex:1"><div style="font-size:30px;font-weight:800">${name}</div><div style="color:${C};font-weight:700">${role}</div><div style="font-size:12.5px;margin-top:4px">${contact.join(" &#160;·&#160; ")}</div></div></div><div style="height:6px;background:linear-gradient(90deg,${C},${LC});margin:14px 0 4px;border-radius:3px"></div>
+    ${mainBlocks(listItems, () => eduTable)}${sec(S.skillsT, skills.length ? skills.map(x => `<span style="display:inline-block;border:1.5px solid ${C};color:${C};border-radius:4px;padding:2px 9px;margin:0 6px 6px 0;font-size:12.5px">${esc(x)}</span>`).join("") : "")}${sec("Personal details", persGrid)}${H("Declaration")}${decl}</div>`);
+}
+
+/* ---------- marriage bio-data (Telugu) designs: 15 frames × 2 variants, every one different ---------- */
+function renderMarriage(tp, data, opt) {
+  const C = tp.th.c, L = tp.th.l, G = tp.th.g, ly = tp.ly.k, v = tp.v || {};
+  const photo = opt.usePhoto !== false && opt.photo ? opt.photo : "";
+  const fam = ["father", "mother", "brothers", "sisters", "uncle", "property"], contactK = ["address", "phone"];
+  const has = f => data[f[0]] && f[0] !== "name";
+  const P1 = MAR.filter(f => !fam.includes(f[0]) && !contactK.includes(f[0]) && has(f)), P2 = MAR.filter(f => fam.includes(f[0]) && has(f)), P3 = MAR.filter(f => contactK.includes(f[0]) && has(f));
+  const dark = ly === "royal", lab = dark ? G : "#666", val = dark ? "#fff8e7" : "#1d1d1d";
+  const rs = v.rs || "colon", sh = v.sh || "orn";
+  const rows = (list, skip) => {
+    const l = skip ? list.filter(f => !skip.includes(f[0])) : list; if (!l.length) return "";
+    if (rs === "grid") return `<div style="display:grid;grid-template-columns:1fr 1fr;gap:6px 14px">${l.map(f => `<div style="border-left:3px solid ${G};padding:2px 8px;${f[0] === "address" || f[0] === "property" ? "grid-column:1 / -1;" : ""}"><div style="font-size:12px;color:${lab}">${esc(f[2])}</div><div style="font-weight:700;color:${val}">${nl(data[f[0]])}</div></div>`).join("")}</div>`;
+    const td = (x, st) => `<td style="padding:3px 8px 3px 0;vertical-align:top;${st}">${x}</td>`;
+    return `<table style="width:100%;border-collapse:collapse">${l.map((f, k) => {
+      const a = esc(f[2]), b = nl(data[f[0]]);
+      if (rs === "table") return `<tr>${td(a, `border:1px solid ${G};background:${L};padding-left:8px;width:38%;color:#444`)}${td(`<b>${b}</b>`, `border:1px solid ${G};padding-left:8px`)}</tr>`;
+      if (rs === "dots") return `<tr>${td(a, `width:38%;color:${lab};border-bottom:1px dotted ${G}`)}${td(`<b style="color:${val}">${b}</b>`, `border-bottom:1px dotted ${G}`)}</tr>`;
+      if (rs === "zebra") return `<tr style="background:${k % 2 ? "transparent" : L}">${td(a, "width:38%;color:#555;padding-left:8px")}${td(`<b>${b}</b>`, "")}</tr>`;
+      return `<tr>${td(a, `width:38%;color:${lab}`)}${td(`:&#160; <b style="color:${val}">${b}</b>`, "")}</tr>`; }).join("")}</table>`; };
+  const dia = (c, z = 9) => `<span style="display:inline-block;width:${z}px;height:${z}px;background:${c};transform:rotate(45deg);margin:0 6px"></span>`;
+  const H = t => ({
+    orn: `<div style="text-align:center;color:${C};font-weight:800;font-size:17px;margin:9px 0 5px">${dia(G)}${dia(C, 6)} ${t} ${dia(C, 6)}${dia(G)}</div>`,
+    bar: `<div style="background:${C};color:#fff;font-weight:800;padding:4px 12px;margin:9px 0 5px;border-radius:4px">${t}</div>`,
+    pill: `<div style="text-align:center;margin:9px 0 5px"><span style="background:${G};color:#fff;font-weight:800;padding:4px 22px;border-radius:20px">${t}</span></div>`,
+    under: `<div style="color:${dark ? G : C};font-weight:800;font-size:17px;border-bottom:2px solid ${G};padding-bottom:2px;margin:9px 0 5px">${t}</div>`,
+    side: `<div style="display:flex;align-items:center;gap:10px;margin:9px 0 5px;color:${dark ? G : C};font-weight:800;font-size:16.5px"><div style="flex:1;border-top:1.5px solid ${G}"></div>${t}<div style="flex:1;border-top:1.5px solid ${G}"></div></div>`,
+    tab: `<div style="border-bottom:2px solid ${C};margin:9px 0 5px"><span style="display:inline-block;background:${C};color:#fff;font-weight:800;padding:4px 16px;border-radius:8px 8px 0 0">${t}</span></div>` }[sh]);
+  const body = (skip) => (P1.length ? H("వ్యక్తిగత వివరాలు") + rows(P1, skip) : "") + (P2.length ? H("కుటుంబ వివరాలు") + rows(P2, skip) : "") + (P3.filter(f => !(skip || []).includes(f[0])).length ? H("సంప్రదించండి") + rows(P3, skip) : "");
+  const god = (col = C) => data.header !== false ? `<div style="text-align:center;color:${col};font-weight:800;font-size:17px">॥ శ్రీ గణేశాయ నమః ॥</div>` : "";
+  const TT = ["వివాహ బయో-డేటా", "వివాహ పరిచయ పత్రం", "వివాహ వివరాలు"][v.ti || 0];
+  const title = (col = C, size = 28, al = "center") => `<div style="text-align:${al};font-size:${size}px;font-weight:900;color:${col};margin:2px 0 4px">${TT}</div>`;
+  const name = (col = "#333", size = 19, al = "center") => data.name ? `<div style="text-align:${al};font-size:${size}px;font-weight:700;color:${col}">${esc(data.name)}</div>` : "";
+  const pic = (shape, w, h, st = "") => { if (!photo) return ""; const r = { circle: "50%", arch: `${w / 2}px ${w / 2}px 8px 8px`, rect: "4px", round: "14px", oval: "50%" }[shape] || "6px";
+    const img = `<img src="${photo}" alt="" style="width:${w}px;height:${h}px;object-fit:cover;border-radius:${r};display:block;${shape === "polaroid" ? "" : st}"/>`;
+    return shape === "polaroid" ? `<div style="background:#fff;padding:8px 8px 26px;box-shadow:0 4px 14px rgba(0,0,0,.25);transform:rotate(-3deg);display:inline-block;${st}">${img}</div>` : img; };
+  const center = x => x ? `<div style="display:flex;justify-content:center;margin:6px 0">${x}</div>` : "";
+  const page = (inner, st = "") => `<div style="width:794px;height:1123px;background:#fff;color:${val};font-family:'Noto Sans Telugu','Nirmala UI','Mandali','Gautami',Arial,sans-serif;font-size:14px;line-height:1.4;box-sizing:border-box;overflow:hidden;position:relative;${st}">${inner}</div>`;
+  const abs = st => `<div style="position:absolute;${st}"></div>`;
+  switch (ly) {
+    case "temple": return page(`<div style="position:absolute;inset:22px;border:3px solid ${C};border-radius:372px 372px 14px 14px;background:linear-gradient(${L},#fff 34%)"></div><div style="position:absolute;inset:32px;border:1px solid ${G};border-radius:362px 362px 8px 8px"></div>
+      <div style="position:relative;padding:70px 70px 0">${god()}${title()}${center(pic("arch", 118, 142, `border:4px solid ${G}`))}${name()}${body()}</div>`);
+    case "double": return page(`${abs(`inset:16px;border:8px double ${C}`)}${abs(`inset:34px;border:1.5px solid ${G}`)}${["top:28px;left:28px", "top:28px;right:28px", "bottom:28px;left:28px", "bottom:28px;right:28px"].map(q => abs(`${q};width:16px;height:16px;background:${G};transform:rotate(45deg)`)).join("")}
+      <div style="position:relative;padding:58px 62px">${god()}<div style="display:flex;justify-content:space-between;align-items:center;gap:14px;margin:6px 0"><div>${title(C, 30, "left")}${name("#333", 19, "left")}</div>${pic("rect", 118, 146, `border:3px solid ${C};padding:3px;background:#fff`)}</div>${body()}</div>`);
+    case "floral": { const leaf = (q, r, c, z) => abs(`${q};width:${z}px;height:${z}px;border-radius:${r};background:${c};opacity:.9`);
+      const cn = (q, a, b) => leaf(q, a, G, 74) + leaf(q.replace(/(\d+)px/g, (m, n) => (+n + 30) + "px"), b, C, 42);
+      return page(`${cn("top:10px;left:10px", "0 70% 0 70%", "50%")}${cn("top:10px;right:10px", "70% 0 70% 0", "50%")}${cn("bottom:10px;left:10px", "70% 0 70% 0", "50%")}${cn("bottom:10px;right:10px", "0 70% 0 70%", "50%")}
+      <div style="position:relative;padding:58px 76px">${god()}${title()}${center(pic("circle", 128, 128, `border:5px solid ${L};box-shadow:0 0 0 2px ${G}`))}${name()}${body()}</div>`, `background:radial-gradient(circle at 50% 0,${L},#fff 45%)`); }
+    case "band": return page(`<div style="background:${C};color:#fff;padding:24px 44px;display:flex;justify-content:space-between;align-items:center;border-bottom:6px solid ${G}"><div>${god("#fff")}${title("#fff", 32, "left")}${name("#fff", 20, "left")}</div>${pic("round", 116, 140, "border:4px solid #fff")}</div><div style="padding:8px 44px">${body()}</div>`);
+    case "leftband": return page(`${abs(`left:0;top:0;bottom:0;width:38px;background:${C} radial-gradient(circle,rgba(255,255,255,.55) 2px,transparent 2.5px) 0 0/19px 19px`)}${abs(`left:38px;top:0;bottom:0;width:5px;background:${G}`)}
+      <div style="padding:40px 46px 30px 76px">${god()}<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:16px"><div style="padding-top:10px">${title(C, 33, "left")}<div style="width:120px;border-top:3px solid ${G};margin:4px 0 8px"></div>${name("#333", 20, "left")}</div>${pic("oval", 124, 156, `border:3px solid ${G}`)}</div>${body()}</div>`);
+    case "mandala": return page(`${abs(`left:47px;top:211px;width:700px;height:700px;border-radius:50%;background:repeating-radial-gradient(circle,${C} 0 1.5px,transparent 2px 22px);opacity:.07`)}${abs(`inset:20px;border:1.5px solid ${G};border-radius:6px`)}
+      <div style="position:relative;padding:50px 66px">${god()}${title(C, 31)}<div style="text-align:center;color:${G};letter-spacing:6px">✦ ✦ ✦</div>${center(pic("circle", 122, 122, `border:3px solid #fff;box-shadow:0 0 0 3px ${C},0 0 0 7px ${G}`))}${name()}${body()}</div>`);
+    case "kolam": return page(`${abs(`inset:16px;border:7px dotted ${C}`)}${abs(`inset:32px;border:1px solid ${G}`)}
+      <div style="position:relative;padding:52px 60px">${god()}<div style="display:flex;align-items:center;gap:20px;margin:8px 0;background:${L};border-radius:12px;padding:12px">${pic("round", 110, 134, `border:3px solid ${C}`)}<div style="flex:1">${title(C, 29, "left")}${name("#333", 20, "left")}</div></div>${body()}</div>`);
+    case "card": return page(`<div style="position:absolute;inset:28px;background:#fff;border-radius:18px;box-shadow:0 6px 24px rgba(0,0,0,.25)"></div>
+      <div style="position:relative;padding:52px 60px">${god()}<div style="text-align:center;margin:4px 0"><span style="display:inline-block;background:${G};color:#fff;font-size:24px;font-weight:900;padding:6px 26px;border-radius:30px">${TT}</span></div>
+      ${photo ? `<div style="float:right;margin:10px 0 6px 16px">${pic("polaroid", 112, 132)}</div>` : ""}${name(C, 21, "left")}${body()}</div>`, `background:${C} repeating-linear-gradient(45deg,rgba(255,255,255,.06) 0 12px,transparent 12px 24px)`);
+    case "corners": { const br = (q, b) => abs(`${q};width:74px;height:74px;${b}`);
+      return page(`${br("top:22px;left:22px", `border-top:6px solid ${C};border-left:6px solid ${C}`)}${br("top:22px;right:22px", `border-top:6px solid ${C};border-right:6px solid ${C}`)}${br("bottom:22px;left:22px", `border-bottom:6px solid ${C};border-left:6px solid ${C}`)}${br("bottom:22px;right:22px", `border-bottom:6px solid ${C};border-right:6px solid ${C}`)}
+      ${["top:36px;left:36px", "top:36px;right:36px", "bottom:36px;left:36px", "bottom:36px;right:36px"].map(q => abs(`${q};width:12px;height:12px;background:${G}`)).join("")}
+      <div style="position:relative;padding:54px 64px">${god()}<div style="display:flex;align-items:center;gap:18px;margin:6px 0"><div style="flex:1;text-align:center">${title(C, 30)}${name()}</div>${pic("rect", 112, 138, `outline:2px solid ${G};outline-offset:4px`)}</div>${body()}</div>`); }
+    case "toran": { const lv = Array.from({ length: 21 }, (_, k) => `<div style="width:30px;height:${k % 2 ? 30 : 42}px;background:${k % 2 ? G : C};border-radius:0 0 50% 50%;flex:none"></div>`).join("");
+      return page(`<div style="position:absolute;left:0;right:0;top:0;height:8px;background:${G}"></div><div style="position:absolute;left:12px;right:12px;top:8px;display:flex;justify-content:space-between">${lv}</div>${abs(`left:0;right:0;bottom:0;height:14px;background:${C};border-top:3px solid ${G}`)}
+      <div style="position:relative;padding:66px 64px 30px">${god()}${title()}${center(pic("circle", 116, 116, `border:4px solid ${G}`))}${name()}${body()}</div>`); }
+    case "split": return page(`<div style="display:flex;height:1123px"><div style="width:262px;background:${C};color:#fff;padding:44px 22px;box-sizing:border-box;text-align:center">${center(pic("circle", 150, 150, `border:5px solid ${G}`))}<div style="font-size:22px;font-weight:800;margin-top:10px">${esc(data.name || "")}</div><div style="width:60px;border-top:3px solid ${G};margin:10px auto"></div>
+      ${P3.map(f => `<div style="font-size:12.5px;color:${G};margin-top:12px">${esc(f[2])}</div><div style="font-weight:700">${nl(data[f[0]])}</div>`).join("")}</div>
+      <div style="flex:1;padding:40px 36px">${god()}${title(C, 29, "left")}${body(contactK)}</div></div>`);
+    case "wave": return page(`${abs(`left:-140px;top:-250px;width:1074px;height:420px;border-radius:50%;background:${C}`)}${abs(`left:-100px;top:-236px;width:994px;height:420px;border-radius:50%;border-bottom:6px solid ${G}`)}${abs(`left:-140px;bottom:-330px;width:1074px;height:400px;border-radius:50%;background:${L};border-top:4px solid ${G}`)}
+      <div style="position:relative;padding:26px 66px 0">${god("#fff")}${title("#fff", 30)}${center(pic("circle", 122, 122, `border:6px solid #fff;box-shadow:0 3px 10px rgba(0,0,0,.25)`))}${name()}${body()}</div>`);
+    case "royal": return page(`${abs(`inset:18px;border:2px solid ${G}`)}${abs(`inset:26px;border:1px solid ${G};opacity:.6`)}
+      <div style="position:relative;padding:50px 60px">${god(G)}${title(G, 31)}<div style="text-align:center">${dia(G)}${dia(G, 6)}${dia(G)}</div>${center(pic("arch", 112, 136, `border:3px solid ${G}`))}${name("#fff8e7")}${body()}</div>`, `background:radial-gradient(circle at 50% 30%,${tp.th.c2 || C},${C})`);
+    case "minimal": return page(`${abs(`left:60px;right:60px;top:40px;border-top:2px solid ${G}`)}
+      <div style="padding:58px 64px">${god()}<div style="display:flex;justify-content:space-between;align-items:flex-end;gap:16px;margin-top:8px"><div><div style="font-size:15px;letter-spacing:3px;color:${G};font-weight:700">${TT}</div><div style="font-size:34px;font-weight:300;color:${C};line-height:1.2">${esc(data.name || "")}</div></div>${pic("rect", 108, 134)}</div><div style="border-top:1px solid #ddd;margin:12px 0 2px"></div>${body()}</div>`);
+    default: return page(`<div style="height:164px;background:${C} repeating-linear-gradient(135deg,rgba(255,255,255,.08) 0 10px,transparent 10px 20px);border-bottom:5px solid ${G};padding-top:24px;box-sizing:border-box">${god("#fff")}${title("#fff", 30)}</div>
+      <div style="position:relative;padding:0 62px">${photo ? `<div style="display:flex;justify-content:center;margin-top:-34px">${pic("circle", 132, 132, `border:6px solid #fff;box-shadow:0 0 0 3px ${G}`)}</div>` : ""}${name(C, 21)}${body()}</div>`);
+  }
+}
+
+/* ---------- marriage: extra personal photo pages (page 2 onwards, 2 photos per page) ---------- */
+function photoPages(tp, data, list) {
+  const out = [], C = tp.th.c, L = tp.th.l, G = tp.th.g || C, dark = tp.ly.k === "royal";
+  for (let i = 0; i < list.length; i += 2) {
+    const two = list.slice(i, i + 2), h = two.length === 2 ? 440 : 900;
+    out.push(`<div style="width:794px;height:1123px;box-sizing:border-box;overflow:hidden;position:relative;font-family:'Noto Sans Telugu','Nirmala UI',Arial,sans-serif;background:${dark ? C : L}">
+      <div style="position:absolute;inset:18px;border:3px solid ${dark ? G : C};border-radius:10px"></div><div style="position:absolute;inset:26px;border:1px solid ${G};border-radius:6px"></div>
+      <div style="position:relative;padding:40px 50px 0;text-align:center"><div style="font-size:24px;font-weight:900;color:${dark ? G : C}">ఫోటోలు${data.name ? " · " + esc(data.name) : ""}</div>
+      <div style="margin:4px auto 14px;width:140px;border-top:3px solid ${G}"></div>
+      ${two.map(src => `<div style="height:${h}px;margin:0 auto 18px;width:640px;background:#fff;border-radius:8px;box-shadow:0 3px 12px rgba(0,0,0,.18);display:flex;align-items:center;justify-content:center;padding:10px;box-sizing:border-box"><img src="${src}" alt="" style="max-width:100%;max-height:100%;object-fit:contain;border-radius:4px"/></div>`).join("")}
+      <div style="font-size:13px;color:${dark ? G : "#777"}">${data.phone ? "సంప్రదించండి: " + esc(data.phone) : ""}</div></div></div>`);
+  }
+  return out;
+}
+function allPages() { const c = cur(), tp = tplOf(c.tpl), d = sample(), first = render(doc, tp, d, { photo: c.photo, usePhoto: c.usePhoto });
+  return doc === "marriage" ? [first, ...photoPages(tp, d, c.gallery || [])] : [first]; }
+
+/* ---------- editor ---------- */
+function input(k, label, type, val) {
+  if (type === "area") return `<label>${esc(label)}</label><textarea data-k="${k}" rows="3">${esc(val || "")}</textarea>`;
+  return `<label>${esc(label)}</label><input data-k="${k}" type="${type === "date" ? "text" : "text"}" value="${esc(val || "")}"${type === "date" ? ' placeholder="15-08-2004"' : ""}>`;
+}
+/* skills / languages with optional level 1–5, stored as "Java:4, Python, SQL:3" */
+const LVW_ = ["", "Basic", "Elementary", "Intermediate", "Advanced", "Expert"], LGW_ = ["", "Basic", "Conversational", "Intermediate", "Fluent", "Native"];
+const LVT = {};
+const lvParse = s => String(s || "").split(",").map(x => x.trim()).filter(Boolean).map(x => { const m = x.match(/^(.*?)\s*[:–-]\s*([1-5])$/); return m ? [m[1].trim(), m[2]] : [x, ""]; });
+const lvSer = rows => rows.filter(r => r[0].trim()).map(r => r[0].trim().replace(/,/g, " ") + (r[1] ? ":" + r[1] : "")).join(", ");
+function lvRows(k, ph, words) { const D = cur().data; if (!LVT[k] || lvSer(LVT[k]) !== String(D[k] || "")) LVT[k] = lvParse(D[k]); const rows = LVT[k];
+  return rows.map((r, i) => `<div style="display:flex;gap:6px;margin:4px 0"><input data-lvk="${k}" data-i="${i}" placeholder="${ph}" value="${esc(r[0])}" style="flex:1"><select data-lvk="${k}" data-i="${i}" style="width:150px">${words.map((w, l) => `<option value="${l || ""}"${String(l || "") === r[1] ? " selected" : ""}>${l ? "★".repeat(l) + " " + w : "– no level –"}</option>`).join("")}</select><button class="x" data-lvdel="${k}" data-i="${i}" style="position:static">×</button></div>`).join("")
+    + `<button class="add" data-lvadd="${k}">+ ${ph}</button>`; }
+const OPT = [["soft", "Soft skills (comma separated)", "", "Soft skills"], ["tools", "Tools & software (comma separated – shown with symbols)", "", "Tools / software"], ["projects", "Projects (one per line)", "area", "Projects"],
+  ["certs", "Certifications (one per line)", "area", "Certifications"], ["ach", "Achievements / awards (one per line)", "area", "Achievements"], ["courses", "Courses & trainings (one per line)", "area", "Courses"],
+  ["acts", "Activities & memberships (one per line)", "area", "Activities"], ["hobbies", "Interests / hobbies (comma separated – shown with icons)", "", "Interests"], ["refs", "References – one per line:  Name | Designation, Company | Phone", "area", "References"]];
+function drawEditor() {
+  const c = cur(), D = c.data, te = lang === "te";
+  let h = `<h3>${t("photo")}</h3><div style="display:flex;gap:10px;align-items:center">${c.photo ? `<img src="${c.photo}" style="width:60px;height:75px;object-fit:cover;border-radius:6px">` : ""}
+    <label class="add" style="display:inline-block;margin:0">📷 ${t("addPhoto")}<input type="file" accept="image/*" id="ph" hidden></label>${c.photo ? `<button class="add" id="rmPh">${t("rmPhoto")}</button>` : ""}</div>
+    <label style="display:flex;gap:8px;align-items:center;font-weight:600"><input type="checkbox" id="usePh" style="width:auto"${c.usePhoto !== false ? " checked" : ""}> ${t("usePhoto")}</label>`;
+  if (doc === "resume") {
+    h += `<h3>${t("level")}</h3><select id="lvl">${LEVELS.map(l => `<option${l === D.level ? " selected" : ""}>${l}</option>`).join("")}</select>
+      <h3>Personal</h3><div class="two"><div>${input("name", "Full name")}</div><div>${input("role", "Job title (e.g. " + (SECT[tplOf(c.tpl).sector] || SECT.fresher).role + ")")}</div><div>${input("phone", "Phone")}</div><div>${input("address", "City / address")}</div></div>
+      <div class="two"><div>${input("email", "Email")}</div><div>${input("linkedin", "LinkedIn / website (optional)")}</div></div>${input("objective", "Career objective / summary (write each point on a new line for bullets)", "area")}
+      <h3>Education</h3><div id="eduRows">${(D.edu || []).map((r, i) => `<div class="row"><button class="x" data-del="edu" data-i="${i}">×</button><div class="two"><input data-r="edu" data-i="${i}" data-j="0" placeholder="Course" value="${esc(r[0])}"><input data-r="edu" data-i="${i}" data-j="1" placeholder="School / college / board" value="${esc(r[1])}"><input data-r="edu" data-i="${i}" data-j="2" placeholder="Year" value="${esc(r[2])}"><input data-r="edu" data-i="${i}" data-j="3" placeholder="Marks % / GPA" value="${esc(r[3])}"></div></div>`).join("")}</div><button class="add" data-addrow="edu">${t("addRow")}</button>
+      <h3>Experience (optional)</h3>${(D.exp || []).map((r, i) => `<div class="row"><button class="x" data-del="exp" data-i="${i}">×</button><div class="two"><input data-r="exp" data-i="${i}" data-j="0" placeholder="Role" value="${esc(r[0])}"><input data-r="exp" data-i="${i}" data-j="1" placeholder="Company" value="${esc(r[1])}"></div><input data-r="exp" data-i="${i}" data-j="2" placeholder="Period (2023 – 2025)" value="${esc(r[2])}" style="margin-top:6px"><textarea data-r="exp" data-i="${i}" data-j="3" rows="3" placeholder="Work done – one point per line" style="margin-top:6px">${esc(r[3])}</textarea></div>`).join("")}<button class="add" data-addrow="exp">${t("addRow")}</button>
+      <h3>${esc((SECT[tplOf(c.tpl).sector] || {}).skillsT || "Skills")}</h3><div style="font-size:12px;opacity:.8;margin-bottom:4px">${te ? "లెవెల్ ఇస్తే కొన్ని డిజైన్లలో బార్ / ★ / ● గా వస్తుంది" : "Give a level to show bars / stars / dots in designs that have them"}</div>${lvRows("skills", "Skill", LVW_)}
+      ${tplOf(c.tpl).sector ? input("extra", SECT[tplOf(c.tpl).sector].extraT, "area") : ""}
+      <h3>${te ? "భాషలు" : "Languages"}</h3>${lvRows("langs", "Language", LGW_)}
+      ${OPT.filter(o => (D.show || {})[o[0]] || D[o[0]]).map(o => `<div style="position:relative">${input(o[0], o[1], o[2])}<button class="x" data-hide="${o[0]}" title="Remove section" style="position:absolute;top:2px;right:0">×</button></div>`).join("")}
+      ${OPT.some(o => !((D.show || {})[o[0]] || D[o[0]])) ? `<h3>➕ ${te ? "ఇంకా సెక్షన్లు జోడించండి" : "Add more sections"}</h3><div>${OPT.filter(o => !((D.show || {})[o[0]] || D[o[0]])).map(o => `<button class="chip" data-show="${o[0]}" style="margin:0 6px 6px 0">+ ${o[3]}</button>`).join("")}</div>` : ""}
+      <h3>Personal details</h3><div class="two"><div>${input("father", "Father's name")}</div><div>${input("dob", "Date of birth", "date")}</div><div>${input("gender", "Gender")}</div><div>${input("marital", "Marital status")}</div><div>${input("nationality", "Nationality")}</div><div>${input("place", "Place")}</div></div>
+      <label>${te ? "పర్సనల్ డీటెయిల్స్ & డిక్లరేషన్" : "Personal details & declaration"}</label><select id="ind"><option value="">${te ? "ఆటో – ఇండియన్ డిజైన్లలో వస్తుంది, ఫారిన్ డిజైన్లలో రాదు" : "Auto – shown in Indian designs, hidden in international"}</option><option value="yes"${D.indian === "yes" ? " selected" : ""}>${te ? "ఎప్పుడూ చూపించు" : "Always show"}</option><option value="no"${D.indian === "no" ? " selected" : ""}>${te ? "చూపించవద్దు" : "Never show"}</option></select>`;
+  } else {
+    const list = MAR;
+    h += `<label style="display:flex;gap:8px;align-items:center;font-weight:600"><input type="checkbox" id="hdr" style="width:auto"${D.header !== false ? " checked" : ""}> ${te ? "పైన ॥ శ్రీ గణేశాయ నమః ॥" : "Show ‘Sri Ganeshaya Namaha’ on top"}</label>`;
+    const gl = c.gallery || [];
+    h += `<h3>📸 పర్సనల్ ఫోటోలు – 2వ పేజీ నుండి (గరిష్టం 8)</h3><div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center">${gl.map((g, i) => `<div style="position:relative"><img src="${g}" style="width:62px;height:78px;object-fit:cover;border-radius:6px"><button class="x" data-gdel="${i}" style="position:absolute;top:-6px;right:-6px">×</button></div>`).join("")}
+      ${gl.length < 8 ? `<label class="add" style="display:inline-block;margin:0">➕ ఫోటోలు జోడించండి<input type="file" accept="image/*" id="gph" multiple hidden></label>` : ""}</div><div style="font-size:12px;opacity:.8;margin-top:4px">${gl.length ? `PDF లో మొత్తం ${1 + Math.ceil(gl.length / 2)} పేజీలు (ఒక పేజీకి 2 ఫోటోలు)` : "ఫుల్ ఫోటోలు, ఫ్యామిలీ ఫోటోలు ఇక్కడ జోడించండి"}</div>`;
+    h += `<h3>వివరాలు (తెలుగులో రాయండి)</h3>` + list.map(f => input(f[0], te ? f[2] : `${f[2]} (${f[1]})`, f[3])).join("");
+  }
+  $("ed").innerHTML = h;
+  $("ed").querySelectorAll("[data-k]").forEach(el => { el.value = D[el.dataset.k] || ""; el.oninput = () => { D[el.dataset.k] = el.value; save(); preview(); }; });
+  $("ed").querySelectorAll("[data-r]").forEach(el => el.oninput = () => { D[el.dataset.r][+el.dataset.i][+el.dataset.j] = el.value; save(); preview(); });
+  $("ed").querySelectorAll("[data-addrow]").forEach(b => b.onclick = () => { const k = b.dataset.addrow; (D[k] = D[k] || []).push(["", "", "", ""]); save(); drawEditor(); preview(); });
+  $("ed").querySelectorAll("[data-del]").forEach(b => b.onclick = () => { D[b.dataset.del].splice(+b.dataset.i, 1); save(); drawEditor(); preview(); });
+  if ($("lvl")) $("lvl").onchange = () => { const lv = $("lvl").value, wasDefault = !D.objective || Object.values(OBJ).includes(D.objective); D.level = lv; if (wasDefault) D.objective = OBJ[lv];
+    if (!(D.edu || []).some(r => r[1] || r[2] || r[3])) D.edu = EDU_ROWS[lv].map(r => [...r]); save(); drawEditor(); preview(); };
+  if ($("ind")) $("ind").onchange = () => { D.indian = $("ind").value; save(); preview(); drawGallery(); };
+  $("ed").querySelectorAll("[data-show]").forEach(b => b.onclick = () => { (D.show = D.show || {})[b.dataset.show] = true; save(); drawEditor(); const el = $("ed").querySelector(`[data-k="${b.dataset.show}"]`); if (el) el.focus(); });
+  $("ed").querySelectorAll("[data-hide]").forEach(b => b.onclick = () => { D[b.dataset.hide] = ""; (D.show = D.show || {})[b.dataset.hide] = false; save(); drawEditor(); preview(); });
+  $("ed").querySelectorAll("[data-lvk]").forEach(el => { const k = el.dataset.lvk, i = +el.dataset.i, rows = LVT[k];
+    el.oninput = el.onchange = () => { rows[i][el.tagName === "SELECT" ? 1 : 0] = el.value; D[k] = lvSer(rows); save(); preview(); }; });
+  $("ed").querySelectorAll("[data-lvadd]").forEach(b => b.onclick = () => { LVT[b.dataset.lvadd].push(["", ""]); drawEditor(); const l = $("ed").querySelectorAll(`input[data-lvk="${b.dataset.lvadd}"]`); if (l.length) l[l.length - 1].focus(); });
+  $("ed").querySelectorAll("[data-lvdel]").forEach(b => b.onclick = () => { const k = b.dataset.lvdel; LVT[k].splice(+b.dataset.i, 1); D[k] = lvSer(LVT[k]); save(); drawEditor(); preview(); });
+  if ($("hdr")) $("hdr").onchange = () => { D.header = $("hdr").checked; save(); preview(); };
+  $("usePh").onchange = () => { c.usePhoto = $("usePh").checked; save(); preview(); };
+  if ($("rmPh")) $("rmPh").onclick = () => { delete c.photo; save(); drawEditor(); preview(); drawGallery(); };
+  if ($("gph")) $("gph").onchange = async e => { const fs = [...e.target.files].slice(0, 8 - (c.gallery || []).length);
+    for (const f of fs) { try { (c.gallery = c.gallery || []).push(await shrink(f, 1000, 0.82)); } catch { alert("ఈ ఫోటో తెరవలేకపోయాం – JPG / PNG ఫోటో ఎంచుకోండి"); } }
+    try { save(); } catch { c.gallery.pop(); alert("ఫోన్ స్టోరేజ్ నిండింది – కొన్ని ఫోటోలు తీసేయండి"); } drawEditor(); preview(); };
+  $("ed").querySelectorAll("[data-gdel]").forEach(b => b.onclick = () => { c.gallery.splice(+b.dataset.gdel, 1); save(); drawEditor(); preview(); });
+  $("ph").onchange = e => { const f = e.target.files[0]; if (!f) return; const img = new Image(), u = URL.createObjectURL(f);
+    img.onload = () => { const s = Math.min(1, 480 / Math.max(img.width, img.height)), cv = document.createElement("canvas"); cv.width = img.width * s; cv.height = img.height * s; cv.getContext("2d").drawImage(img, 0, 0, cv.width, cv.height);
+      c.photo = cv.toDataURL("image/jpeg", 0.85); URL.revokeObjectURL(u); save(); drawEditor(); preview(); drawGallery(); }; img.onerror = () => alert(lang === "te" ? "ఈ ఫోటో తెరవలేకపోయాం – JPG / PNG ఫోటో ఎంచుకోండి" : "Could not open this photo – please choose a JPG / PNG"); img.src = u; };
+}
+function shrink(f, max, q) { return new Promise((ok, bad) => { const img = new Image(), u = URL.createObjectURL(f);
+  img.onload = () => { const s = Math.min(1, max / Math.max(img.width, img.height)), cv = document.createElement("canvas"); cv.width = Math.round(img.width * s); cv.height = Math.round(img.height * s); cv.getContext("2d").drawImage(img, 0, 0, cv.width, cv.height); URL.revokeObjectURL(u); ok(cv.toDataURL("image/jpeg", q)); };
+  img.onerror = () => { URL.revokeObjectURL(u); bad(Error("img")); }; img.src = u; }); }
+function tplOf(id) { const l = tplList(); return l.find(x => x.id === id) || l[0]; }
+function sample(tp) { const c = cur(), D = { ...c.data };
+  if (doc === "marriage") { const filled = MAR.some(f => f[0] !== "name" && D[f[0]]);
+    return tp && !filled ? { ...D, name: D.name || "శ్రీ సాయి కుమార్", dob: "15-08-1998", btime: "ఉదయం 6:30", bplace: "విజయవాడ", religion: "హిందూ – ……", gotram: "భరద్వాజ", star: "రోహిణి", raasi: "వృషభ", height: "5' 8\"", edu: "B.Tech (CSE)", job: "సాఫ్ట్‌వేర్ ఇంజనీర్, హైదరాబాద్", income: "నెలకు ₹ ……",
+      father: "శ్రీ ……… – రిటైర్డ్ టీచర్", mother: "శ్రీమతి ……… – గృహిణి", brothers: "1 (వివాహం అయింది)", sisters: "1", uncle: "శ్రీ ………", address: "కృష్ణలంక, విజయవాడ", phone: "98765 43210" } : { ...D, name: D.name || "మీ పేరు" }; }
+  D.name = D.name || "Your name";
+  if (tp && tp.ly.k === "rz" && !c.data.name) { const X = SAMP[tp.sector] || SAMP.fresher, S = SECT[tp.sector] || SECT.fresher;
+    return { ...D, ...SAMPC, ...X, name: "Your Name", role: X.role || S.role, objective: X.obj || S.obj, extra: S.ex, indian: D.indian, edu: X.edu || SAMPC.edu }; }
+  if (tp && tp.sector) { const S = SECT[tp.sector]; D.role = D.role || S.role; D.objective = D.objective || S.obj; D.skills = D.skills || S.skills; D.extra = D.extra || S.ex;
+    if (!(D.edu || []).some(r => r.some(Boolean))) D.edu = [[tp.sector === "software" ? "B.Tech (CSE)" : tp.sector === "tech" ? "ITI – Electrician" : tp.sector === "health" ? "B.Sc Nursing" : tp.sector === "teaching" ? "B.Ed" : "B.Com", "College, Vijayawada", "2024", "78%"], ["Intermediate", "Junior college", "2021", "85%"]]; }
+  return D; }
+const SAMPC = { phone: "98765 43210", email: "yourname@gmail.com", address: "Krishnalanka, Vijayawada", langs: "Telugu:5, English:4, Hindi:3", hobbies: "Reading, Cricket, Music, Travel", father: "Sri ………", dob: "01-01-2001", gender: "Male", marital: "Single", nationality: "Indian", place: "Vijayawada",
+  refs: "Mr. K. Ramesh | Manager, ABC Pvt Ltd | 98xxxxxx10\nMrs. S. Lakshmi | HOD, XYZ College | 98xxxxxx20", soft: "Communication, Teamwork, Problem solving, Time management",
+  edu: [["B.Com (Computers)", "XYZ Degree College, Vijayawada", "2019 – 2022", "78%"], ["Intermediate (MEC)", "ABC Junior College", "2017 – 2019", "85%"], ["SSC (10th)", "ZP High School", "2017", "9.5 GPA"]] };
+const SAMP = {
+  software: { role: "Software developer", skills: "Java:4, Python:4, JavaScript:4, React:3, SQL:4, Git:3", tools: "VS Code, GitHub, Postman, Figma", linkedin: "linkedin.com/in/yourname", projects: "Online shopping website – React, Firebase, Razorpay\nStudent attendance app – Java, MySQL",
+    certs: "Python programming – online course\nAWS Cloud Practitioner (pursuing)", ach: "2nd prize in college hackathon 2023", edu: [["B.Tech (CSE)", "XYZ Engineering College, Vijayawada", "2020 – 2024", "8.2 CGPA"], ["Intermediate (MPC)", "ABC Junior College", "2018 – 2020", "92%"], ["SSC (10th)", "ZP High School", "2018", "10 GPA"]],
+    exp: [["Software developer intern", "ABC Technologies, Hyderabad", "Jan 2024 – Jun 2024", "Built web pages using React and Firebase\nFixed bugs and wrote unit tests\nWorked in an Agile team with daily stand-ups"], ["Web developer (freelance)", "Local businesses", "2023", "Made websites for 3 local shops"]] },
+  marketing: { role: "Sales & marketing executive", skills: "Field sales:5, Lead generation:4, Negotiation:4, Social media marketing:4, MS Excel:3", tools: "Canva, Google Ads, Meta Ads, MS Excel, WhatsApp Business", ach: "Achieved 120% of monthly target for 6 months\nBest sales executive award – 2023",
+    certs: "Digital marketing – online certificate", exp: [["Sales executive", "ABC Distributors, Vijayawada", "2022 – Present", "Handled 150+ retail customers in the city\nIncreased area sales by 25% in one year"], ["Marketing intern", "XYZ Mobiles", "2021 – 2022", "Ran Instagram and WhatsApp campaigns"]] },
+  accounts: { role: "Accountant", skills: "Tally Prime:5, GST returns:4, TDS:3, MS Excel:4, Bank reconciliation:4", tools: "Tally Prime, Busy, Zoho Books, MS Excel", certs: "Tally Prime with GST – certificate\nAdvanced Excel – certificate", ach: "Filed GST returns for 40+ clients on time",
+    exp: [["Junior accountant", "ABC & Co, Chartered Accountants", "2022 – Present", "Daily accounts, billing and bank reconciliation\nMonthly GST and TDS returns"], ["Accounts intern", "XYZ Traders", "2021 – 2022", "Voucher entry and stock records in Tally"]] },
+  teaching: { role: "Teacher", skills: "Lesson planning:5, Classroom management:4, Spoken English:4, Smart-class tools:3", tools: "PowerPoint, Google Classroom, Zoom, Canva", certs: "B.Ed – Andhra University\nAP TET qualified", ach: "100% pass result in class 10 (2023)",
+    edu: [["B.Ed", "XYZ College of Education", "2021 – 2023", "80%"], ["B.Sc (MPC)", "ABC Degree College", "2018 – 2021", "76%"], ["Intermediate (MPC)", "ABC Junior College", "2016 – 2018", "88%"]],
+    exp: [["Mathematics teacher", "Sri Sai High School, Vijayawada", "2023 – Present", "Teaching classes 6 to 10 (State & CBSE)\nConducting weekly tests and parent meetings"]] },
+  health: { role: "Staff nurse", skills: "Patient care:5, Vital signs:5, IV & injections:4, First aid:5, Hospital records:3", tools: "Hospital software, MS Office", certs: "BLS & ACLS – certified", ach: "Best nurse of the month – 2024",
+    edu: [["B.Sc Nursing", "XYZ College of Nursing", "2019 – 2023", "79%"], ["Intermediate (BiPC)", "ABC Junior College", "2017 – 2019", "90%"]],
+    exp: [["Staff nurse", "ABC Multi-speciality Hospital, Vijayawada", "2023 – Present", "Care of 10–12 patients per shift in general ward\nMedicines, IV and wound dressing as per doctor orders"]] },
+  tech: { role: "Electrician", skills: "House wiring:5, Industrial wiring:4, Motor rewinding:4, Panel boards:3, Fault finding:4", tools: "Multimeter, Megger, Clamp meter, Drilling machine", certs: "ITI Electrician – NCVT\nApprenticeship – APSPDCL",
+    edu: [["ITI – Electrician", "Govt ITI, Vijayawada", "2019 – 2021", "82%"], ["SSC (10th)", "ZP High School", "2019", "8.7 GPA"]],
+    exp: [["Electrician", "ABC Electricals, Vijayawada", "2021 – Present", "House and shop wiring, DB and panel work\nMotor repair and rewinding"]] },
+  fresher: { role: "Fresher", skills: "MS Office:4, Typing:4, Internet:4, Communication:4", tools: "MS Word, MS Excel, PowerPoint, Gmail", certs: "Basic computer course (DCA)", ach: "College cricket team member", exp: [] },
+  office: { role: "Office assistant", skills: "MS Office:4, Typing (English & Telugu):5, Data entry:4, Filing:4", tools: "MS Word, MS Excel, e-Office, Gmail", certs: "Typing – Lower & Higher (English)\nDCA computer course",
+    exp: [["Office assistant", "ABC Pvt Ltd, Vijayawada", "2022 – Present", "Typing letters, data entry and maintaining files\nHandling visitors and phone calls"]] },
+  retail: { role: "Delivery executive", skills: "Customer service:5, Two-wheeler driving:5, Billing:3, Local area knowledge:5, Cash handling:4", tools: "Google Maps, UPI apps, Delivery apps", ach: "Zero-complaint rating for 12 months",
+    exp: [["Delivery executive", "ABC Logistics, Vijayawada", "2022 – Present", "25–30 deliveries per day on time\nCash and UPI collection"]] } };
+function applySector(c, tp) { const S = SECT[tp.sector]; if (!S) return; const D = c.data, defs = Object.values(SECT);
+  if (!D.role || defs.some(x => x.role === D.role)) D.role = S.role;
+  if (!D.objective || defs.some(x => x.obj === D.objective) || Object.values(OBJ).includes(D.objective)) D.objective = S.obj;
+  if (!D.skills || D.skills === blank("resume").skills || defs.some(x => x.skills === D.skills)) D.skills = S.skills;
+  if (!D.extra || defs.some(x => x.ex === D.extra)) D.extra = S.ex; }
+function fit(box, sheet, w) { const s = w / 794; sheet.style.transform = `scale(${s})`; box.style.width = w + "px"; box.style.height = 1123 * s + "px"; }
+function preview() {
+  const c = cur(), tp = tplOf(c.tpl);
+  $("sheet").innerHTML = render(doc, tp, sample(), { photo: c.photo, usePhoto: c.usePhoto });
+  const w = Math.min($("paper").parentElement.clientWidth - 20, 700); fit($("paper"), $("sheet"), w);
+  $("wm").hidden = !!c.paid;
+  const more = allPages().slice(1), mw = Math.min(w, 340);
+  $("more").innerHTML = more.map(h => `<div class="paper" style="margin-top:12px"><div class="sc">${h}</div>${c.paid ? "" : '<div class="wm">NETZONE<br>PREVIEW</div>'}</div>`).join("");
+  $("more").querySelectorAll(".paper").forEach(b => fit(b, b.querySelector(".sc"), mw));
+  $("dlBtn").textContent = c.paid ? t("dlAgain") : t("dl", PRICE / 100);
+  $("barTxt").textContent = c.paid ? t("paid") : `${t("tpl")} #${tp.no}`;
+  $("prBtn").hidden = !c.paid; $("prBtn").textContent = t("pr");
+}
+function drawGallery() {
+  const c = cur();
+  const te = lang === "te", F = doc === "marriage" ? [["", t("all")]] : [["", t("all")], ["p", "📷 " + t("wp")], ["n", t("np")]];
+  if (doc === "resume") F.push(["in", te ? "🇮🇳 ఇండియన్ స్టైల్" : "🇮🇳 Indian style"], ["intl", te ? "🌍 ఫారిన్ స్టైల్" : "🌍 International"], ["pro", te ? "💼 ప్రొఫెషనల్" : "💼 Professional"], ["normal", te ? "🙂 సాధారణ" : "🙂 Normal"], ...Object.keys(SECT).map(k => ["s:" + k, SECT[k].n]));
+  if (!F.some(x => x[0] === filter)) filter = "";
+  $("fil").innerHTML = F.map(([k, l]) => `<button class="chip${k === filter ? " on" : ""}" data-f="${k}">${l}</button>`).join("");
+  $("fil").querySelectorAll("[data-f]").forEach(b => b.onclick = () => { filter = b.dataset.f; drawGallery(); });
+  const list = tplList().filter(x => !filter || (filter === "p" ? x.ly.photo : filter === "n" ? !x.ly.photo : filter.startsWith("s:") ? x.sector === filter.slice(2) : filter === "in" || filter === "intl" ? x.style === filter : x.group === filter));
+  $("gal").innerHTML = list.map(x => `<div class="th${x.id === c.tpl ? " on" : ""}" data-t="${x.id}"><div class="sc">${render(doc, x, sample(x), { photo: c.photo || PH, usePhoto: true })}</div><div class="lb"><span>#${x.no} ${x.sector ? SECT[x.sector].n.split(" ")[0] + " " : ""}${x.ly.n}</span><span>${x.ly.photo ? "📷" : ""}</span></div></div>`).join("");
+  $("gal").querySelectorAll(".th").forEach(el => { const w = el.clientWidth; el.querySelector(".sc").style.transform = `scale(${w / 794})`; el.style.height = 1123 * w / 794 + "px";
+    el.onclick = () => { c.tpl = el.dataset.t; if (doc === "resume") { applySector(c, tplOf(c.tpl)); drawEditor(); } save(); drawGallery(); preview(); $("paper").scrollIntoView({ behavior: "smooth", block: "start" }); }; });
+}
+const PH = "data:image/svg+xml;charset=utf-8," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="120" height="150"><rect width="120" height="150" fill="#d9d2e9"/><circle cx="60" cy="58" r="26" fill="#a99bc9"/><rect x="22" y="94" width="76" height="50" rx="30" fill="#a99bc9"/></svg>');
+
+/* ---------- PDF (page → picture → one-page A4 PDF), no outside library ---------- */
+function pageToJpeg(html) {
+  return new Promise((ok, bad) => {
+    const S = 2, svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${794 * S}" height="${1123 * S}"><foreignObject x="0" y="0" width="${794 * S}" height="${1123 * S}"><div xmlns="http://www.w3.org/1999/xhtml" style="width:794px;height:1123px;transform:scale(${S});transform-origin:0 0">${html}</div></foreignObject></svg>`;
+    const img = new Image();
+    img.onload = () => { try { const cv = document.createElement("canvas"); cv.width = 794 * S; cv.height = 1123 * S; const g = cv.getContext("2d"); g.fillStyle = "#fff"; g.fillRect(0, 0, cv.width, cv.height); g.drawImage(img, 0, 0);
+      cv.toBlob(b => b ? b.arrayBuffer().then(a => ok({ bytes: new Uint8Array(a), w: cv.width, h: cv.height })) : bad(Error("blob")), "image/jpeg", 0.92); } catch (e) { bad(e); } };
+    img.onerror = () => bad(Error("render"));
+    img.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+  });
+}
+function jpegToPdf(js) {
+  if (!Array.isArray(js)) js = [js];
+  const enc = s => new TextEncoder().encode(s), parts = [], offs = []; let len = 0;
+  const push = b => { parts.push(b); len += b.length; };
+  push(enc("%PDF-1.4\n%\xE2\xE3\xCF\xD3\n"));
+  const obj = (n, head, stream) => { offs[n] = len; push(enc(`${n} 0 obj\n${head}\n`)); if (stream) { push(enc("stream\n")); push(stream); push(enc("\nendstream\n")); } push(enc("endobj\n")); };
+  const content = enc("q 595.28 0 0 841.89 0 0 cm /Im0 Do Q"), N = js.length, total = 2 + N * 3;
+  obj(1, "<< /Type /Catalog /Pages 2 0 R >>");
+  obj(2, `<< /Type /Pages /Kids [${js.map((_, k) => `${3 + k * 3} 0 R`).join(" ")}] /Count ${N} >>`);
+  js.forEach((j, k) => { const b = 3 + k * 3;
+    obj(b, `<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /XObject << /Im0 ${b + 1} 0 R >> >> /Contents ${b + 2} 0 R >>`);
+    obj(b + 1, `<< /Type /XObject /Subtype /Image /Width ${j.w} /Height ${j.h} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${j.bytes.length} >>`, j.bytes);
+    obj(b + 2, `<< /Length ${content.length} >>`, content); });
+  const x = len; let xref = `xref\n0 ${total + 1}\n0000000000 65535 f \n`; for (let i = 1; i <= total; i++) xref += String(offs[i]).padStart(10, "0") + " 00000 n \n";
+  push(enc(xref + `trailer\n<< /Size ${total + 1} /Root 1 0 R >>\nstartxref\n${x}\n%%EOF`));
+  const out = new Uint8Array(len); let p = 0; for (const b of parts) { out.set(b, p); p += b.length; } return new Blob([out], { type: "application/pdf" });
+}
+let lastPdf = null;
+async function makePdf() {
+  const js = []; for (const h of allPages()) js.push(await pageToJpeg(h)); return jpegToPdf(js);
+}
+function fileName() { const n = (cur().data.name || "netzone").replace(/[^\w ]+/g, "").trim().replace(/\s+/g, "_") || "netzone"; return `${n}_${doc}.pdf`; }
+async function download() {
+  $("barTxt").textContent = t("making");
+  try {
+    lastPdf = await makePdf();
+    const a = document.createElement("a"), u = URL.createObjectURL(lastPdf); a.href = u; a.download = fileName(); document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 60000);
+    $("barTxt").textContent = t("done"); showMsg(t("done") + "<br>" + t("prNote"));
+  } catch (e) { console.error(e); showMsg(t("fail")); printFallback(); }
+}
+function printFallback() { const w = window.open("", "_blank"); if (!w) return; w.document.write(`<!DOCTYPE html><html><head><meta charset="utf-8"><title>${esc(fileName())}</title><style>@page{size:A4;margin:0}body{margin:0}</style></head><body>${allPages().join('<div style="page-break-after:always"></div>')}<script>setTimeout(()=>print(),400)<\/script></body></html>`); w.document.close(); }
+async function sendToPrint() {   // hands the PDF to our print page (same way as sharing a file to the app)
+  try { if (!lastPdf) lastPdf = await makePdf();
+    const cache = await caches.open("nz-shared"); await cache.put(new Request("/shared/" + Date.now()), new Response(lastPdf, { headers: { "Content-Type": "application/pdf", "X-File-Name": encodeURIComponent(fileName()) } }));
+    location.href = "/?shared=1";
+  } catch { location.href = "/"; }
+}
+function showMsg(html) { $("dlgIn").innerHTML = `<div style="font-weight:700;line-height:1.5">${html}</div><div style="display:flex;gap:8px;margin-top:14px"><button class="btn" id="mPr" style="flex:1">${t("pr")}</button><button class="btn g" id="mX" style="flex:1;background:#eee;color:#333">OK</button></div>`;
+  $("dlg").hidden = false; $("mX").onclick = () => $("dlg").hidden = true; $("mPr").onclick = sendToPrint; }
+
+/* ---------- payment ---------- */
+function payDialog() {
+  const c = cur(); let me = {}; try { me = JSON.parse(localStorage.getItem("nzCustomer") || "{}"); } catch {}
+  $("dlgIn").innerHTML = `<h3 style="margin:0 0 4px">${t("payT")}</h3><p style="margin:0 0 10px;color:#555">${t("paySub", PRICE / 100)}</p>
+    <label>${t("name")}</label><input id="pn" value="${esc(c.data.name || me.name || "")}"><label>${t("phone")}</label><input id="pp" inputmode="numeric" maxlength="10" value="${esc(c.data.phone || me.phone || "")}">
+    <label>🎁 ${lang === "te" ? "కూపన్ / ఇన్వైట్ కోడ్ (ఉంటే)" : "Coupon / invite code (optional)"}</label><div style="display:flex;gap:6px"><input id="pc" maxlength="16" style="text-transform:uppercase;flex:1" value="${esc((() => { try { return localStorage.getItem("nzRef") || ""; } catch { return ""; } })())}"><button class="btn g" id="pcg" type="button" style="background:#eee;color:#333;width:auto;padding:0 14px">${lang === "te" ? "వాడండి" : "Apply"}</button></div><div id="pcm" style="font-size:13px;margin-top:4px"></div>
+    <div class="err" id="pe" style="color:#c00"></div><div style="display:flex;gap:8px;margin-top:8px"><button class="btn" id="pgo" style="flex:1">${t("pay", PRICE / 100)}</button><button class="btn g" id="px" style="background:#eee;color:#333">${t("cancel")}</button></div>`;
+  $("dlg").hidden = false; $("px").onclick = () => $("dlg").hidden = true;
+  let cp = null;
+  const checkCp = async () => { const code = $("pc").value.trim(), phone = $("pp").value.replace(/\D/g, "").slice(-10); cp = null; $("pgo").textContent = t("pay", PRICE / 100);
+    if (!code) { $("pcm").textContent = ""; return; } if (!/^[6-9]\d{9}$/.test(phone)) { $("pcm").innerHTML = `<span style="color:#c00">${t("phone")}?</span>`; return; }
+    try { const r = await (await fetch(`${API}/shop`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ action: "couponCheck", code, phone, scope: "doc" }) })).json();
+      if (r.ok) { cp = r; $("pcm").innerHTML = `<span style="color:#1aa260;font-weight:700">✓ ${esc(r.code)} – −₹${r.off / 100}</span>`; $("pgo").textContent = t("pay", (PRICE - r.off) / 100); } else $("pcm").innerHTML = `<span style="color:#c00">${esc(r.error)}</span>`;
+    } catch { $("pcm").innerHTML = `<span style="color:#c00">Network problem</span>`; } };
+  $("pcg").onclick = checkCp; if ($("pc").value && $("pp").value) checkCp();
+  $("pgo").onclick = async () => {
+    const name = $("pn").value.trim(), phone = $("pp").value.replace(/\D/g, "").slice(-10);
+    if (name.length < 2) return $("pe").textContent = t("name") + "?"; if (!/^[6-9]\d{9}$/.test(phone)) return $("pe").textContent = t("phone") + "?";
+    $("pgo").disabled = true;
+    try {
+      const post = b => fetch(`${API}/shop`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(b) }).then(async r => { const j = await r.json().catch(() => ({})); if (!r.ok) throw Error(j.error || "Error"); return j; });
+      const lead = await post({ action: "docPay", kind: doc, tpl: tplOf(c.tpl).id, name, phone, coupon: cp ? cp.code : undefined });
+      try { localStorage.setItem("nzCustomer", JSON.stringify({ ...me, name, phone })); } catch {}
+      if (lead.free) { c.paid = { free: true, at: Date.now() }; save(); $("dlg").hidden = true; preview(); return download(); }
+      const o = await post({ action: "pay", id: lead.id, phone });
+      if (!window.Razorpay) await new Promise((ok, bad) => { const sc = document.createElement("script"); sc.src = "https://checkout.razorpay.com/v1/checkout.js"; sc.onload = ok; sc.onerror = () => bad(Error("Payment page did not load – check internet")); document.head.appendChild(sc); });
+      new Razorpay({ key: o.key_id, order_id: o.order_id, amount: o.amount, currency: "INR", name: "NETZONE", description: o.label, prefill: { name, contact: phone }, theme: { color: "#3b1470" },
+        handler: async r => { try { await post({ action: "payVerify", id: lead.id, ...r }); c.paid = { lead: lead.id, at: Date.now() }; try { localStorage.removeItem("nzRef"); } catch {} save(); $("dlg").hidden = true; preview(); download(); } catch (e) { $("pe").textContent = e.message; $("pgo").disabled = false; } },
+        modal: { ondismiss: () => { $("pgo").disabled = false; } } }).open();
+    } catch (e) { $("pe").textContent = e.message; $("pgo").disabled = false; }
+  };
+}
+
+/* ---------- wiring ---------- */
+function drawAll() {
+  document.querySelectorAll(".tab").forEach(b => { b.classList.toggle("on", b.dataset.d === doc); b.textContent = t(b.dataset.d); });
+  $("ttl").textContent = t(doc); document.title = t(doc).replace(/^\S+ /, "") + " · NETZONE";
+  $("price").innerHTML = t("price", PRICE / 100);
+  drawGallery(); drawEditor(); preview();
+}
+document.querySelectorAll(".tab").forEach(b => b.onclick = () => { doc = b.dataset.d; st.doc = doc; save(); history.replaceState(null, "", { resume: "/resume-maker", marriage: "/marriage-bio-data" }[doc]); drawAll(); });
+$("lang").value = lang; $("lang").onchange = () => { lang = $("lang").value; try { localStorage.setItem("nzLang", lang); } catch {} drawAll(); };
+$("dlBtn").onclick = () => cur().paid ? download() : payDialog();
+$("prBtn").onclick = sendToPrint;
+window.addEventListener("resize", () => { clearTimeout(window.__rz); window.__rz = setTimeout(() => { drawGallery(); preview(); }, 200); });
+drawAll();
+fetch(`${API}/shop`).then(r => r.json()).then(j => { if (typeof j.docPrice === "number") { PRICE = j.docPrice; drawAll(); } }).catch(() => {});
+window.__nz = { render, TPLS, TPLS_M, makePdf, sample: tp => sample(tp) };
+})();
+</script>
+<script src="/nz-bot.js" defer></script>
+</body>
+</html>

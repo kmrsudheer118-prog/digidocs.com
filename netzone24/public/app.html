@@ -1,0 +1,35 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Download NETZONE Print app</title><meta name="theme-color" content="#4a12a0"><link rel="icon" href="/icon-192.png">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100vh;font-family:system-ui,"Segoe UI","Nirmala UI",Gautami,Roboto,sans-serif;color:#fff;background:linear-gradient(160deg,#5b13b8,#3a0a7a 55%,#22054d);display:flex;justify-content:center;padding:28px 18px}
+.w{max-width:440px;width:100%;text-align:center}
+.ic{width:96px;height:96px;border-radius:24px;margin:8px auto 14px;display:block;box-shadow:0 10px 30px #0006}
+h1{font-size:26px}h1 span{color:#ffd23f}
+p.s{color:#e2d4ff;margin-top:6px}
+.btn{display:block;margin-top:22px;background:#ffd23f;color:#2a0d52;font-weight:800;font-size:19px;padding:17px;border-radius:16px;text-decoration:none;box-shadow:0 8px 22px #ffd23f40}
+.btn.g{background:rgba(255,255,255,.12);color:#fff;box-shadow:none;font-size:16px;margin-top:12px}
+ol{text-align:left;margin-top:22px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);border-radius:16px;padding:16px 16px 16px 36px;line-height:1.55}
+ol li{margin:6px 0}ol b{color:#ffd23f}small{display:block;color:#cdb9f2;font-size:13px}
+#msg{margin-top:14px;color:#ffd23f;min-height:20px}
+</style></head><body><div class="w">
+<img class="ic" src="/icon-192.png" alt="NZ">
+<h1>NETZONE <span>Print</span> app</h1>
+<p class="s">Print from your phone · మీ ఫోన్ నుంచే ప్రింట్</p>
+<a class="btn" id="dl" href="/netzone-print.apk" download>⬇ Download app (Android)</a>
+<a class="btn g" href="/">🌐 Open in browser instead · వెబ్‌సైట్‌లో ఓపెన్ చేయండి</a>
+<div id="msg"></div>
+<ol>
+<li><b>Download</b> నొక్కండి. Chrome "file might be harmful" అంటే <b>Download anyway</b><small>Normal warning for apps outside Play Store</small></li>
+<li>Download అయిన <b>netzone-print.apk</b> ఓపెన్ చేయండి → <b>Install</b><small>If asked: Settings → allow "Install unknown apps" for Chrome → back → Install</small></li>
+<li><b>NZ</b> app ఓపెన్ చేయండి. WhatsApp లో file → Share → <b>NETZONE Print</b> ✓</li>
+</ol>
+</div>
+<script>
+const android=/Android/i.test(navigator.userAgent), msg=document.getElementById("msg");
+fetch("/netzone-print.apk",{method:"HEAD",cache:"no-store"}).then(r=>{
+  if(!r.ok) throw 0;
+  if(android){ msg.textContent="Download starting… · డౌన్‌లోడ్ అవుతోంది…"; setTimeout(()=>{ location.href="/netzone-print.apk"; },900); }
+  else msg.textContent="Android phones only. iPhone / PC: use the website.";
+}).catch(()=>{ document.getElementById("dl").style.display="none"; msg.textContent="App coming soon – please use the website for now."; setTimeout(()=>location.replace("/"),2500); });
+</script></body></html>

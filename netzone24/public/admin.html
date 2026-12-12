@@ -1,0 +1,1381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#111111">
+<link rel="icon" href="/admin-192.png"><link rel="manifest" href="/admin-manifest.json"><link rel="apple-touch-icon" href="/admin-touch.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="NZ Admin">
+<title>Admin · NETZONE</title>
+<style>
+:root{--ink:#1d1530;--muted:#6b6380;--line:#e4dcf0;--bg:#2f0f5c;--brand:#ffd23f;--ok:#12a150;--bad:#d92d20;--blue:#2563eb}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,"Nirmala UI","Noto Sans Telugu",Arial,sans-serif}
+button{font:inherit;cursor:pointer;border:0;border-radius:10px;padding:9px 12px;background:#eef0f3;font-weight:700}
+button.p{background:var(--brand)}button.g{background:#0f7a3d;color:#fff}button.r{background:#fde2df;color:var(--bad)}button.b{background:#dbe7ff;color:#1e40af}
+button:disabled{opacity:.4}
+input,select,textarea{font:inherit;padding:9px;border:2px solid var(--line);border-radius:10px;background:#fff;width:100%}
+.top{position:sticky;top:0;z-index:10;background:#111;color:#fff;display:flex;align-items:center;gap:10px;padding:10px 14px;flex-wrap:wrap}
+.top b{font-size:17px}.top b i{color:var(--brand);font-style:normal}
+.tabs{display:flex;gap:6px;margin-left:auto;flex-wrap:wrap}.tabs button{background:#222;color:#ccc}.tabs button.on{background:var(--brand);color:#111}
+#pChip{font-size:12px;font-weight:700;padding:5px 10px;border-radius:99px;background:#222}
+main{max-width:1200px;margin:0 auto;padding:14px}
+.card{background:#fff;border-radius:14px;padding:14px;box-shadow:0 1px 2px #0000000d,0 6px 24px #0000000a;margin-bottom:12px}
+.bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+.bar .f{display:flex;gap:6px;flex-wrap:wrap}.bar .f button.on{background:var(--ink);color:#fff}
+.bar input{max-width:240px}
+#orders,.lgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:12px}
+.upiw{background:#fff4cc;border:2px solid #f0a400;border-radius:12px;padding:10px;margin:8px 0;animation:upiP 1.2s infinite alternate}@keyframes upiP{to{background:#ffe08a}}
+.rnum{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;background:#eef6ff;border:1px solid #b9d6ff;border-radius:12px;padding:8px 10px;margin:8px 0}.rnum span{font-size:13px;color:#335;width:100%}.rnum b{font-size:24px;letter-spacing:1px;font-variant-numeric:tabular-nums}
+.cp{padding:4px 10px;border-radius:99px;font-size:12px}.cp.big{padding:8px 14px;font-size:14px;background:#1f6feb;color:#fff;border:0;margin-left:auto}
+.o{background:#fff;border-radius:14px;padding:12px;box-shadow:0 1px 2px #0000000d,0 6px 20px #00000008;border-left:6px solid #ccc}
+.o.paid,.o.printing{border-color:var(--brand)}.o.printed{border-color:#7c3aed}.o.ready,.o.shipped{border-color:var(--blue)}.o.completed{border-color:var(--ok)}.o.cancelled{border-color:var(--bad);opacity:.7}
+.o.new{animation:fl 1s 4}@keyframes fl{50%{background:#fff4cc}}
+.oh{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.oh b{font-size:16px}.badge{font-size:11px;font-weight:800;padding:3px 8px;border-radius:99px;background:#eef0f3;white-space:nowrap}
+.mut{color:var(--muted);font-size:12px}.lines{margin:8px 0;padding:8px;background:#f8f9fb;border-radius:10px}
+.lines div{display:flex;justify-content:space-between}.tot{font-weight:900;font-size:16px}
+.tasks span{display:inline-block;background:#fff4cc;border-radius:6px;padding:2px 6px;margin:2px 3px 0 0;font-size:12px;font-weight:700}
+.del{margin:6px 0;font-size:13px}.afbar{position:sticky;top:0;z-index:40;background:#b42318;color:#fff;border-radius:12px;padding:10px 14px;margin:0 0 12px;font-weight:800;box-shadow:0 6px 18px #b4231855;animation:afp 1.6s infinite}.afbar a{color:#fff}.afbar button{background:#fff;color:#b42318;font-size:12px;padding:6px 10px;margin-left:6px}@keyframes afp{50%{box-shadow:0 0 0 6px #b4231833}}.afrun{background:#fde7e5;color:#8a1a10;border-radius:10px;padding:8px 10px;margin:6px 0;font-weight:800}.otpbox{background:#0f7a3d;color:#fff;border-radius:12px;padding:10px 12px;margin:6px 0;font-size:16px}.otpbox b{font-size:28px;letter-spacing:4px;margin:0 8px}.otpw{background:#fff3c4;color:#5a4300;border-radius:10px;padding:8px 10px;margin:6px 0;font-weight:700}
+.callbtn{display:inline-flex;align-items:center;gap:6px;background:#0f7a3d;color:#fff!important;font-size:17px;font-weight:800;padding:9px 14px;border-radius:12px;text-decoration:none;letter-spacing:.5px}.callbtn small{font-weight:600;font-size:12px;opacity:.85}.acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.acts button,.acts a{font-size:12.5px;padding:8px 10px}
+.acts a{border-radius:10px;background:#e7f8ee;color:#0f7a3d;font-weight:700;text-decoration:none}
+.grid2{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+.fl label{display:block;font-weight:700;font-size:12.5px;margin-bottom:4px}
+h3{margin:4px 0 10px}.slab{display:grid;grid-template-columns:1fr 1fr 40px;gap:8px;margin-bottom:6px}
+.stat{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px}
+.stat div{background:#f8f9fb;border-radius:12px;padding:12px}.stat b{display:block;font-size:22px}
+table{width:100%;border-collapse:collapse}td,th{padding:7px 4px;border-bottom:1px solid var(--line);text-align:left}td:last-child,th:last-child{text-align:right}
+#login{max-width:360px;margin:12vh auto}
+.perr{background:#fde2df;color:#b42318;border-radius:8px;padding:6px 8px;font-size:12.5px;font-weight:700;margin-top:6px}.ptime{color:#7c3aed;font-weight:700;font-size:12.5px}
+#apBtn.on{background:#0f7a3d;color:#fff}#apBtn.off{background:#b42318;color:#fff}
+#cTable tr.c{cursor:pointer}#cTable tr.c:hover{background:#fafbfc}#cTable td{vertical-align:top}.sub td{background:#f8f9fb;font-size:12.5px}.err{color:var(--bad);font-weight:600;margin-top:8px}.okm{color:var(--ok);font-weight:700;margin-left:8px}
+.empty{color:var(--muted);text-align:center;padding:30px}
+html,body{background:#2f0f5c}body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(180deg,#4b1a85 0%,#3a1470 40%,#2a0b52 100%);transform:translateZ(0)}body{background:transparent;min-height:100vh}
+.top{background:rgba(59,20,112,.95)!important}.top b i{color:#ffd85e}
+.tabs button{background:rgba(255,255,255,.12)!important;color:#e6d9ff!important}.tabs button.on{background:#ffd23f!important;color:#2a0d52!important}
+.bar,.bar .mut{color:#e6d9ff}.bar .f button{background:rgba(255,255,255,.14);color:#fff}.bar .f button.on{background:#fff;color:#4b1a85}
+#sound{background:rgba(255,255,255,.14);color:#fff}.empty{color:#dccbff}
+#login h3{color:#1d1530}
+
+/* ===== v13 admin: icon navigation ===== */
+.top{flex-wrap:wrap}
+.tabs{width:100%;margin-left:0!important;display:grid!important;grid-template-columns:repeat(auto-fill,minmax(78px,1fr));gap:6px!important;flex-wrap:nowrap}
+.tabs button{position:relative;display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 4px!important;border-radius:14px!important;font-size:11.5px}
+.tabs button i{font-style:normal;font-size:24px;line-height:1.1}
+.tabs button em{position:absolute;top:2px;right:6px;font-style:normal;background:#ff3b30;color:#fff;font-size:11px;font-weight:900;border-radius:99px;padding:1px 6px;min-width:18px;text-align:center;box-shadow:0 0 0 2px #3b1470}
+@media(min-width:900px){.tabs{grid-template-columns:repeat(9,1fr)}}
+
+/* ===== v14 admin: big tile home ===== */
+.navbar[hidden]{display:none!important}
+.navbar{display:flex;align-items:center;gap:12px;max-width:1100px;margin:0 auto;padding:10px 14px 0}
+.navbar button{font-size:15px;padding:10px 16px;border-radius:14px;background:#ffd23f!important;color:#2a0d52!important;font-weight:800}
+.navbar b{font-size:19px;color:#fff}
+#t-home{max-width:1100px;margin:0 auto}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(clamp(104px,17vw,190px),1fr));gap:14px;padding:6px 2px 30px}
+.tile{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;aspect-ratio:1/1;border:1px solid rgba(255,255,255,.18);border-radius:22px;
+  background:linear-gradient(160deg,rgba(255,255,255,.16),rgba(255,255,255,.06));color:#fff!important;text-decoration:none;cursor:pointer;padding:10px 6px;text-align:center;box-shadow:0 8px 22px #0000003a;transition:transform .12s}
+.tile:hover{transform:translateY(-3px);border-color:#ffd23f}
+.tile:active{transform:scale(.97)}
+.tile i{font-style:normal;font-size:clamp(34px,6vw,54px);line-height:1;width:1.5em;height:1.5em;display:grid;place-items:center;border-radius:20px;background:rgba(255,255,255,.12)}
+.tile i img{width:.95em;height:.95em}
+.tile b{font-size:clamp(13px,1.6vw,17px);font-weight:800}
+.tile small{font-size:clamp(10px,1.1vw,12.5px);color:#d9c9f5;line-height:1.25}
+.tile em{position:absolute;top:8px;right:10px;font-style:normal;background:#ff3b30;color:#fff;font-size:13px;font-weight:900;border-radius:99px;padding:2px 8px;min-width:24px;box-shadow:0 0 0 3px #3b1470}
+#tAuto.on i{background:#16a34a}#tAuto.off i{background:#b91c1c}
+@media(max-width:380px){.tile small{display:none}}
+
+/* ===== v15 admin: small icon menu on the side, work area beside it, bigger & easier ===== */
+#app{font-size:16px}
+.shell{display:grid;grid-template-columns:76px minmax(0,1fr);align-items:start;min-height:calc(100vh - 60px)}
+#side{position:sticky;top:var(--topH,58px);height:calc(100vh - var(--topH,58px));overflow-y:auto;display:flex;flex-direction:column;gap:4px;padding:8px 6px 20px;
+  background:rgba(20,4,45,.55);border-right:1px solid rgba(255,255,255,.12);scrollbar-width:thin}
+#side button,#side a{position:relative;display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 2px!important;border-radius:12px!important;border:0;
+  background:transparent!important;color:#e6d9ff!important;font:inherit;font-size:10.5px!important;font-weight:700;text-decoration:none;cursor:pointer;min-height:0!important}
+#side i{font-style:normal;font-size:22px;line-height:1}#side i img{width:22px;height:22px}
+#side button:hover,#side a:hover{background:rgba(255,255,255,.1)!important}
+#side button.on{background:#ffd23f!important;color:#2a0d52!important}
+#side em{position:absolute;top:2px;right:4px;font-style:normal;background:#ff3b30;color:#fff;font-size:10.5px;font-weight:900;border-radius:99px;padding:1px 5px;min-width:18px;text-align:center}
+#side hr{border:0;border-top:1px solid rgba(255,255,255,.15);margin:6px 4px;width:calc(100% - 8px)}
+#tAuto.apon span{color:#7dffa8}#tAuto.apoff span{color:#ff8a80}
+.shell main{max-width:1180px;width:100%;margin:0;padding:12px 12px 90px}
+#secHead{margin:4px 0 12px;font-size:21px;color:#fff}
+.shell .card{padding:16px!important;font-size:15.5px}
+.shell .card h3{font-size:18px}
+.shell button{font-size:15px;padding:10px 14px;min-height:42px}
+.shell input,.shell select,.shell textarea{font-size:16px!important;padding:11px!important}
+.shell table{font-size:15px}.shell td,.shell th{padding:9px 8px}
+.shell .o{font-size:15px}.shell .o .acts button,.shell .o .acts a{font-size:14.5px;padding:9px 12px;min-height:40px}
+.shell .bar .f button{font-size:14.5px;padding:9px 13px}
+.shell #orders,.shell .lgrid{grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr))!important}
+.shell .o{min-width:0;overflow-wrap:anywhere}
+.savebar{position:sticky;bottom:0;z-index:3;margin:14px -4px 0;padding:12px;background:rgba(30,8,62,.96);border-top:1px solid rgba(255,255,255,.15);border-radius:14px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.savebar .p{font-size:16px!important;padding:13px 22px!important}
+.savebar span{color:#fff}
+@media(min-width:900px){
+  .shell{grid-template-columns:190px minmax(0,1fr)}
+  #side{padding:12px 10px 24px}
+  #side button,#side a{flex-direction:row;justify-content:flex-start;gap:12px;padding:10px 12px!important;font-size:15px!important}
+  #side i{font-size:21px;width:26px;text-align:center}
+  #side em{position:static;margin-left:auto}
+  .shell main{padding:18px 24px 90px}
+}
+</style>
+</head>
+<body>
+<div id="login" class="card" hidden>
+  <h3>🔐 NETZONE Admin</h3>
+  <button class="p" id="gLogin" style="width:100%;padding:14px;font-size:15px">🔑 Sign in with Google (Gmail)</button>
+  <details style="margin-top:14px"><summary class="mut" style="cursor:pointer">Use password instead</summary>
+    <input id="pw" type="password" placeholder="Admin password" autocomplete="current-password" style="margin-top:8px">
+    <button id="loginBtn" style="width:100%;margin-top:8px">Login with password</button>
+  </details>
+  <div class="err" id="lerr"></div>
+</div>
+
+<div id="app" hidden>
+<div class="top">
+  <b>NETZONE <i>Admin</i></b><span id="pChip">…</span><button id="apBtn" style="padding:6px 12px;border-radius:99px;font-size:12px">🖨 Auto print …</button><span class="mut" id="who" style="color:#aaa"></span>
+  <button id="instBtn" hidden style="padding:6px 12px;border-radius:99px;font-size:12px;background:#ffd23f;color:#2a0d52">⬇ Install app</button>
+
+</div>
+<div class="shell">
+<nav id="side" aria-label="Admin menu">
+  <button data-t="orders" class="on"><i>📋</i><span>Orders</span><em id="oN" hidden></em></button>
+  <button data-t="requests"><i>📥</i><span>Requests</span><em id="rqN" hidden></em></button>
+  <button data-t="apps"><i>📝</i><span>Applications</span><em id="apN" hidden></em></button>
+  <button data-t="notices"><i>📢</i><span>Notices</span><em id="ntN" hidden></em></button>
+  <button data-t="phones"><i>♻️</i><span>Phones</span><em id="phN" hidden></em></button>
+  <button data-t="products"><i>🛍</i><span>Products</span></button>
+  <button data-t="sims"><i><img src="/ic/sim.svg" alt=""></i><span>SIM</span></button>
+  <button data-t="rings"><i>🎵</i><span>Ringtones</span></button>
+  <button data-t="services"><i>🏪</i><span>Services</span></button>
+  <button data-t="notify"><i>🔔</i><span>Alerts</span></button>
+  <button data-t="prices"><i>💰</i><span>Prices</span></button>
+  <button data-t="customers"><i>👥</i><span>Customers</span></button>
+  <button data-t="sales"><i>📈</i><span>Sales</span></button>
+  <button data-t="backup"><i>💾</i><span>Backup</span></button>
+  <hr>
+  <button id="tAuto"><i>🖨</i><span id="tAutoS">Auto</span></button>
+  <a href="/" target="_blank" rel="noopener"><i>🌐</i><span>Website</span></a>
+  <button id="tInst" hidden><i>⬇</i><span>Install</span></button>
+  <button id="logout"><i>🚪</i><span>Logout</span><small id="whoT" hidden></small></button>
+</nav>
+<main>
+  <div id="afBar" class="afbar" hidden></div>
+  <h2 id="secHead">📋 Orders</h2>
+  <section id="t-home" hidden></section>
+  <section id="t-orders" hidden>
+    <div class="bar">
+      <div class="f" id="fStatus"><button data-s="todo" class="on">To do</button><button data-s="completed">Completed</button><button data-s="cancelled">Cancelled</button><button data-s="all">All</button></div>
+      <div class="f" id="fDays"><button data-d="1">Today</button><button data-d="7" class="on">7 days</button><button data-d="30">30 days</button></div>
+      <input id="search" placeholder="Search name / mobile / order">
+      <button id="sound">🔔 Sound on</button>
+      <span class="mut" id="todayP"></span><span class="mut" id="upd"></span>
+    </div>
+    <div id="orders"></div>
+  </section>
+
+  <section id="t-customers" hidden>
+    <div class="bar"><div class="f" id="cDays"><button data-d="30" class="on">30 days</button><button data-d="90">90 days</button><button data-d="365">1 year</button></div>
+      <input id="cSearch" placeholder="Search name / mobile / email"><span class="mut" id="cSum"></span></div>
+    <div class="card" style="overflow:auto"><table id="cTable"></table></div>
+  </section>
+  <section id="t-prices" hidden>
+    <div class="card"><h3>B&amp;W print price (₹)</h3>
+      <label style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="slabOn" style="width:auto"> Use page price below (front &amp; back = 2 pages)</label>
+      <div class="grid2" style="margin-top:8px">
+        <div class="fl"><label>First pages (count)</label><input type="number" min="0" step="1" id="slabUpTo"></div>
+        <div class="fl"><label>Price for those first pages ₹</label><input type="number" min="0" step="0.5" id="slabFirst"></div>
+        <div class="fl"><label>Every page after that ₹</label><input type="number" min="0" step="0.5" id="slabExtra"></div>
+        <div class="fl"><label>Example</label><div id="slabEx" style="padding:10px 0;font-weight:600"></div></div>
+      </div></div>
+    <div class="card"><h3>Prices (₹)</h3><div class="grid2" id="rates"></div>
+      <label style="display:flex;gap:8px;align-items:center;margin-top:10px"><input type="checkbox" id="perSide" style="width:auto"> B&amp;W double side = charge per side (not per sheet)</label>
+      <label style="display:flex;gap:8px;align-items:center;margin-top:8px"><input type="checkbox" id="printOn" style="width:auto"> 🖨️ <b>Printing ON</b> – website లో print upload చూపించు (OFF = print పూర్తిగా దాగిపోతుంది, మిగతా services కనిపిస్తాయి)</label>
+      <label style="display:flex;gap:8px;align-items:center;margin-top:8px"><input type="checkbox" id="colorOn" style="width:auto"> 🌈 Colour printing available on website (OFF = shows "Coming soon")</label></div>
+    <div class="card"><h3>Delivery</h3><div class="grid2" id="delv"></div>
+      <h3 style="margin-top:16px">Courier charge by bill amount</h3>
+      <div class="mut" style="margin-bottom:6px">Bill up to ₹ … → courier ₹ … (leave "up to" empty for "above all")</div>
+      <div id="slabs"></div><button id="addSlab">+ Add slab</button>
+      <h3 style="margin-top:16px">Pickup / delivery time slots (one per line)</h3><textarea id="slots" rows="4"></textarea></div>
+    <div class="card"><h3>Shop</h3><div class="grid2">
+      <div class="fl"><label>Shop name</label><input id="sName"></div>
+      <div class="fl"><label>Shop WhatsApp (with 91)</label><input id="sPhone" placeholder="919966868377"></div>
+      <div class="fl"><label>Opens</label><input id="sOpen" type="time"></div>
+      <div class="fl"><label>Closes</label><input id="sClose" type="time"></div>
+      <div class="fl" style="grid-column:1/-1"><label>Address</label><input id="sAddr"></div>
+      <div class="fl" style="grid-column:1/-1"><label>Download My Card link</label><input id="sDmc"></div>
+      <div class="fl" style="grid-column:1/-1"><label>Closed days</label><div id="sDays" style="display:flex;gap:10px;flex-wrap:wrap"></div></div>
+    </div></div>
+    <div class="savebar"><button class="p" id="saveCfg">💾 Save prices &amp; settings</button><span id="cfgMsg"></span></div>
+  </section>
+
+  <section id="t-sales" hidden><div class="card"><h3>Sales (paid orders)</h3><div class="stat" id="stats"></div></div><div class="card"><h3>Last 30 days by day</h3><table id="byDay"></table></div></section>
+
+  <section id="t-services" hidden>
+    <div class="card"><h3>🏪 Services on the website</h3>
+      <p class="mut"><b>ON</b> టిక్ చేసిన services మాత్రమే website లో కనిపిస్తాయి. <b>తయారీలో</b> టిక్ చేస్తే ON ఉన్నా website లో కనిపించదు – రెడీ అయ్యాక తీసేయి. తర్వాత Save.</p>
+      <table id="svTable"></table>
+      <p class="mut" style="margin-top:6px">📱 Recharge, 📡 DTH, 🚌 Bus, 🚆 Train – customer ఎంచుకున్న amount కి ఎప్పుడూ <b>ముందే payment</b> తీసుకుంటాం.</p>
+      <h3 style="margin-top:16px">📝 Online applications – ON · ధర · ముందే payment</h3>
+      <div id="appQuick" style="overflow-x:auto;margin:8px 0"><span class="mut">Loading…</span></div>
+      <h3 style="margin-top:16px">🚚 Delivery options &amp; charges (products)</h3><p class="mut">Customers see the charge on each option and the total before ordering. Courier API (Shiprocket) can be added later.</p><div style="overflow-x:auto"><table id="dvTable"></table></div>
+      <div class="grid2" style="margin-top:12px">
+        <div class="fl"><label>Second-hand phone rules (shown to customers)</label><textarea id="usedRules" rows="5"></textarea></div>
+        <div class="fl"><label>Repair note</label><textarea id="repairNote" rows="5"></textarea></div>
+        <div class="fl"><label>📄 Resume / bio-data / marriage bio-data download price ₹ (0 = free)</label><input id="docPrice" type="number" min="0" max="1000" style="max-width:140px"></div>
+        <div class="fl"><label>Ringtone categories (one per line)</label><textarea id="ringCats" rows="5"></textarea></div>
+      </div>
+      <h3 style="margin-top:16px">💳 How customers pay (recharge, DTH, tickets, repairs…)</h3>
+      <div class="grid2">
+        <div class="fl"><label style="display:flex;gap:6px;align-items:center"><input type="checkbox" id="payUpi" style="width:auto"> <b>📱 UPI / QR direct to my account – 0% fee</b></label>
+          <input id="upiId" placeholder="Shop UPI ID – e.g. netzone@ybl (current account)"><input id="upiName" placeholder="Name shown to customer – e.g. NETZONE" style="margin-top:6px">
+          <div class="mut">Customer pays in PhonePe/GPay and types the UTR number. Your phone rings 🔔 – check the money in your bank / PhonePe Business app, then press <b>✅ Received</b>.</div></div>
+        <div class="fl"><label style="display:flex;gap:6px;align-items:center"><input type="checkbox" id="payRz" style="width:auto"> <b>💳 Razorpay (cards, net banking…)</b></label>
+          <label>Extra charge for Razorpay ₹ (0 = none)</label><input id="rzFee" type="number" min="0" max="50" step="0.5" style="max-width:140px">
+          <div class="mut">Razorpay takes about 2.36%. Add ₹2–3 here so customers choose free UPI.</div></div>
+      </div>
+      <div class="savebar"><button class="p" id="svSave">💾 Save services</button><span id="svMsg"></span></div>
+      <details class="card" id="cpnCard"><summary style="cursor:pointer;font-weight:800;font-size:16px">🎁 Coupons &amp; referral <span id="cpnBadge"></span></summary>
+        <p class="mut">Coupons work on <b>print orders</b> and <b>resume / marriage bio-data downloads</b>. The server checks every code – customers can't change the discount.</p>
+        <h4 style="margin:12px 0 4px">👫 Refer &amp; earn</h4>
+        <p class="mut">After their first paid order, each customer gets an invite code (NZxxxxx) on <b>My requests</b> with a WhatsApp share button. A friend's <b>first</b> order with that code gets the friend discount; then the inviter gets a one-time reward coupon (RWxxxxxx).</p>
+        <label style="display:flex;gap:8px;align-items:center;font-weight:700"><input type="checkbox" id="refOn" style="width:auto"> Referral offer ON</label>
+        <div class="grid2"><div class="fl"><label>Friend discount ₹</label><input type="number" id="refFO" min="1"></div><div class="fl"><label>Friend minimum order ₹</label><input type="number" id="refFM" min="0"></div>
+          <div class="fl"><label>Reward for inviter ₹</label><input type="number" id="refRO" min="1"></div><div class="fl"><label>Reward minimum order ₹</label><input type="number" id="refRM" min="0"></div>
+          <div class="fl"><label>Reward valid (days)</label><input type="number" id="refRD" min="1" max="365"></div><div class="fl"><label>&#160;</label><button class="p" id="refSave">💾 Save referral</button></div></div><div id="refMsg"></div><div id="refStats" class="mut"></div>
+        <h4 style="margin:16px 0 4px">🏷 Coupon codes</h4><div id="cpnList" class="mut">Open this box to load.</div>
+        <div class="card" style="background:#faf7ff;margin-top:8px"><b>➕ New / edit coupon</b> <span class="mut">(same code = edit)</span>
+          <div class="grid2"><div class="fl"><label>Code</label><input id="cCode" maxlength="16" placeholder="FIRST10" style="text-transform:uppercase"></div>
+            <div class="fl"><label>Type</label><select id="cType"><option value="flat">₹ off</option><option value="pct">% off</option></select></div>
+            <div class="fl"><label>Discount (₹ or %)</label><input type="number" id="cVal" min="1"></div><div class="fl"><label>Max discount ₹ (for %; 0 = no limit)</label><input type="number" id="cMax" min="0" value="0"></div>
+            <div class="fl"><label>Minimum order ₹</label><input type="number" id="cMin" min="0" value="0"></div><div class="fl"><label>Total uses (0 = unlimited)</label><input type="number" id="cUses" min="0" value="0"></div>
+            <div class="fl"><label>Uses per mobile number</label><input type="number" id="cPer" min="1" value="1"></div><div class="fl"><label>Expiry date (empty = never)</label><input type="date" id="cExp"></div></div>
+          <label style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="cFirst" style="width:auto"> Only for a customer's first order</label>
+          <label style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="cSPrint" style="width:auto" checked> Print orders</label><label style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="cSDoc" style="width:auto" checked> Resume / bio-data download</label>
+          <label style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="cOn" style="width:auto" checked> ON</label>
+          <div class="fl"><label>Note (only you see it)</label><input id="cNote" maxlength="120" placeholder="Diwali offer / college students"></div>
+          <button class="p" id="cSave">💾 Save coupon</button> <span id="cMsg"></span></div>
+        <h4 style="margin:16px 0 4px">🧾 Recent coupon uses</h4><div id="cpnUses" class="mut"></div></details>
+      <details class="card" id="hqCard"><summary style="cursor:pointer;font-weight:800;font-size:16px">🏢 HQ link – SLG Smart Solutions books <span id="hqBadge"></span></summary>
+        <p class="mut">HQ (మీ అన్ని businesses లెక్కల website) netzone sales ని ఆటోమేటిక్ గా తీసుకోవడానికి ఒక secret key. Amount, తేదీ, order number మాత్రమే వెళ్తాయి – customer documents ఎప్పుడూ వెళ్ళవు.</p>
+        <div class="acts"><button id="hqNew">🔑 Create new key</button><button class="r" id="hqOff">Turn off</button></div>
+        <div id="hqOut" class="mut" style="margin-top:8px"></div>
+      </details>
+      <details class="card" id="botCard"><summary style="cursor:pointer;font-weight:800;font-size:16px">💬 Help bot – website chat (free, no AI cost) <span id="botBadge"></span></summary>
+        <p class="mut">The bot already answers print prices, timings, address, delivery, payment, order status, jobs, applications, resume, photos, PVC, mobiles – using your <b>Prices &amp; Delivery</b> settings. Add your own questions &amp; answers below. Questions it could not answer are listed at the bottom.</p>
+        <label style="display:flex;gap:8px;align-items:center;font-weight:700"><input type="checkbox" id="botOn" style="width:auto"> Show the 💬 chat button on the website</label>
+        <div class="fl"><label>WhatsApp / call number for the bot (empty = shop phone from Prices &amp; Delivery)</label><input id="botWa" placeholder="919966868377"></div>
+        <div class="fl"><label>Extra timing note (e.g. Lunch 1–2 PM · Festival holidays)</label><input id="botTime" maxlength="200"></div>
+        <div class="fl"><label>Greeting – English (empty = default)</label><input id="botGrEn" maxlength="300"></div><div class="fl"><label>Greeting – Telugu (empty = default)</label><input id="botGrTe" maxlength="300"></div>
+        <h4 style="margin:14px 0 4px">Your questions &amp; answers</h4><p class="mut">Keywords: words customers may type, comma separated – English, Telugu and Telugu-in-English (e.g. <i>lamination, laminate, లామినేషన్, lamination entha</i>). Your answers win over the built-in ones.</p>
+        <div id="botFaqs"></div><button id="botAdd">+ Add question</button>
+        <div class="savebar"><button class="p" id="botSave">💾 Save bot</button><span id="botMsg"></span></div>
+        <h4 style="margin:16px 0 4px">❓ Questions the bot could not answer</h4><div id="botQs" class="mut">Open this box to load.</div><button class="r" id="botQClear" style="margin-top:6px">🧹 Clear list</button></details>
+      <details class="card" id="seoCard"><summary style="cursor:pointer;font-weight:800;font-size:16px">🌐 SEO – page titles, descriptions &amp; keywords (Google)</summary>
+        <p class="mut">Each page has good default text. Fill a box only to change it. Title ≈ 60 letters, description ≈ 155 letters, keywords comma separated (e.g. <i>xerox near me, print shop krishnalanka vijayawada</i>).</p>
+        <div id="seoList"></div><div class="savebar"><button class="p" id="seoSave">💾 Save SEO</button><span id="seoMsg"></span></div></details>
+    </div>
+  </section>
+  <section id="t-products" hidden>
+    <div class="card"><h3>🛍 Products (accessories · new mobiles · second-hand mobiles)</h3>
+      <div class="grid2">
+        <div class="fl"><label>Category</label><select id="pCat"><option value="accessories">🎧 Accessories</option><option value="newMobiles">📲 New mobiles</option><option value="usedMobiles">♻️ Second-hand mobiles</option></select></div>
+        <div class="fl"><label>Name</label><input id="pName" placeholder="Type-C fast charger 25W"></div>
+        <div class="fl"><label>Price ₹</label><input id="pPrice" type="number" min="0"></div>
+        <div class="fl"><label>MRP ₹ (optional, shown crossed)</label><input id="pMrp" type="number" min="0"></div>
+        <div class="fl"><label>Details</label><textarea id="pDesc" rows="2" placeholder="Colour, warranty, RAM/storage…"></textarea></div>
+        <div class="fl"><label>Photo</label><input id="pImg" type="file" accept="image/*"><label style="display:flex;gap:6px;align-items:center;margin-top:8px"><input type="checkbox" id="pStock" style="width:auto" checked> In stock</label></div>
+      </div>
+      <button class="p" id="pSave" style="margin-top:10px">➕ Add product</button> <button id="pCancel" hidden>Cancel edit</button><span id="pMsg"></span>
+      <div class="bar" style="margin-top:14px;color:inherit"><div class="f" id="pFilter"><button data-c="" class="on">All</button><button data-c="accessories">Accessories</button><button data-c="newMobiles">New</button><button data-c="usedMobiles">Second-hand</button></div></div>
+      <table id="pTable"></table>
+    </div>
+  </section>
+  <section id="t-sims" hidden>
+    <div class="card"><h3>📶 New SIM – today's numbers</h3>
+      <p class="mut">One number per line: <code>number operator price note</code> · e.g. <code>9876543210 Jio 100 fancy</code> (price & note optional)</p>
+      <textarea id="simLines" rows="4" placeholder="9876543210 Jio&#10;9123456780 Airtel 50"></textarea>
+      <button class="p" id="simAdd" style="margin-top:8px">➕ Add numbers</button> <button id="simClear">🧹 Remove sold numbers</button><span id="simMsg"></span>
+      <table id="simTable" style="margin-top:10px"></table>
+    </div>
+  </section>
+  <section id="t-rings" hidden>
+    <div class="card"><h3>🎵 Ringtones</h3>
+      <p class="mut">Upload only ringtones you made or are free to share (no film songs). MP3, under 4 MB.</p>
+      <div class="grid2">
+        <div class="fl"><label>Category</label><select id="rCat"></select></div>
+        <div class="fl"><label>Name</label><input id="rTitle" placeholder="Om Namah Shivaya flute"></div>
+        <div class="fl"><label>MP3 file</label><input id="rFile" type="file" accept="audio/mpeg,.mp3"></div>
+      </div>
+      <button class="p" id="rAdd" style="margin-top:8px">⬆ Upload ringtone</button><span id="rMsg"></span>
+      <table id="rTable" style="margin-top:10px"></table>
+    </div>
+  </section>
+
+  <section id="t-notify" hidden>
+    <div class="card" id="bcCard"><h3>📣 Send a notification to customers</h3>
+      <p class="mut">Goes free to every customer who tapped <b>Allow notifications</b> on the website / app. Use it for offers, new services, festival timings… (not more than 1–2 a week, or people switch it off).</p>
+      <div class="grid2"><div><div class="fl"><label>Title (max 80)</label><input id="bcT" maxlength="80" placeholder="🎁 ₹10 off your first print!"></div>
+        <div class="fl"><label>Message (max 200)</label><textarea id="bcB" rows="3" maxlength="200" placeholder="Use code FIRST10 at checkout. Upload from your phone, collect at NETZONE Krishnalanka."></textarea></div>
+        <div class="fl"><label>When they tap it, open</label><select id="bcL"><option value="/">🏠 Home / print</option><option value="/job-notifications">💼 Job notifications</option><option value="/job-notifications?c=it">💻 Software &amp; IT jobs</option><option value="/entrance-exams">🎓 Entrance exams</option><option value="/apply">📝 Online applications</option><option value="/resume-maker">📄 Resume maker</option><option value="/marriage-bio-data">💍 Marriage bio-data</option><option value="/svc?s=accessories">🎧 Accessories</option><option value="/svc?s=usedMobiles">♻️ Second-hand mobiles</option><option value="/svc?s=newMobiles">📲 New mobiles</option><option value="/track.html#requests">📬 My requests / refer &amp; earn</option><option value="custom">✏️ Other page…</option></select>
+          <input id="bcLc" placeholder="/svc?s=mobileRepair" style="margin-top:6px" hidden></div>
+        <div class="fl"><label>Send to</label><select id="bcA"><option value="alerts">Offers &amp; news subscribers</option><option value="jobs">Job-alert subscribers</option><option value="both">Both</option></select></div>
+        <button class="p" id="bcGo">📣 Send now</button> <span id="bcMsg"></span></div>
+        <div><label class="mut">Preview</label><div style="background:#f1f1f4;border-radius:14px;padding:12px;display:flex;gap:10px;color:#222;margin-top:4px"><img src="/icon-192.png" style="width:38px;height:38px;border-radius:8px"><div style="min-width:0"><div style="font-size:12px;color:#777">Chrome · netzone24.com · now</div><b id="bcPT">Title</b><div id="bcPB" style="font-size:13.5px;white-space:pre-wrap;word-wrap:break-word">Message</div></div></div>
+          <h4 style="margin:14px 0 4px">Sent before</h4><div id="bcLog" class="mut" style="font-size:13px"></div></div></div>
+    </div>
+    <div class="card">
+      <h3>🔔 Notifications</h3>
+      <div class="grid2">
+        <div class="fl"><label>Tell customers automatically when I add…</label>
+          <label style="display:flex;gap:6px;align-items:center"><input type="checkbox" id="nfSim" style="width:auto"> 📶 new SIM numbers</label>
+          <label style="display:flex;gap:6px;align-items:center"><input type="checkbox" id="nfProd" style="width:auto"> 🛍 new products</label>
+          <label style="display:flex;gap:6px;align-items:center"><input type="checkbox" id="nfList" style="width:auto"> ♻️ approved second-hand phones</label></div>
+                <div class="fl"><label>When a second-hand phone is sold</label><select id="soldMode"><option value="blur">Show it faded with "SOLD"</option><option value="hide">Remove it from the website</option></select></div>
+        <div class="fl"><label>Web Push key (VAPID) – from Firebase</label><input id="vapid" placeholder="BExxxx… (Project settings → Cloud Messaging → Web Push certificates)"></div>
+        <div class="fl"><label>This phone / PC</label><button id="meNotif">🔔 Notify me here for new requests</button> <button id="pushTest">Send test</button><div class="mut" id="nfMsg"></div></div>
+      </div>
+      <div class="savebar"><button class="p" id="nfSave">💾 Save notification settings</button><span id="nfSaveMsg"></span></div>
+    </div>
+  </section>
+  <section id="t-notices" hidden>
+    <div class="card ntAi"><div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap">
+      <button class="p" id="ntRun" style="font-size:16px;padding:13px 20px">🤖 Fetch new notifications now (AI)</button>
+      <div style="flex:1;min-width:220px"><div id="ntLast" class="mut" style="font-size:13.5px"></div><div id="ntUse" style="font-weight:800;font-size:14px;margin-top:2px"></div></div></div>
+      <div id="ntRunMsg" style="margin-top:8px;font-weight:700"></div>
+      <p class="mut" style="margin:8px 0 0">AI searches the web (official sites, and job-alert sites like freejobalert only to discover) and saves new ones as <b>Drafts</b>. Nothing shows on the website until you press <b>✅ Publish</b>. Tokens are used only when you press this button, and automatically every few days (set in ⚙️). Customers viewing / matching jobs cost nothing.</p></div>
+    <div class="bar"><div class="f" id="ntFilter"><button data-n="draft" class="on">📝 Drafts</button><button data-n="live">✅ Live</button><button data-n="hidden">🙈 Hidden</button><button data-n="all">All</button><button data-n="setup">⚙️ AI settings &amp; cost</button></div><button id="ntAdd">➕ Add manually</button><button id="ntReload">↻</button></div>
+    <div id="ntEdit" class="card" hidden></div>
+    <div id="ntList" class="lgrid"></div>
+    <div id="ntSetup" hidden>
+      <div class="card"><h3 style="margin-top:0">🔑 Anthropic API key</h3>
+        <p id="ntKeyState" style="font-weight:800"></p>
+        <div class="fl"><label>Paste the key (starts with sk-ant-…). It is saved on the server only – this page never shows it again.</label><input id="ntKey" type="password" autocomplete="off" placeholder="sk-ant-api03-…"></div>
+        <ol class="mut" style="font-size:13.5px;line-height:1.6;margin:8px 0 0;padding-left:18px">
+          <li>Open <b>console.anthropic.com</b> → sign up with the shop email.</li>
+          <li><b>Billing</b> → add card → buy credits (₹500 / $5 is enough for months).</li>
+          <li><b>Limits</b> → set a monthly spend limit (e.g. $5) so it can never cost more.</li>
+          <li><b>API keys</b> → Create key → copy → paste here → Save.</li></ol>
+        <button class="r" id="ntKeyDel" style="margin-top:10px">Remove key</button></div>
+      <div class="card"><h3 style="margin-top:0">⚙️ AI settings</h3>
+        <div class="fl"><label>Automatic fetch</label><select id="ntDays"><option value="0">OFF – only when I press the button</option><option value="1">Every 1 day</option><option value="2">Every 2 days</option><option value="3">Every 3 days</option><option value="4">Every 4 days</option><option value="5">Every 5 days</option><option value="6">Every 6 days</option><option value="7">Every 7 days (recommended)</option><option value="10">Every 10 days</option><option value="14">Every 14 days</option><option value="15">Every 15 days</option><option value="30">Every 30 days</option></select><div class="mut" id="ntDaysCost"></div></div>
+        <div class="fl"><label>Next automatic fetch on (optional – pick a date; after that it continues with the gap above)</label><input id="ntNext" type="date"><div class="mut" id="ntNextInfo"></div></div>
+        <div class="fl"><label><input type="checkbox" id="ntNotify" style="width:auto"> When I publish, send a phone notification to customers whose profile matches (free – no AI cost)</label></div>
+        <div class="fl"><label><input type="checkbox" id="ntAuto" style="width:auto"> Publish AI results directly without my approval (not recommended)</label></div>
+        <div class="fl"><label>AI model</label><select id="ntModel"></select><div class="mut">Haiku = cheapest (recommended). Sonnet = smarter, about 20× the token cost.</div></div>
+        <div class="fl"><label>What should AI search? (each category = its own searches)</label><div id="ntCats" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:6px 12px"></div></div>
+        <div class="fl"><label>Web searches per category (1–8) – more = finds more, costs more ($0.01 ≈ ₹0.9 per search)</label><input id="ntPer" type="number" min="1" max="8"></div>
+        <div class="lines" id="ntEst" style="font-size:14px;font-weight:700"></div>
+        <div class="fl"><label>Focus (states / type of jobs)</label><input id="ntFocus"></div></div>
+      <div class="card"><h3 style="margin-top:0">🧾 Charges for job / exam applications</h3>
+        <label style="display:flex;gap:8px;align-items:center;font-weight:800;margin:4px 0 8px"><input type="checkbox" id="chOn" style="width:auto"> Add our charges to job / exam applications</label>
+        <p class="mut" style="margin-top:0">OFF (now): customers see and pay only the Govt fee. ON: Govt fee + the charges below (per-job charge in ✏️ Edit).</p>
+        <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:0 12px">
+          <div class="fl"><label>Application charge (₹)</label><input id="chApp" type="number" min="0"></div>
+          <div class="fl"><label>AI / processing charge (₹)</label><input id="chAi" type="number" min="0"></div></div>
+        <div class="fl"><label><input type="checkbox" id="chAiOn" style="width:auto"> Add AI charge</label></div>
+        <div class="fl"><label><input type="checkbox" id="chSep" style="width:auto"> Show AI charge as a separate line (off = added inside application charge)</label></div>
+        <div class="fl"><label><input type="checkbox" id="chPay" style="width:auto"> Customer can pay online immediately (when govt fee is known)</label></div>
+        <div class="lines" id="chPrev" style="font-size:14px"></div></div>
+      <div class="card"><h3 style="margin-top:0">💰 Cost so far</h3><div id="ntCost"></div>
+        <p class="mut">Estimate from Anthropic prices: Haiku $0.10 per million input tokens, $0.50 per million output tokens, web search $10 per 1,000 searches. Exact bill: console.anthropic.com → Usage.</p></div>
+      <div class="savebar"><button class="p" id="ntSave">💾 Save AI settings</button><span id="ntSaveMsg"></span></div>
+    </div>
+  </section>
+  <section id="t-apps" hidden>
+    <div class="bar"><div class="f" id="aFilter"><button data-a="new" class="on">🆕 New</button><button data-a="work">⏳ In work</button><button data-a="done">🎉 Done</button><button data-a="rejected">❌ Rejected</button><button data-a="all">All</button><button data-a="setup">⚙️ Services list &amp; exam sizes</button></div><button id="aReload">↻ Refresh</button></div>
+    <div id="apps"></div>
+    <div id="appSetup" hidden>
+      <div class="card" id="afCard"><h3>🤖 NETZONE Autofill (shop computer Chrome extension)</h3>
+        <p class="mut">Extension తో govt portal లో customer వివరాలు ఆటోమేటిక్ గా నిండుతాయి, photo/sign సరైన size లో upload అవుతాయి, customer కి OTP / preview వెళ్తుంది. Key ఒక్కసారి extension Settings లో పెట్టు. ఎవరికీ పంపకు.</p>
+        <div id="afInfo" class="mut">…</div><div id="aiInfo" class="mut" style="margin-top:4px">🪄 Customer auto fill: …</div>
+        <div class="acts"><button class="g" id="afNew">🔑 కొత్త key తయారు చేయి</button><button class="r" id="afOff">⛔ Key ఆపేయి</button></div>
+        <div style="margin-top:14px;padding-top:10px;border-top:1px solid #eee"><b>💵 Counter mode (shop PC / employee phone)</b>
+          <div class="mut">ఈ device లో website (netzone24.com/apply) నుండి walk-in customers కి apply చేస్తే online payment అడగదు – "cash at counter" గా paid అవుతుంది. Employee phone కి: ఆ phone లో admin login చేసి ఇక్కడ ON చేసి logout చెయ్యి.</div>
+          <div id="ctrHere" class="mut" style="margin:6px 0"></div>
+          <div class="acts"><input id="ctrName" placeholder="Device పేరు (ఉదా: Shop PC / Ravi phone)" style="max-width:260px"><button class="g" id="ctrOn">💵 ఈ device ని counter చేయి</button><button id="ctrOffHere">ఈ device నుండి తీసేయి</button></div>
+          <div id="ctrList" class="mut"></div></div>
+        <div id="afKeyBox" hidden style="margin-top:8px"><code id="afKey" style="word-break:break-all;font-size:13px"></code> <button class="cp" id="afCopy">📋 Copy</button><div class="mut">ఈ key మళ్ళీ చూపించం – ఇప్పుడే extension లో paste చెయ్యి.</div></div></div>
+      <div class="card"><h3>📝 Online services customers can apply for</h3>
+        <p class="mut">Documents: one per line → <code>English | తెలుగు | * | img</code> (<b>*</b> = compulsory, <b>img</b> = photo/signature only). Questions: <code>English | తెలుగు | * | text / textarea / date / number / select: A, B, C</code></p>
+        <p class="mut">ON / ధర / ముందే payment – <b>🏪 Services</b> tab లో ఒకే page లో ఉన్నాయి.</p>
+        <details style="margin:6px 0"><summary style="cursor:pointer;font-weight:800">✏️ ప్రతి service వివరాలు (documents, questions, పేరు) మార్చాలంటే ఇక్కడ తెరువు</summary>
+        <div id="appList"></div></details>
+        <button id="appAdd">➕ Add a service</button> <button class="g" id="appPayAll">💰 అన్నింటికీ ముందే payment</button>
+      </div>
+      <div class="card"><h3>📐 Exam photo &amp; signature sizes (free resizer)</h3>
+        <p class="mut">One per line: <code>Exam | Document | WIDTHxHEIGHT | minKB-maxKB | note</code> · check each new notification and correct here.</p>
+        <textarea id="presets" rows="12" style="font-family:monospace;font-size:13px!important"></textarea>
+      </div>
+      <div class="card"><h3>🔒 Customer documents</h3>
+        <p>Documents of sent applications are <b>kept forever</b> – never deleted automatically. Customers can hide a request from their list and restore it. Only applications that were never sent (draft) are removed after 30 days.</p>
+      </div>
+      <div class="card"><h3>📄 Offline application forms (PDF)</h3>
+        <p class="mut">Upload PDF forms (caste, income, EWS, scholarship, bank forms…). Customers can download / print them, or press "Fill online" – that opens the linked service so you apply for them.</p>
+        <div id="formList"></div><button id="formAdd">➕ Add a form</button> <span id="formMsg"></span>
+      </div>
+      <div class="savebar"><button class="p" id="appsSave">💾 Save services &amp; sizes</button><span id="appsMsg"></span></div>
+    </div>
+  </section>
+  <section id="t-phones" hidden>
+    <div class="bar"><div class="f" id="phFilter"><button data-p="pending" class="on">⏳ To approve</button><button data-p="live">🟢 Live</button><button data-p="sold">🔴 Sold</button><button data-p="rejected">❌ Rejected</button><button data-p="all">All</button></div><button id="phReload">↻ Refresh</button></div>
+    <div id="phones"></div>
+  </section>
+  <section id="t-requests" hidden>
+    <div class="bar"><div class="f" id="lFilter"><button data-l="new" class="on">🆕 New</button><button data-l="open">⏳ Accepted / Paid</button><button data-l="done">🎉 Done</button><button data-l="rejected">❌ Rejected</button><button data-l="all">All</button></div><button id="lReload">↻ Refresh</button></div>
+    <div id="leads"></div>
+  </section>
+
+  <section id="t-backup" hidden><div class="card"><h3>🐞 Problems (errors on the website / server)</h3>
+    <p class="mut">If a customer's page breaks or something fails on the server, it shows here. Send a screenshot of this list to Claude when you update the website.</p>
+    <button id="errLoad">↻ Show problems</button> <button class="r" id="errClear">🧹 Clear list</button><div id="errList" style="margin-top:8px;font-size:13px"></div></div>
+  <div class="card"><h3>Backup</h3>
+    <p>Every night at 11:30 PM a backup of all orders and settings is saved automatically in Firebase Storage → <b>backups/</b> (last 60 days kept).</p>
+    <button class="p" id="bkBtn">⬇ Download backup now (JSON)</button> <button id="csvBtn">⬇ Orders as Excel (CSV)</button><span id="bkMsg"></span></div></section>
+</main>
+</div>
+</div>
+
+<script src="/auth.js"></script>
+<script src="/push.js"></script>
+<script>
+(() => {
+"use strict";
+const API = "https://us-central1-netzone-da2c1.cloudfunctions.net/admin";
+const $ = id => document.getElementById(id);
+const money = p => "₹" + ((p || 0) / 100).toFixed((p || 0) % 100 ? 2 : 0);
+const esc = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const LABEL = { paid: "NEW · to do", printing: "Printing", printed: "Printed", ready: "Ready for pickup", shipped: "Out for delivery", completed: "Completed", cancelled: "Cancelled", paying: "Confirming" };
+const TODO = ["paid", "paying", "printing", "printed", "ready", "shipped"];
+let autoPrint = true, token = localStorage.getItem("nzAdmin") || "", orders = [], cfg = null, known = null, sound = true, view = { s: "todo", d: 7, q: "" };
+
+async function hqInfo() { try { const r = await call("hqKeyInfo"); $("hqBadge").textContent = r.on ? "✅ linked" : "– off"; } catch {} }
+document.addEventListener("click", async e => {
+  if (e.target.id === "hqNew") { if (!confirm("Create a new key? The old key stops working – paste the new one in HQ.")) return;
+    try { const r = await call("hqKeyNew"); $("hqOut").innerHTML = `<b>Copy this key and paste it in HQ → Settings → NETZONE link.</b> It is shown only once:<br><code style="word-break:break-all;font-size:15px">${r.key}</code><br><button id="hqCopy">📋 Copy</button>`;
+      $("hqOut").dataset.k = r.key; hqInfo(); } catch (er) { $("hqOut").textContent = er.message; } }
+  if (e.target.id === "hqCopy") { const ok = await copyTxt($("hqOut").dataset.k || ""); e.target.textContent = ok ? "✓ Copied" : "Copy failed – select the text"; }
+  if (e.target.id === "hqOff") { if (!confirm("Unlink HQ? HQ will stop receiving NETZONE sales.")) return; await call("hqKeyOff"); $("hqOut").textContent = "HQ link off."; hqInfo(); }
+});
+document.addEventListener("toggle", e => { if (e.target.id === "hqCard" && e.target.open) hqInfo(); }, true);
+async function call(action, body = {}, asBlob) {
+  const r = await fetch(API, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ action, token, ...body }) });
+  if (r.status === 401 && action !== "login") { logout(); throw Error("Please log in again"); }
+  if (asBlob && r.ok) return r.blob();
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok) throw Error(j.error || "HTTP " + r.status);
+  return j;
+}
+function logout() { token = ""; localStorage.removeItem("nzAdmin"); localStorage.removeItem("nzAdminWho"); $("app").hidden = true; $("login").hidden = false; try { NZAuth.logout(); } catch {} }
+$("logout").onclick = logout;
+$("loginBtn").onclick = async () => {
+  $("lerr").textContent = "";
+  try { token = (await call("login", { password: $("pw").value })).token; localStorage.setItem("nzAdmin", token); start(); }
+  catch (e) { $("lerr").textContent = e.message; }
+};
+async function googleIn() {
+  $("lerr").textContent = "";
+  try {
+    const t = await NZAuth.token(); if (!t) return;
+    const j = await call("googleLogin", { idToken: t });
+    token = j.token; localStorage.setItem("nzAdmin", token); localStorage.setItem("nzAdminWho", j.email); start();
+  } catch (e) { $("lerr").textContent = e.message; }
+}
+$("gLogin").onclick = async () => {
+  $("lerr").textContent = ""; sessionStorage.setItem("nzWantAdmin", "1");
+  try { await NZAuth.login(); await googleIn(); } catch (e) { if (e && e.code !== "auth/popup-closed-by-user") $("lerr").textContent = "Google login is not ready: " + (e.message || e) + " (see setup guide)"; }
+};
+NZAuth.onChange(u => { if (u && !token) googleIn(); });   // Google session still on this phone → straight back in (no login screen when a notification opens a new window)
+NZAuth.init().catch(() => {});
+$("pw").onkeydown = e => { if (e.key === "Enter") $("loginBtn").click(); };
+
+const SEC_T = { apps: "📝 Applications", orders: "📋 Orders", requests: "📥 Requests", phones: "♻️ Second-hand phones", products: "🛍 Products", sims: "📶 SIM numbers", rings: "🎵 Ringtones",
+  services: "🏪 Services on website", notify: "🔔 Notifications", prices: "💰 Prices", customers: "👥 Customers", sales: "📈 Sales", backup: "💾 Backup", notices: "📢 Job notifications & entrance exams" };
+function showSec(t, push = true) {
+  ["home", "orders", "customers", "prices", "sales", "backup", "services", "requests", "phones", "products", "sims", "rings", "notify", "apps", "notices"].forEach(x => $("t-" + x).hidden = x !== t);
+  if (t === "home") t = "orders";
+  ["home", "orders", "customers", "prices", "sales", "backup", "services", "requests", "phones", "products", "sims", "rings", "notify", "apps", "notices"].forEach(x => $("t-" + x).hidden = x !== t);
+  document.querySelectorAll("#side [data-t]").forEach(b => b.classList.toggle("on", b.dataset.t === t));
+  $("secHead").textContent = SEC_T[t] || "";
+  if (["services", "requests", "phones", "products", "sims", "rings", "notify", "apps"].includes(t)) loadSvc();
+  if (t === "prices") loadCfg();
+  if (t === "notices") loadNotices();
+  if (t === "notify") bcLoad();
+  if (t === "sales") loadSales();
+  if (t === "customers") loadCustomers();
+  if (push) history.pushState({ sec: t }, "", "#" + t);
+  window.scrollTo(0, 0);
+}
+document.querySelectorAll("#side [data-t]").forEach(b => b.onclick = () => showSec(b.dataset.t));
+window.addEventListener("popstate", e => { if (!$("app").hidden) showSec((e.state && e.state.sec) || "home", false); });
+$("tAuto").onclick = () => $("apBtn").click();
+function setTopH() { const t = document.querySelector("#app .top"); if (t) document.documentElement.style.setProperty("--topH", t.offsetHeight + "px"); }
+window.addEventListener("resize", setTopH); setInterval(setTopH, 2000);
+$("tInst").onclick = () => $("instBtn").click();
+
+
+/* ---------- services · products · SIM numbers · ringtones · requests ---------- */
+const SV = [["resume", "📄 Resume & marriage bio-data maker"], ["notices", "🔔 New job notifications (AI + your approval)"], ["exams", "🎓 Entrance exams (AI + your approval)"], ["apps", "📝 Online services (Voter ID, PAN, Aadhaar, certificates)"], ["resizer", "📐 Exam photo & signature resizer (free)"], ["passport", "📸 Passport photo maker"], ["photoEditor", "🖼️ Photo editor (free)"], ["pvc", "🪪 PVC card"], ["recharge", "📱 Mobile recharge"], ["dth", "📡 DTH recharge"], ["dthNew", "🛰️ New DTH connection"], ["bus", "🚌 Bus tickets"], ["train", "🚆 Train tickets"], ["sim", "📶 New SIM numbers"],
+  ["accessories", "🎧 Accessories"], ["newMobiles", "📲 New mobiles"], ["usedMobiles", "♻️ Second-hand mobiles (buy / sell)"], ["mobileRepair", "🔧 Mobile repair"], ["pcRepair", "💻 PC repair"], ["ringtones", "🎵 Ringtones"]];
+const LT = { sell: "♻️ Sell phone", buy: "🛒 Buy phone", enquiry: "🛍 Product order", sim: "📶 SIM booking", mobileRepair: "🔧 Mobile repair", pcRepair: "💻 PC repair", recharge: "📱 Recharge", dth: "📡 DTH recharge", dthNew: "🛰️ New DTH", bus: "🚌 Bus ticket", train: "🚆 Train ticket" };
+const LS = { new: "🆕 New", accepted: "✅ Accepted", paid: "💰 Paid", done: "🎉 Done", rejected: "❌ Rejected" };
+let SD = null, pEdit = null, pFil = "", lFil = "new";
+const when = ms => new Date(ms).toLocaleString("en-IN", { day: "numeric", month: "short", hour: "numeric", minute: "2-digit" });
+async function loadSvc() {
+  try { SD = await call("svcGet"); } catch (e) { return alert(e.message); }
+  const s = SD.services;
+  $("svTable").innerHTML = `<tr><th>Service</th><th>ON</th><th>తయారీలో (దాచు)</th></tr>` + SV.map(([k, l]) => `<tr><td>${l}</td><td><input type="checkbox" data-son="${k}" style="width:auto" ${s.items[k].on ? "checked" : ""}></td><td><input type="checkbox" data-ssoon="${k}" style="width:auto" ${s.items[k].soon ? "checked" : ""}></td></tr>`).join("");
+  $("dvTable").innerHTML = `<tr><th>Category</th><th>🏪 Pickup</th><th>🛵 Local</th><th>📦 Courier</th><th>Local fee ₹</th><th>Courier fee ₹</th><th>Free above ₹<br><small class="mut">0 = never</small></th></tr>` + [["accessories", "🎧 Accessories"], ["newMobiles", "📲 New mobiles"], ["usedMobiles", "♻️ Second-hand"]].map(([c, l]) =>
+    `<tr><td>${l}</td>${["pickup", "local", "courier"].map(m => `<td><input type="checkbox" data-dv="${c}.${m}" style="width:auto" ${s.delivery[c][m] ? "checked" : ""}></td>`).join("")}${["localFee", "courierFee", "freeAbove"].map(f => `<td><input type="number" min="0" step="1" data-df="${c}.${f}" value="${(s.delivery[c][f] || 0) / 100}" style="width:80px"></td>`).join("")}</tr>`).join("");
+  $("usedRules").value = s.usedRules; $("repairNote").value = s.repairNote; $("docPrice").value = (s.docPrice ?? 3000) / 100; $("ringCats").value = s.ringCats.join("\n");
+  { const py = s.pay || {}; $("payUpi").checked = py.upiOn === true; $("upiId").value = py.upiId || ""; $("upiName").value = py.upiName || "NETZONE"; $("payRz").checked = py.rzOn !== false; $("rzFee").value = (py.rzFee || 0) / 100; }
+  $("nfSim").checked = s.notify.sim; $("nfProd").checked = s.notify.products; $("nfList").checked = s.notify.listings; $("soldMode").value = s.soldMode; $("vapid").value = s.vapidKey || ""; $("docPrice").value = (s.docPrice ?? 3000) / 100;
+  $("rCat").innerHTML = s.ringCats.map(c => `<option>${esc(c)}</option>`).join("");
+  drawProducts(); drawSims(); drawRings(); drawLeads(); drawPhones(); drawApps(); badges();
+  if (!APPS) { try { APPS = await call("appsGet"); drawAppList(); $("presets").value = APPS.presets; } catch (e) {} } else drawAppQuick();
+}
+$("nfSave").onclick = () => $("svSave").click();
+$("svSave").onclick = async () => {
+  const s = JSON.parse(JSON.stringify(SD.services));
+  document.querySelectorAll("[data-son]").forEach(i => s.items[i.dataset.son].on = i.checked);
+  document.querySelectorAll("[data-ssoon]").forEach(i => s.items[i.dataset.ssoon].soon = i.checked);
+  document.querySelectorAll("[data-dv]").forEach(i => { const [c, m] = i.dataset.dv.split("."); s.delivery[c][m] = i.checked; });
+  document.querySelectorAll("[data-df]").forEach(i => { const [c, f] = i.dataset.df.split("."); s.delivery[c][f] = Math.max(0, Math.round((Number(i.value) || 0) * 100)); });
+  s.usedRules = $("usedRules").value; s.repairNote = $("repairNote").value; s.docPrice = Math.round(parseFloat($("docPrice").value || "0") * 100); s.ringCats = $("ringCats").value.split("\n").map(x => x.trim()).filter(Boolean);
+  s.notify = { sim: $("nfSim").checked, products: $("nfProd").checked, listings: $("nfList").checked }; s.soldMode = $("soldMode").value; s.vapidKey = $("vapid").value.trim(); s.docPrice = Math.round((+$("docPrice").value || 0) * 100);
+  s.pay = { upiOn: $("payUpi").checked, upiId: $("upiId").value.trim(), upiName: $("upiName").value.trim(), rzOn: $("payRz").checked, rzFee: Math.round((+$("rzFee").value || 0) * 100) };
+  if (s.pay.upiOn && !/^[\w.\-]{2,}@[a-z]{2,}$/i.test(s.pay.upiId)) { $("svMsg").innerHTML = '<span class="err">Enter a correct UPI ID (like netzone@ybl)</span>'; return; }
+  $("svMsg").textContent = "";
+  try { SD.services = (await call("svcSet", { services: s })).services; $("svMsg").innerHTML = $("nfSaveMsg").innerHTML = '<span class="okm">Saved ✓ Website shows it within 1 minute.</span>'; $("rCat").innerHTML = SD.services.ringCats.map(c => `<option>${esc(c)}</option>`).join(""); }
+  catch (e) { $("svMsg").innerHTML = `<span class="err">${esc(e.message)}</span>`; }
+};
+const CATN = { accessories: "🎧 Accessories", newMobiles: "📲 New", usedMobiles: "♻️ Second-hand" };
+function drawProducts() {
+  const l = SD.products.filter(p => !pFil || p.cat === pFil);
+  $("pTable").innerHTML = l.length ? `<tr><th>Photo</th><th>Product</th><th>Price</th><th>Stock</th><th></th></tr>` + l.map(p => `<tr><td>${p.img ? `<img src="${API.replace(/\/admin$/, "")}/shop?m=${encodeURIComponent(p.img)}" style="width:54px;height:54px;object-fit:cover;border-radius:8px">` : "—"}</td>
+    <td><b>${esc(p.name)}</b><div class="mut">${CATN[p.cat]}${p.desc ? " · " + esc(p.desc).slice(0, 60) : ""}</div></td><td>${money(p.price)}${p.mrp ? `<div class="mut"><s>${money(p.mrp)}</s></div>` : ""}</td>
+    <td>${p.inStock ? "✅" : "❌"}</td><td style="white-space:nowrap"><button class="b" data-pe="${p.id}">✎ Edit</button> <button class="r" data-pd="${p.id}">🗑</button></td></tr>`).join("") : `<tr><td class="empty">No products yet</td></tr>`;
+}
+$("pFilter").onclick = e => { const b = e.target.closest("button"); if (!b) return; pFil = b.dataset.c; $("pFilter").querySelectorAll("button").forEach(x => x.classList.toggle("on", x === b)); drawProducts(); };
+function pReset() { pEdit = null; ["pName", "pPrice", "pMrp", "pDesc"].forEach(i => $(i).value = ""); $("pImg").value = ""; $("pStock").checked = true; $("pSave").textContent = "➕ Add product"; $("pCancel").hidden = true; }
+$("pCancel").onclick = pReset;
+$("pTable").onclick = async e => {
+  const ed = e.target.closest("[data-pe]"), dl = e.target.closest("[data-pd]");
+  if (ed) { const p = SD.products.find(x => x.id === ed.dataset.pe); pEdit = p.id; $("pCat").value = p.cat; $("pName").value = p.name; $("pPrice").value = p.price / 100; $("pMrp").value = p.mrp ? p.mrp / 100 : ""; $("pDesc").value = p.desc; $("pStock").checked = p.inStock; $("pSave").textContent = "💾 Save changes"; $("pCancel").hidden = false; $("pName").scrollIntoView({ block: "center", behavior: "smooth" }); }
+  if (dl && confirm("Delete this product?")) { try { await call("prodDel", { id: dl.dataset.pd }); await loadSvc(); } catch (er) { alert(er.message); } }
+};
+function shrinkImage(file, max = 900) {
+  return new Promise((ok, bad) => {
+    const img = new Image(), u = URL.createObjectURL(file);
+    img.onload = () => { const k = Math.min(1, max / Math.max(img.width, img.height)); const c = document.createElement("canvas"); c.width = Math.round(img.width * k); c.height = Math.round(img.height * k);
+      const x = c.getContext("2d"); x.fillStyle = "#fff"; x.fillRect(0, 0, c.width, c.height); x.drawImage(img, 0, 0, c.width, c.height); URL.revokeObjectURL(u); ok(c.toDataURL("image/jpeg", .82)); };
+    img.onerror = () => bad(Error("Could not read photo")); img.src = u;
+  });
+}
+const fileB64 = f => new Promise((ok, bad) => { const r = new FileReader(); r.onload = () => ok(r.result); r.onerror = () => bad(Error("Could not read file")); r.readAsDataURL(f); });
+$("pSave").onclick = async () => {
+  $("pMsg").textContent = ""; $("pSave").disabled = true;
+  try {
+    const f = $("pImg").files[0];
+    const product = { id: pEdit || undefined, cat: $("pCat").value, name: $("pName").value, price: Math.round(parseFloat($("pPrice").value || "0") * 100), mrp: Math.round(parseFloat($("pMrp").value || "0") * 100), desc: $("pDesc").value, inStock: $("pStock").checked };
+    if (!(product.price > 0)) throw Error("Enter the price");
+    if (f) product.img = await shrinkImage(f);
+    await call("prodSave", { product }); pReset(); await loadSvc(); $("pMsg").innerHTML = '<span class="okm">Saved ✓</span>';
+  } catch (e) { $("pMsg").innerHTML = `<span class="err">${esc(e.message)}</span>`; } finally { $("pSave").disabled = false; }
+};
+function drawSims() {
+  $("simTable").innerHTML = SD.sims.length ? `<tr><th>Number</th><th>Operator</th><th>Price</th><th>Added</th><th></th></tr>` + SD.sims.map(s => `<tr style="${s.sold ? "opacity:.5" : ""}"><td><b>${esc(s.num)}</b>${s.note ? `<div class="mut">${esc(s.note)}</div>` : ""}</td><td>${esc(s.op)}</td><td>${s.price ? money(s.price) : "—"}</td><td class="mut">${when(s.at)}</td>
+    <td style="white-space:nowrap"><button class="${s.sold ? "" : "g"}" data-ss="${s.id}" data-v="${s.sold ? 0 : 1}">${s.sold ? "↩ Unsold" : "✓ Sold"}</button> <button class="r" data-sd="${s.id}">🗑</button></td></tr>`).join("") : `<tr><td class="empty">No numbers yet</td></tr>`;
+}
+$("simAdd").onclick = async () => { try { const r = await call("simAdd", { lines: $("simLines").value }); $("simLines").value = ""; await loadSvc(); $("simMsg").innerHTML = `<span class="okm">${r.added} added ✓</span>`; } catch (e) { $("simMsg").innerHTML = `<span class="err">${esc(e.message)}</span>`; } };
+$("simClear").onclick = async () => { if (!confirm("Remove all sold numbers?")) return; try { const r = await call("simClearSold"); await loadSvc(); $("simMsg").innerHTML = `<span class="okm">${r.removed} removed</span>`; } catch (e) { alert(e.message); } };
+$("simTable").onclick = async e => {
+  const s = e.target.closest("[data-ss]"), d = e.target.closest("[data-sd]");
+  try { if (s) { await call("simSet", { id: s.dataset.ss, sold: s.dataset.v === "1" }); await loadSvc(); } if (d && confirm("Delete this number?")) { await call("simDel", { id: d.dataset.sd }); await loadSvc(); } } catch (er) { alert(er.message); }
+};
+let rAudio = null;
+function drawRings() {
+  $("rTable").innerHTML = SD.ringtones.length ? `<tr><th></th><th>Ringtone</th><th>Category</th><th>Downloads</th><th></th></tr>` + SD.ringtones.map(r => `<tr><td><button data-rp="${r.id}">▶</button></td><td><b>${esc(r.title)}</b><div class="mut">${(r.size / 1048576).toFixed(1)} MB</div></td><td>${esc(r.cat)}</td><td>${r.n}</td><td><button class="r" data-rd="${r.id}">🗑</button></td></tr>`).join("") : `<tr><td class="empty">No ringtones yet</td></tr>`;
+}
+$("rTable").onclick = async e => {
+  const p = e.target.closest("[data-rp]"), d = e.target.closest("[data-rd]");
+  if (p) { if (rAudio) rAudio.pause(); rAudio = new Audio(`${API.replace(/\/admin$/, "")}/shop?m=media/ring/${p.dataset.rp}.mp3`); rAudio.play().catch(() => {}); }
+  if (d && confirm("Delete this ringtone?")) { try { await call("ringDel", { id: d.dataset.rd }); await loadSvc(); } catch (er) { alert(er.message); } }
+};
+$("rAdd").onclick = async () => {
+  $("rMsg").textContent = ""; $("rAdd").disabled = true;
+  try { const f = $("rFile").files[0]; if (!f) throw Error("Choose an MP3 file"); if (f.size > 4 * 1048576) throw Error("MP3 must be under 4 MB");
+    await call("ringAdd", { cat: $("rCat").value, title: $("rTitle").value || f.name.replace(/\.mp3$/i, ""), file: await fileB64(f) });
+    $("rTitle").value = ""; $("rFile").value = ""; await loadSvc(); $("rMsg").innerHTML = '<span class="okm">Uploaded ✓</span>';
+  } catch (e) { $("rMsg").innerHTML = `<span class="err">${esc(e.message)}</span>`; } finally { $("rAdd").disabled = false; }
+};
+function drawLeads() {
+  const all = (SD.leads || []).filter(x => x.type !== "app");
+  const l = all.filter(x => lFil === "all" || (lFil === "new" ? x.status === "new" : lFil === "open" ? ["accepted", "paid"].includes(x.status) : x.status === lFil));
+  $("leads").innerHTML = l.length ? `<div class="lgrid">${l.map(x => {
+    const wa = `https://wa.me/91${esc(x.phone)}?text=${encodeURIComponent("Hi " + x.name + ", this is NETZONE about your " + (LT[x.type] || x.type).replace(/^\S+\s/, "") + " request.")}`;
+    return `<div class="o ${x.status === "done" ? "completed" : x.status === "rejected" ? "cancelled" : x.status === "new" ? "paid" : "ready"}" data-id="${x.id}">
+    <div class="oh"><b>${esc(x.name)}</b><span class="badge">${LT[x.type] || x.type}</span></div>
+    <div class="mut">${when(x.createdMs)} · <b>${LS[x.status] || x.status}</b>${x.payLater ? " · pays at shop" : ""}</div>
+    <div class="del">${callBtn(x.phone)}${x.method ? " · " + esc(x.method) : ""}</div>
+    ${x.upiWait && x.upiClaim && !x.paid ? `<div class="upiw">🔔 <b>UPI ₹${(x.upiClaim.amount || x.payAmount) / 100}</b> · UTR <b>${esc(x.upiClaim.utr)}</b> <button class="cp" data-copy="${esc(x.upiClaim.utr)}">📋</button><br><small>Check this money in your bank / PhonePe Business app, then:</small>
+      <div class="acts" style="margin-top:6px"><button class="g" data-upiok>✅ Received</button><button class="r" data-upino>❌ Not received</button></div></div>` : ""}
+    ${["recharge", "dth"].includes(x.type) && x.number ? `<div class="rnum"><span>${esc(x.op)} · ₹${x.payAmount / 100}</span><b>${esc(x.number)}</b><button class="cp big" data-copy="${esc(x.number)}">📋 Copy number</button></div>` : ""}
+    <div class="lines">${x.item ? `<div><b>${esc(x.item)}</b></div>` : ""}${x.number && !["recharge", "dth"].includes(x.type) ? `<div>No: ${esc(x.number)}</div>` : ""}${x.device ? `<div>📱 ${esc(x.device)}</div>` : ""}
+      ${x.price ? `<div>Customer price ₹${esc(x.price)}</div>` : ""}${x.offer ? `<div><b>🤝 Offer ₹${x.offer / 100}</b></div>` : ""}${x.details ? `<div style="display:block">${esc(x.details)}</div>` : ""}
+      ${x.type === "sell" ? `<div>Bill ${x.hasBill ? "✅" : "❌"} · Box ${x.hasBox ? "✅" : "❌"}${x.listingId ? " · 📷 see ♻️ Phones" : ""}</div>` : ""}${x.address ? `<div style="display:block">📍 ${esc(x.address)}</div>` : ""}
+      ${x.cat && x.method && x.method !== "pickup" ? `<div>🚚 ${x.method === "local" ? "Local delivery" : "Courier"}: <b>${x.deliveryFee ? "₹" + x.deliveryFee / 100 : "Free"}</b>${x.itemPrice ? ` · item ₹${x.itemPrice / 100} → total <b>₹${(x.itemPrice + (x.deliveryFee || 0)) / 100}</b>` : ""}</div>` : ""}
+      ${x.paid ? `<div style="color:#0f7a3d"><b>💰 Paid ₹${(x.paid.amount || x.payAmount) / 100} · ${x.paid.via}</b></div>` : x.payAmount ? `<div>To pay: <b>₹${x.payAmount / 100}</b></div>` : ""}
+      ${x.refund ? `<div style="background:${x.refund.status === "failed" || x.refund.status === "todo" ? "#fde7e5;color:#8a1a10" : "#e6f6ec;color:#0f7a3d"};padding:6px 10px;border-radius:10px;margin-top:4px;font-weight:700">↩️ Refund ₹${x.refund.amount / 100} · ${x.refund.via === "razorpay" ? (x.refund.status === "failed" ? "Razorpay refund FAILED – " + esc(x.refund.err || "") + " – refund from Razorpay dashboard" : "Razorpay refund started (5–7 days)") : x.refund.status === "done" ? "returned by shop ✓" : "cash / UPI – return it by hand"}${x.refund.via === "manual" && x.refund.status !== "done" ? ` <button data-refdone>✓ Returned</button>` : ""}</div>` : ""}
+      ${x.adminNote ? `<div style="display:block">💬 ${esc(x.adminNote)}</div>` : ""}</div>
+    ${x.status !== "done" && x.status !== "rejected" ? `<div class="grid2" style="grid-template-columns:110px 1fr;gap:6px;margin-top:6px">
+      <input type="number" placeholder="Price ₹" data-amt value="${x.payAmount && !x.paid ? x.payAmount / 100 : (!x.paid && x.itemPrice ? ((x.offer || x.itemPrice) + (x.deliveryFee || 0)) / 100 : "")}" ${x.paid ? "disabled" : ""}><input placeholder="Message to customer (optional)" data-note value="${esc(x.adminNote || "")}"></div>` : ""}
+    <div class="acts">
+      ${x.status === "new" ? `<button class="g" data-act="accepted">✅ Accept</button><button class="r" data-act="rejected">❌ Reject</button>` : ""}
+      ${["accepted", "paid", "new"].includes(x.status) ? `<button class="b" data-act="done">🎉 Done</button>` : ""}
+      ${x.status === "accepted" ? `<button data-act="accepted">📤 Update</button>` : ""}
+      ${!x.paid && x.status !== "rejected" ? `<button data-cash>💵 Cash paid</button>` : ""}
+      ${!x.paid && x.rzOrder ? `<button data-chk>🔄 Check payment</button>` : ""}
+      ${x.status === "done" || x.status === "rejected" ? `<button data-act="new">↩ Reopen</button>` : ""}
+      <a href="${wa}" target="_blank" rel="noopener">💬 WhatsApp</a><button class="r" data-lx>🗑</button></div></div>`; }).join("")}</div>` : `<div class="empty">No requests here</div>`;
+}
+$("lFilter").onclick = e => { const b = e.target.closest("button"); if (!b) return; lFil = b.dataset.l; $("lFilter").querySelectorAll("button").forEach(x => x.classList.toggle("on", x === b)); drawLeads(); };
+$("lReload").onclick = loadSvc;
+$("leads").onclick = async e => {
+  const card = e.target.closest("[data-id]"); if (!card) return; const id = card.dataset.id;
+  const act = e.target.closest("[data-act]"), cash = e.target.closest("[data-cash]"), chk = e.target.closest("[data-chk]"), del = e.target.closest("[data-lx]");
+  const amtI = card.querySelector("[data-amt]"), noteI = card.querySelector("[data-note]");
+  const cp = e.target.closest("[data-copy]"), uok = e.target.closest("[data-upiok]"), uno = e.target.closest("[data-upino]");
+  if (cp) { copyTxt(cp.dataset.copy).then(ok => { const o = cp.textContent; cp.textContent = ok ? "✓ Copied" : cp.dataset.copy; setTimeout(() => cp.textContent = o, 1600); }); return; }
+  try {
+    if (uok) { if (!confirm("Did you see this money in your bank / PhonePe app?")) return; stopAlarm(); await call("upiOk", { id }); await loadSvc(); toast("Payment marked received ✓ – customer notified"); return; }
+    if (uno) { if (!confirm("Mark as NOT received? The customer will be asked to check.")) return; stopAlarm(); await call("upiNo", { id }); await loadSvc(); return; }
+    if (act && act.dataset.act === "rejected" && /Paid ₹/.test(card.textContent) && !/Refund ₹/.test(card.textContent) && !confirm("Customer already paid. Reject + REFUND the money to the customer?\n(Online payment: refunded automatically through Razorpay. Cash / UPI: you return it by hand.)")) return;
+    if (act) { const r = await call("leadSet", { id, status: act.dataset.act, note: noteI ? noteI.value : undefined, payAmount: amtI && !amtI.disabled ? amtI.value : undefined }); await loadSvc(); if (r.refund) toast(r.refund.status === "failed" ? "⚠️ Razorpay refund failed – do it in the Razorpay dashboard" : r.refund.via === "razorpay" ? "↩️ Refund started ✓" : "↩️ Return the cash / UPI to the customer"); else if (r.pushed) toast("Customer notified 🔔"); }
+    if (e.target.closest("[data-refdone]")) { await call("leadRefundDone", { id }); await loadSvc(); toast("Marked as returned ✓"); return; }
+    if (cash) { const a = prompt("Cash received ₹", amtI && amtI.value ? amtI.value : ""); if (a === null) return; await call("leadCash", { id, amount: a }); await loadSvc(); }
+    if (chk) { const r = await call("leadCheckPay", { id }); await loadSvc(); toast(r.paid ? "Payment found ✓" : "No payment yet"); }
+    if (del && confirm("Delete this request?")) { await call("leadDel", { id }); await loadSvc(); }
+  } catch (er) { alert(er.message); }
+};
+let phFil = "pending";
+function drawPhones() {
+  const all = SD.listings || [], l = all.filter(x => phFil === "all" || x.status === phFil);
+  const base = API.replace(/\/admin$/, "");
+  $("phones").innerHTML = l.length ? `<div class="lgrid">${l.map(x => `<div class="o ${x.status === "live" ? "completed" : x.status === "pending" ? "paid" : x.status === "sold" ? "ready" : "cancelled"}" data-id="${x.id}">
+    <div class="oh"><b>${esc(x.name)}</b><span class="badge">${{ pending: "⏳ To approve", live: "🟢 Live", sold: "🔴 Sold", rejected: "❌ Rejected" }[x.status] || x.status}</span></div>
+    <div style="display:flex;gap:6px;overflow-x:auto;margin:8px 0">${x.photos.map(u => `<a href="${base}/shop?m=${encodeURIComponent(u)}" target="_blank"><img src="${base}/shop?m=${encodeURIComponent(u)}" style="width:86px;height:86px;object-fit:cover;border-radius:10px"></a>`).join("")}</div>
+    <div class="lines"><div><b>₹${x.price / 100}</b>${x.negotiable ? " · 🤝 negotiable" : ""}</div>${x.specs ? `<div>${esc(x.specs)}</div>` : ""}${x.condition ? `<div style="display:block">${esc(x.condition)}</div>` : ""}<div>Bill ${x.bill ? "✅" : "❌"} · Box ${x.box ? "✅" : "❌"}</div></div>
+    <div class="del">Seller: ${esc(x.seller)} · 📞 <a href="tel:${esc(x.phone)}">${esc(x.phone)}</a> · ${when(x.at)}</div>
+    <div class="acts">${x.status !== "live" ? `<button class="g" data-ps="live">✅ Approve – show to all</button>` : ""}${x.status === "live" ? `<button class="b" data-ps="sold">🔴 Mark sold</button>` : ""}
+      ${x.status === "pending" ? `<button class="r" data-ps="rejected">❌ Reject</button>` : ""}<button data-pp>✎ Price</button><button class="r" data-ps="removed">🗑 Remove</button></div></div>`).join("")}</div>` : `<div class="empty">Nothing here</div>`;
+}
+$("phFilter").onclick = e => { const b = e.target.closest("button"); if (!b) return; phFil = b.dataset.p; $("phFilter").querySelectorAll("button").forEach(x => x.classList.toggle("on", x === b)); drawPhones(); };
+$("phReload").onclick = loadSvc;
+$("phones").onclick = async e => {
+  const card = e.target.closest("[data-id]"); if (!card) return; const id = card.dataset.id;
+  const ps = e.target.closest("[data-ps]"), pp = e.target.closest("[data-pp]");
+  try {
+    if (ps) { if (ps.dataset.ps === "removed" && !confirm("Remove this phone and its photos?")) return; const r = await call("listSet", { id, status: ps.dataset.ps }); await loadSvc(); if (r.notified) toast(`Sent to ${r.notified} customers 🔔`); }
+    if (pp) { const cur = (SD.listings.find(x => x.id === id) || {}).price; const v = prompt("New price ₹", cur ? cur / 100 : ""); if (!v) return; const st = (SD.listings.find(x => x.id === id) || {}).status; await call("listSet", { id, status: st, price: v }); await loadSvc(); }
+  } catch (er) { alert(er.message); }
+};
+function toast(m) { const d = document.createElement("div"); d.textContent = m; d.style.cssText = "position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#111;color:#fff;padding:10px 16px;border-radius:99px;font-weight:700;z-index:99"; document.body.appendChild(d); setTimeout(() => d.remove(), 2600); }
+
+
+/* ---------- 📝 applications (Voter ID, PAN, Aadhaar, certificates, jobs) ---------- */
+let aFil = "new", APPS = null;
+const AST = { new: "🆕 New · under review", accepted: "✅ Accepted", paid: "💰 Paid", applied: "📤 Submitted", action: "📸 Waiting for customer (QR / live photo)", processing: "⏳ In process", done: "🎉 Success", rejected: "❌ Rejected" };
+function callBtn(p) { const n = String(p || "").replace(/\D/g, "").slice(-10); return n ? `<a class="callbtn" href="tel:+91${n}">📞 ${n.slice(0, 5)} ${n.slice(5)} <small>Call</small></a>` : ""; }
+function drawApps() {
+  if (aFil === "setup") return;
+  const all = (SD.leads || []).filter(x => x.type === "app");
+  const l = all.filter(x => aFil === "all" || (aFil === "work" ? ["accepted", "paid", "applied", "action", "processing"].includes(x.status) : x.status === aFil));
+  $("apps").innerHTML = l.length ? `<div class="lgrid">${l.map(x => {
+    const wa = `https://wa.me/91${esc(x.phone)}?text=${encodeURIComponent("Hi " + x.name + ", this is NETZONE about your " + x.item + " application.")}`;
+    const fl = Object.entries(x.fields || {}).filter(([, v]) => v);
+    return `<div class="o ${x.status === "done" ? "completed" : x.status === "rejected" ? "cancelled" : x.status === "new" ? "paid" : "ready"}" data-id="${x.id}">
+    <div class="oh"><b>${esc(x.name)}</b><span class="badge">${esc(x.item)}</span></div>
+    <div class="mut">${when(x.createdMs)} · <b>${AST[x.status] || x.status}</b>${x.custHidden ? ` · <span title="Customer removed it from their list">🙈 hidden by customer</span>` : ""}</div>
+    ${x.qr ? `<div style="font-size:13.5px">📸 QR sent${x.qr.note ? ": " + esc(x.qr.note) : ""}${x.actionDoneMs ? " · <b style='color:#0f7a3d'>customer says done ✓</b>" : ""} <button data-qrclear style="font-size:12px;padding:4px 8px">remove</button></div>` : ""}
+    <div class="del">${callBtn(x.phone)}</div>
+    ${x.counter ? `<div style="font-size:13px;font-weight:700;color:#0f7a3d">💵 Counter: ${esc(x.counter)} – cash</div>` : ""}
+    ${(x.fillMissing || []).length ? `<div class="otpw">⚠ Documents లో దొరకని వివరాలు: <b>${esc(x.fillMissing.join(", "))}</b> – customer కి call చేసి అడుగు${x.fillErr ? ` <span class="mut">(auto fill: ${esc({ nokey: "AI key లేదు", badkey: "AI key తప్పు", balance: "AI balance అయిపోయింది", net: "network", ai: "AI error" }[x.fillErr] || x.fillErr)})</span>` : ""}</div>` : ""}
+    ${x.payNow && !x.paid && x.status !== "rejected" ? `<div class="otpw" style="background:#fde7e5;color:#8a1a10">💰 Payment ఇంకా రాలేదు – payment అయ్యాకే apply చెయ్యి</div>` : ""}
+    ${x.af && x.af.running ? `<div class="afrun">🔴 Application running${x.af.step ? " · " + esc(x.af.step) : ""} · ${when(x.af.at)} <button data-afstop style="font-size:12px;padding:4px 8px">Stop</button></div>` : ""}
+    ${x.otp && x.otp.got && Date.now() - x.otp.got < 15 * 60e3 ? `<div class="otpbox">🔑 OTP<b>${esc(x.otp.code)}</b><button class="cp big" data-copy="${esc(x.otp.code)}">📋 Copy</button></div>` : x.otp && x.otp.asked && Date.now() - x.otp.asked < 15 * 60e3 ? `<div class="otpw">⏳ Customer OTP కోసం wait చేస్తున్నాం…</div>` : ""}
+    ${x.preview ? `<div style="font-size:14px">👀 Preview పంపాం · ${x.preview.ans === "ok" ? "<b style='color:#0f7a3d'>✅ Customer: OK – submit చెయ్యి</b>" : x.preview.ans === "change" ? `<b style='color:#b42318'>✏️ మార్చమన్నారు: ${esc(x.preview.ansNote || "")}</b>` : "customer చూడాలి…"}</div>` : ""}
+    ${x.breakdown ? `<div class="lines" style="font-size:13.5px">🧾 ${x.applicant ? `<b>${esc(x.applicant.cat)}${x.applicant.gender === "female" ? " · Woman" : ""}${x.applicant.pwd ? " · PwD" : ""}</b> · ` : ""}${x.breakdown.map(l => `${{ govt: "Govt fee", app: "Our charge", ai: "AI charge" }[l.k]} ₹${l.amount}`).join(" + ")}${x.govtKnown ? "" : " + govt fee (set below)"}</div>` : ""}
+    ${fl.length ? `<table style="width:100%;margin:6px 0;font-size:14px">${fl.map(([k, v]) => `<tr><td class="mut" style="padding:3px 6px 3px 0">${esc((x.fieldNames || {})[k] || k)}</td><td style="padding:3px 0"><b>${esc(v)}</b></td></tr>`).join("")}</table>` : ""}
+    <div style="display:flex;gap:6px;flex-wrap:wrap;margin:6px 0">${(x.files || []).map((f, i) => f.deleted ? `<span class="mut" style="font-size:13px">🗑 ${esc(f.name)}</span>` : `<button data-f="${i}" style="font-size:13.5px" title="${esc(f.name)}">${/pdf/.test(f.type) ? "📄" : "🖼"} ${esc(((x.docNames || {})[f.key] || f.key).split(" (")[0].slice(0, 28))}</button>`).join("")}
+      ${x.filesPurged ? `<span class="mut" style="font-size:13px">(documents deleted automatically)</span>` : ""}</div>
+    ${x.ack ? `<div style="font-size:14px">📄 Acknowledgement sent: <button data-f="ack" style="font-size:13px">${esc(x.ack.name)}</button></div>` : ""}
+    ${x.paid ? `<div style="color:#0f7a3d"><b>💰 Paid ₹${(x.paid.amount || x.payAmount) / 100} · ${x.paid.via}</b></div>` : x.payAmount ? `<div>To pay: <b>₹${x.payAmount / 100}</b>${x.payNow ? " (online)" : ""}</div>` : ""}
+    ${x.refund ? `<div style="background:${x.refund.status === "failed" || x.refund.status === "todo" ? "#fde7e5;color:#8a1a10" : "#e6f6ec;color:#0f7a3d"};padding:6px 10px;border-radius:10px;margin-top:4px;font-weight:700">↩️ Refund ₹${x.refund.amount / 100} · ${x.refund.via === "razorpay" ? (x.refund.status === "failed" ? "Razorpay refund FAILED – " + esc(x.refund.err || "") + " – refund from Razorpay dashboard" : "Razorpay refund started (5–7 days)") : x.refund.status === "done" ? "returned by shop ✓" : "cash / UPI – return it by hand"}${x.refund.via === "manual" && x.refund.status !== "done" ? ` <button data-refdone>✓ Returned</button>` : ""}</div>` : ""}
+    ${x.adminNote ? `<div>💬 ${esc(x.adminNote)}</div>` : ""}
+    ${x.status !== "rejected" ? `<div class="grid2" style="grid-template-columns:110px 1fr;gap:6px;margin-top:6px"><input type="number" placeholder="Fee ₹" data-amt value="${x.payAmount && !x.paid ? x.payAmount / 100 : ""}" ${x.paid ? "disabled" : ""}><input placeholder="Message to customer (e.g. application no.)" data-note value="${esc(x.adminNote || "")}"></div>` : ""}
+    <div class="acts">
+      ${x.status === "new" ? `<button class="g" data-act="accepted">✅ Accept</button>` : ""}
+      ${["new", "accepted", "paid"].includes(x.status) ? `<button class="b" data-act="applied">📤 Submitted</button>` : ""}
+      ${["applied", "accepted", "paid", "action"].includes(x.status) ? `<button data-act="processing">⏳ In process</button>` : ""}
+      ${x.status !== "done" && x.status !== "rejected" ? `<label style="display:inline-flex;align-items:center;gap:4px;padding:9px 12px;border-radius:12px;background:#fff3c4;color:#5a4300;font-weight:800;cursor:pointer">📸 Send QR<input type="file" accept="image/*" data-qr hidden></label>` : ""}
+      ${x.status !== "done" && x.status !== "rejected" ? `<button class="g" data-act="done">🎉 Success</button><button class="r" data-act="rejected">❌ Reject</button>` : `<button data-act="new">↩ Reopen</button>`}
+      ${!x.paid && x.status !== "rejected" ? `<button data-cash>💵 Cash paid</button>` : ""}
+      ${x.status !== "done" && x.status !== "rejected" ? `<button data-otpask>🔑 Ask OTP</button>` : ""}
+      <label class="b" style="display:inline-flex;align-items:center;gap:4px;padding:9px 12px;border-radius:12px;background:#e5d4ff;color:#3b1470;font-weight:800;cursor:pointer">📄 Upload printout / ack<input type="file" accept="image/*,application/pdf" data-ack hidden></label>
+      <a href="${wa}" target="_blank" rel="noopener">💬 WhatsApp</a><button class="r" data-lx>🗑</button></div></div>`; }).join("")}</div>` : `<div class="empty">No applications here</div>`;
+}
+$("aFilter").onclick = async e => {
+  const b = e.target.closest("button"); if (!b) return; aFil = b.dataset.a; $("aFilter").querySelectorAll("button").forEach(x => x.classList.toggle("on", x === b));
+  $("apps").hidden = aFil === "setup"; $("appSetup").hidden = aFil !== "setup";
+  if (aFil === "setup") loadAppSetup(); else drawApps();
+};
+$("aReload").onclick = loadSvc;
+function openBlob(name, type, b64) {
+  const bin = atob(b64), u8 = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) u8[i] = bin.charCodeAt(i);
+  const url = URL.createObjectURL(new Blob([u8], { type })), w = window.open(url, "_blank");
+  if (!w) { const a = document.createElement("a"); a.href = url; a.download = name; document.body.appendChild(a); a.click(); a.remove(); }
+  setTimeout(() => URL.revokeObjectURL(url), 60000);
+}
+$("apps").addEventListener("change", async e => {
+  const qi = e.target.closest("[data-qr]");
+  if (qi && qi.files[0]) {
+    const id = qi.closest("[data-id]").dataset.id, f = qi.files[0];
+    const note = prompt("Message for the customer (e.g. 'Scan within 10 minutes – keep face in light')", "Scan this QR with your phone camera and take your live photo.");
+    if (note === null) { qi.value = ""; return; }
+    try { if (f.size > 3 * 1048576) throw Error("Image must be under 3 MB"); const data = await fileB64(f); await call("appQr", { id, data, note }); toast("QR sent to customer 📸"); await loadSvc(); }
+    catch (er) { alert(er.message); } finally { qi.value = ""; }
+    return;
+  }
+  const inp = e.target.closest("[data-ack]"); if (!inp || !inp.files[0]) return;
+  const id = inp.closest("[data-id]").dataset.id, f = inp.files[0];
+  try { if (f.size > 8 * 1048576) throw Error("File must be under 8 MB"); const data = await fileB64(f); await call("appAck", { id, name: f.name, data }); toast("Acknowledgement sent to customer 📄"); await loadSvc(); }
+  catch (er) { alert(er.message); } finally { inp.value = ""; }
+});
+$("apps").onclick = async e => {
+  const card = e.target.closest("[data-id]"); if (!card) return; const id = card.dataset.id;
+  const fb = e.target.closest("[data-f]"), act = e.target.closest("[data-act]"), cash = e.target.closest("[data-cash]"), del = e.target.closest("[data-lx]");
+  if (e.target.closest("[data-qrclear]")) { try { await call("appQr", { id, clear: true }); await loadSvc(); } catch (er) { alert(er.message); } return; }
+  { const cp = e.target.closest("[data-copy]"); if (cp) { stopAlarm(); copyTxt(cp.dataset.copy).then(ok => { const o = cp.textContent; cp.textContent = ok ? "✓ Copied" : cp.dataset.copy; setTimeout(() => cp.textContent = o, 1600); }); return; } }
+  if (e.target.closest("[data-afstop]")) { try { await call("appAfStop", { id }); await loadSvc(); pollCounts(); } catch (er) { alert(er.message); } return; }
+  if (e.target.closest("[data-otpask]")) { const note = prompt("Customer కి message (optional):", "Your OTP has come to your mobile – type it here for your application."); if (note === null) return;
+    try { const r = await call("appOtpAsk", { id, note }); toast(r.push ? "🔑 Customer కి OTP notification వెళ్ళింది" : "⚠️ Customer notification ON చేయలేదు – call చేసి My requests లో OTP టైప్ చేయమని చెప్పు"); await loadSvc(); } catch (er) { alert(er.message); } return; }
+  const amtI = card.querySelector("[data-amt]"), noteI = card.querySelector("[data-note]");
+  try {
+    if (fb) { fb.disabled = true; const r = await call("appFileGet", { id, idx: fb.dataset.f === "ack" ? "ack" : +fb.dataset.f }); fb.disabled = false; openBlob(r.name, r.type, r.data); }
+    if (act && act.dataset.act === "rejected" && /Paid ₹/.test(card.textContent) && !/Refund ₹/.test(card.textContent) && !confirm("Customer already paid. Reject + REFUND the money to the customer?\n(Online payment: refunded automatically through Razorpay. Cash / UPI: you return it by hand.)")) return;
+    if (act) { const r = await call("leadSet", { id, status: act.dataset.act, note: noteI ? noteI.value : undefined, payAmount: amtI && !amtI.disabled ? amtI.value : undefined }); await loadSvc(); if (r.refund) toast(r.refund.status === "failed" ? "⚠️ Razorpay refund failed – do it in the Razorpay dashboard" : r.refund.via === "razorpay" ? "↩️ Refund started ✓" : "↩️ Return the cash / UPI to the customer"); else if (r.pushed) toast("Customer notified 🔔"); }
+    if (e.target.closest("[data-refdone]")) { await call("leadRefundDone", { id }); await loadSvc(); toast("Marked as returned ✓"); return; }
+    if (cash) { const a = prompt("Cash received ₹", amtI && amtI.value ? amtI.value : ""); if (a === null) return; await call("leadCash", { id, amount: a }); await loadSvc(); }
+    if (del && confirm("Delete this application and its record?")) { await call("leadDel", { id }); await loadSvc(); }
+  } catch (er) { if (fb) fb.disabled = false; alert(er.message); }
+};
+// services list editor
+const linesOf = (arr, isDoc) => (arr || []).map(x => [x.en, x.te || "", x.req ? "*" : "", isDoc ? (x.kind === "img" ? "img" : "") : x.type === "select" ? "select: " + (x.opts || []).join(", ") : x.type].join(" | ").replace(/( \| )+$/, "")).join("\n");
+function parseLines(txt, old, isDoc) {
+  return String(txt).split("\n").map(s => s.trim()).filter(Boolean).map((ln, i) => {
+    const p = ln.split("|").map(x => x.trim()), prev = (old || []).find(o => o.en === p[0]) || (old || [])[i];
+    const k = prev && prev.en === p[0] ? prev.k : (p[0].replace(/[^A-Za-z0-9]/g, "").slice(0, 16) || "x") + i;
+    return isDoc ? { k, en: p[0], te: p[1] || "", req: p[2] === "*", kind: p[3] === "img" ? "img" : "any" } : { k, en: p[0], te: p[1] || "", req: p[2] === "*", type: /^select\s*:/i.test(p[3] || "") ? "select" : ["text", "textarea", "date", "number"].includes(p[3]) ? p[3] : "text", ...(/^select\s*:/i.test(p[3] || "") ? { opts: p[3].replace(/^select\s*:/i, "").split(",").map(o => o.trim()).filter(Boolean) } : {}) };
+  });
+}
+function drawAppList() {
+  $("appList").innerHTML = APPS.apps.map((a, i) => `<details class="card" style="background:#faf7ff;margin:8px 0" data-i="${i}"><summary style="cursor:pointer;font-weight:800">${esc(a.icon)} ${esc(a.en)} ${a.on ? "" : "<span class='mut'>(off)</span>"} ${a.fee ? `· ₹${a.fee / 100}` : ""}</summary>
+    <div class="grid2" style="margin-top:8px">
+      <div class="fl"><label>Name (English)</label><input data-k="en" value="${esc(a.en)}"></div><div class="fl"><label>Name (తెలుగు)</label><input data-k="te" value="${esc(a.te)}"></div>
+      <div class="fl"><label>Icon</label><input data-k="icon" value="${esc(a.icon)}" style="max-width:90px"></div>
+      <div class="fl"><label>Group</label><select data-k="cat">${[["id", "🪪 ID cards"], ["cert", "📜 Certificates"], ["job", "💼 Jobs"], ["other", "📝 Other"]].map(([v, n]) => `<option value="${v}" ${a.cat === v ? "selected" : ""}>${n}</option>`).join("")}</select></div>
+      <div class="fl"><label>Fee ₹ (0 = tell after checking)</label><input data-k="fee" type="number" min="0" value="${a.fee / 100}"></div>
+      <div class="fl"><label>&nbsp;</label><label style="display:flex;gap:6px;align-items:center"><input type="checkbox" data-k="payNow" style="width:auto" ${a.payNow ? "checked" : ""}> Customer pays online when sending</label>
+        <label style="display:flex;gap:6px;align-items:center"><input type="checkbox" data-k="on" style="width:auto" ${a.on ? "checked" : ""}> Show on website</label></div>
+      <div class="fl" style="grid-column:1/-1"><label>Note shown to customer</label><textarea data-k="note" rows="2">${esc(a.note)}</textarea></div>
+      <div class="fl"><label>Documents</label><textarea data-k="docs" rows="7" style="font-family:monospace;font-size:13px!important">${esc(linesOf(a.docs, true))}</textarea></div>
+      <div class="fl"><label>Questions</label><textarea data-k="fields" rows="7" style="font-family:monospace;font-size:13px!important">${esc(linesOf(a.fields, false))}</textarea></div>
+    </div><button class="r" data-rm="${i}">🗑 Remove this service</button></details>`).join("");
+  $("appList").querySelectorAll("[data-rm]").forEach(b => b.onclick = () => { if (confirm("Remove this service?")) { readAppList(); APPS.apps.splice(+b.dataset.rm, 1); drawAppList(); } });
+  drawAppQuick();
+}
+// one simple table: ON / OFF · price (0 = Free) · pay first – same values as the boxes below
+function drawAppQuick() {
+  const cats = { id: "🪪 ID cards", cert: "📜 Certificates", job: "💼 Jobs", other: "📝 Other" };
+  const td = "padding:7px 8px;border-bottom:1px solid #eee;vertical-align:middle;text-align:left";
+  $("appQuick").innerHTML = `<table style="width:100%;border-collapse:collapse;font-size:15px;min-width:560px">
+    <tr style="background:#f1ebff;text-align:left"><th style="${td}">ON</th><th style="${td}">Service</th><th style="${td}">ధర ₹ <span class="mut" style="font-weight:400">(0 = Free)</span></th><th style="${td}">ముందే payment</th></tr>
+    ${["id", "cert", "job", "other"].map(c => { const rows = APPS.apps.map((a, i) => [a, i]).filter(([a]) => (a.cat || "other") === c); return rows.length ? `<tr><td colspan="4" style="${td};background:#faf7ff;font-weight:800">${cats[c]}</td></tr>` + rows.map(([a, i]) => `<tr data-qi="${i}" data-had-fee="${a.fee ? 1 : ""}" style="${a.on ? "" : "opacity:.5"}">
+      <td style="${td}"><input type="checkbox" data-q="on" ${a.on ? "checked" : ""} style="width:22px;height:22px"></td>
+      <td style="${td};font-weight:700">${esc(a.icon)} ${esc(a.te || a.en)}<div class="mut" style="font-weight:400;font-size:12px">${esc(a.en)}</div></td>
+      <td style="${td}"><input type="number" min="0" data-q="fee" value="${a.fee / 100}" style="width:90px"> <span data-q="free" class="${a.fee ? "mut" : "okm"}">${a.fee ? "" : "Free"}</span></td>
+      <td style="${td}"><input type="checkbox" data-q="payNow" ${a.payNow ? "checked" : ""} ${a.fee ? "" : "disabled"} style="width:22px;height:22px"></td></tr>`).join("") : ""; }).join("")}
+  </table>
+  <div class="acts" style="margin-top:8px"><span id="appQuickMsg" class="mut">మార్చగానే ఆటోమేటిక్ గా save అవుతుంది ✓</span><div class="mut" style="margin-top:4px">ON tick తీసేస్తే website లో కనపడదు · ధర 0 = Free · "ముందే payment" tick ఉంటే customer pay చేశాకే application వస్తుంది</div></div>`;
+}
+$("appQuick").addEventListener("input", e => {
+  const tr = e.target.closest("[data-qi]"); if (!tr) return;
+  const i = +tr.dataset.qi, d = $("appList").querySelector(`details[data-i="${i}"]`), q = k => tr.querySelector(`[data-q="${k}"]`), g = k => d && d.querySelector(`[data-k="${k}"]`);
+  const fee = Math.max(0, parseFloat(q("fee").value || "0") || 0);
+  if (g("fee")) g("fee").value = fee; if (g("on")) g("on").checked = q("on").checked;
+  q("payNow").disabled = !fee; if (!fee) q("payNow").checked = false; if (g("payNow")) g("payNow").checked = q("payNow").checked;
+  if (fee && !tr.dataset.hadFee && e.target === q("fee")) { q("payNow").checked = true; if (g("payNow")) g("payNow").checked = true; }   // price added → take payment first by default
+  tr.dataset.hadFee = fee ? "1" : "";
+  q("free").textContent = fee ? "" : "Free"; q("free").className = fee ? "mut" : "okm"; tr.style.opacity = q("on").checked ? "" : ".5";
+  quickAutoSave();
+});
+// every change saves by itself – no need to look for a Save button
+let quickT = 0;
+function quickAutoSave() {
+  clearTimeout(quickT); const m = $("appQuickMsg"); if (m) m.innerHTML = "⏳ Saving…";
+  quickT = setTimeout(async () => {
+    try { readAppList(); APPS = await call("appsSet", { apps: APPS.apps, presets: $("presets").value }); if ($("appQuickMsg")) $("appQuickMsg").innerHTML = '<span class="okm">✅ Saved – website లో 1 నిమిషంలో మారుతుంది</span>'; }
+    catch (er) { if ($("appQuickMsg")) $("appQuickMsg").innerHTML = `<span class="err">⚠ Save కాలేదు: ${esc(er.message)}</span>`; }
+  }, 900);
+}
+$("appQuick").addEventListener("click", async e => { if (!e.target.closest("#appQuickSave")) return; $("svSave").click(); $("appsSave").click(); setTimeout(() => { const m = $("appsMsg"); if (m && $("appQuickMsg")) $("appQuickMsg").innerHTML = m.innerHTML || "Saving…"; }, 1800); });
+function readAppList() {
+  $("appList").querySelectorAll("details[data-i]").forEach(d => {
+    const a = APPS.apps[+d.dataset.i], g = k => d.querySelector(`[data-k="${k}"]`);
+    Object.assign(a, { en: g("en").value, te: g("te").value, icon: g("icon").value, cat: g("cat").value, fee: Math.round(parseFloat(g("fee").value || "0") * 100), payNow: g("payNow").checked, on: g("on").checked, note: g("note").value,
+      docs: parseLines(g("docs").value, a.docs, true), fields: parseLines(g("fields").value, a.fields, false) });
+  });
+}
+async function afInfo() { try { const r = await call("afKeyInfo"); $("afInfo").innerHTML = r.on ? `✅ Key ఉంది (${new Date(r.atMs).toLocaleDateString("en-IN")}) – extension పనిచేస్తుంది.` : "⚪ Key లేదు – extension పనిచేయదు."; } catch (e) { $("afInfo").textContent = e.message; } }
+$("afNew").onclick = async () => { if (!confirm("కొత్త key చేస్తే పాత key పనిచేయదు. చేయాలా?")) return; try { const r = await call("afKeyNew"); $("afKey").textContent = r.key; $("afKeyBox").hidden = false; afInfo(); } catch (e) { alert(e.message); } };
+$("afCopy").onclick = () => copyTxt($("afKey").textContent).then(ok => { $("afCopy").textContent = ok ? "✓ Copied" : "Copy failed"; });
+$("afOff").onclick = async () => { if (!confirm("Extension ఆపేయాలా?")) return; try { await call("afKeyOff"); $("afKeyBox").hidden = true; afInfo(); } catch (e) { alert(e.message); } };
+async function aiInfo() { $("aiInfo").textContent = "🪄 Customer auto fill: చెక్ చేస్తున్నాం…";
+  try { const r = await call("aiFillStatus"); $("aiInfo").innerHTML = r.ok ? "🪄 Customer auto fill: ✅ పనిచేస్తోంది" : "🪄 Customer auto fill: ❌ " + ({ nokey: "AI key లేదు – Notices → AI settings లో Anthropic key పెట్టు", badkey: "AI key తప్పు – కొత్త key పెట్టు", balance: "Anthropic balance అయిపోయింది – console.anthropic.com లో credit వేయి", net: "server నుండి AI కి చేరలేదు", ai: "AI error" }[r.why] || r.why) + (r.detail ? ` <span class="mut">(${esc(r.detail)})</span>` : ""); }
+  catch (e) { $("aiInfo").textContent = "🪄 " + e.message; } }
+function ctrHere() { let c = null; try { c = JSON.parse(localStorage.getItem("nzCounter") || "null"); } catch {}
+  $("ctrHere").innerHTML = c ? `✅ ఈ device counter mode లో ఉంది: <b>${esc(c.name)}</b>` : "⚪ ఈ device counter mode లో లేదు"; }
+async function ctrList() { try { const r = await call("counterList"); $("ctrList").innerHTML = r.devices.length ? "Counter devices: " + r.devices.map(d => `${esc(d.name)} <button class="r" data-ctroff="${d.id}" style="font-size:11px;padding:3px 7px">⛔</button>`).join(" · ") : ""; } catch (e) { $("ctrList").textContent = e.message; } }
+$("ctrOn").onclick = async () => { try { const r = await call("counterNew", { name: $("ctrName").value.trim() || "Shop counter" }); localStorage.setItem("nzCounter", JSON.stringify({ t: r.token, name: r.name })); ctrHere(); ctrList(); toast("💵 Counter mode ON – ఇప్పుడు website నుండి apply చేస్తే cash"); } catch (e) { alert(e.message); } };
+$("ctrOffHere").onclick = () => { localStorage.removeItem("nzCounter"); ctrHere(); };
+$("ctrList").onclick = async e => { const b = e.target.closest("[data-ctroff]"); if (!b || !confirm("ఈ device counter mode ఆపేయాలా?")) return; try { await call("counterOff", { id: b.dataset.ctroff }); ctrList(); } catch (er) { alert(er.message); } };
+async function loadAppSetup() { afInfo(); aiInfo(); ctrHere(); ctrList(); try { APPS = await call("appsGet"); } catch (e) { return alert(e.message); } drawAppList(); $("presets").value = APPS.presets; loadForms(); }
+let FORMS = [];
+async function loadForms() { try { FORMS = (await call("formsGet")).forms; } catch (e) { FORMS = []; } drawForms(); }
+function drawForms() {
+  const opts = id => `<option value="">– Other online service –</option>` + (APPS ? APPS.apps : []).map(a => `<option value="${esc(a.id)}"${a.id === id ? " selected" : ""}>${esc(a.icon + " " + a.en)}</option>`).join("");
+  $("formList").innerHTML = FORMS.map((f, i) => `<div class="card" style="background:#faf7ff;margin:8px 0" data-fi="${i}"><div class="grid2">
+    <div class="fl"><label>Form name (English)</label><input data-k="title" value="${esc(f.title)}"></div><div class="fl"><label>Name (తెలుగు)</label><input data-k="te" value="${esc(f.te || "")}"></div>
+    <div class="fl"><label>Group (e.g. Certificates, Scholarship, Bank)</label><input data-k="group" value="${esc(f.group || "Forms")}"></div>
+    <div class="fl"><label>"Fill online" opens</label><select data-k="appId">${opts(f.appId)}</select></div>
+    <div class="fl" style="grid-column:1/-1"><label>Note for customer</label><input data-k="note" value="${esc(f.note || "")}"></div></div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">${f.pdf ? `<span class="okm">📄 PDF uploaded (${Math.round((f.size || 0) / 1024)} KB)</span>` : `<span class="err">No PDF yet</span>`}
+      <label class="b" style="display:inline-flex;gap:4px;padding:9px 12px;border-radius:12px;background:#e5d4ff;color:#3b1470;font-weight:800;cursor:pointer">⬆️ ${f.pdf ? "Replace" : "Upload"} PDF<input type="file" accept="application/pdf" data-fup="${i}" hidden></label>
+      <label style="display:flex;gap:6px;align-items:center"><input type="checkbox" data-k="on" style="width:auto" ${f.on !== false ? "checked" : ""}> Show on website</label>
+      <button class="g" data-fsave="${i}">💾 Save</button><button class="r" data-fdel="${i}">🗑</button></div></div>`).join("") || `<p class="mut">No forms yet.</p>`;
+}
+const readForm = i => { const d = document.querySelector(`[data-fi="${i}"]`), g = k => d.querySelector(`[data-k="${k}"]`); return { ...FORMS[i], title: g("title").value, te: g("te").value, group: g("group").value, appId: g("appId").value, note: g("note").value, on: g("on").checked }; };
+$("formAdd").onclick = () => { FORMS.push({ id: "f" + Date.now().toString(36), title: "", te: "", group: "Certificates", appId: "cert", note: "", on: true }); drawForms(); };
+$("formList").onclick = async e => {
+  const sv = e.target.closest("[data-fsave]"), dl = e.target.closest("[data-fdel]");
+  try {
+    if (sv) { FORMS = (await call("formSave", { form: readForm(+sv.dataset.fsave) })).forms; drawForms(); $("formMsg").innerHTML = '<span class="okm">Saved ✓</span>'; }
+    if (dl && confirm("Delete this form?")) { FORMS = (await call("formDel", { form: FORMS[+dl.dataset.fdel] })).forms; drawForms(); }
+  } catch (er) { $("formMsg").innerHTML = `<span class="err">${esc(er.message)}</span>`; }
+};
+$("formList").addEventListener("change", async e => {
+  const inp = e.target.closest("[data-fup]"); if (!inp || !inp.files[0]) return;
+  const i = +inp.dataset.fup, f = inp.files[0];
+  try { if (f.size > 8 * 1048576) throw Error("PDF must be under 8 MB"); const data = await fileB64(f); FORMS = (await call("formUpload", { form: readForm(i), data })).forms; drawForms(); $("formMsg").innerHTML = '<span class="okm">PDF uploaded ✓</span>'; }
+  catch (er) { $("formMsg").innerHTML = `<span class="err">${esc(er.message)}</span>`; } finally { inp.value = ""; }
+});
+$("appPayAll").onclick = () => {
+  const zero = [];
+  document.querySelectorAll("#appList details").forEach(d => { const c = d.querySelector('[data-k="payNow"]'), f = d.querySelector('[data-k="fee"]'); if (c) c.checked = true; if (f && !(+f.value > 0)) zero.push(d.querySelector("summary").textContent.trim()); });
+  readAppList(); APPS.apps.forEach(a => { if (a.fee > 0) a.payNow = true; }); drawAppList();
+  alert("✅ ధర ఉన్న అన్ని services కి 'ముందే payment' టిక్ అయింది. ఇప్పుడు కింద Save నొక్కు." + (zero.length ? "\n\n⚠ ఈ services కి Fee ₹0 ఉంది – fee పెడితేనే ముందే payment అడుగుతుంది:\n• " + zero.slice(0, 12).join("\n• ") : ""));
+};
+$("appAdd").onclick = () => { readAppList(); APPS.apps.push({ id: "svc" + Date.now().toString(36), cat: "other", icon: "📝", en: "New service", te: "", fee: 0, payNow: false, on: true, note: "", fields: [{ k: "fullName", en: "Full name", te: "పూర్తి పేరు", req: true, type: "text" }], docs: [{ k: "doc1", en: "Document", te: "డాక్యుమెంట్", req: true, kind: "any" }] }); drawAppList(); $("appList").lastElementChild.open = true; };
+$("appsSave").onclick = async () => {
+  readAppList(); $("appsMsg").textContent = "";
+  try { APPS = await call("appsSet", { apps: APPS.apps, presets: $("presets").value }); drawAppList(); $("appsMsg").innerHTML = '<span class="okm">Saved ✓</span>'; }
+  catch (e) { $("appsMsg").innerHTML = `<span class="err">${esc(e.message)}</span>`; }
+};
+
+/* ---------- 🐞 problems ---------- */
+$("errLoad").onclick = async () => { try { const r = await call("errorsGet");
+  $("errList").innerHTML = r.errors.length ? r.errors.map(e => `<div style="border-top:1px solid #eee;padding:6px 0"><b>${e.kind === "website" ? "🌐 Website" : "⚙️ Server"}</b> · ${new Date(e.atMs).toLocaleString("en-IN")} · ${esc(e.label || e.page || "")}<br><span style="color:#b00">${esc(e.msg)}</span>${e.src ? `<br><span class="mut">${esc(e.src)}:${e.line}</span>` : ""}${e.ua ? `<br><span class="mut">${esc(e.ua.slice(0, 90))}</span>` : ""}</div>`).join("") : "<span class='okm'>✓ No problems recorded</span>"; } catch (e) { $("errList").textContent = "⚠ " + e.message; } };
+$("errClear").onclick = async () => { if (!confirm("Clear the problem list?")) return; try { await call("errorsClear"); $("errList").innerHTML = "<span class='okm'>Cleared ✓</span>"; } catch (e) { alert(e.message); } };
+
+/* ---------- badges, sound, notifications, install ---------- */
+let lastNewest = +(localStorage.getItem("nzAdmNewest") || 0), cnt = { newLeads: 0, pendingListings: 0 };
+function setBadge(id, n) { const e = $(id); if (!e) return; e.hidden = !n; e.textContent = n > 99 ? "99+" : n; }
+function badges() {
+  let apps = 0, reqs = cnt.newLeads;
+  if (SD) { reqs = (SD.leads || []).filter(x => x.status === "new" && x.type !== "app").length; apps = (SD.leads || []).filter(x => x.status === "new" && x.type === "app").length; cnt.newLeads = reqs + apps; cnt.pendingListings = (SD.listings || []).filter(x => x.status === "pending").length; }
+  setBadge("rqN", reqs); setBadge("apN", apps); setBadge("phN", cnt.pendingListings);
+  if (cnt.draftNotices != null && !NTS) setBadge("ntN", cnt.draftNotices);
+  try { if (navigator.setAppBadge) navigator.setAppBadge(cnt.newLeads + cnt.pendingListings + (window._todo || 0)).catch(() => {}); } catch {}
+}
+async function copyTxt(t) {
+  try { await navigator.clipboard.writeText(t); return true; } catch {}
+  try { const a = document.createElement("textarea"); a.value = t; a.style.position = "fixed"; a.style.opacity = "0"; document.body.appendChild(a); a.select(); const ok = document.execCommand("copy"); a.remove(); return ok; } catch { return false; }
+}
+// loud siren for payments / new requests – keeps ringing (max 30 s) until tapped
+let alarmT = null, alarmCtx = null;
+function alarm(secs) {
+  if (!sound) return; stopAlarm();
+  try { alarmCtx = new (window.AudioContext || window.webkitAudioContext)(); } catch { return; }
+  const c = alarmCtx, end = c.currentTime + (secs || 30);
+  const o = c.createOscillator(), g = c.createGain(); o.type = "square"; o.connect(g); g.connect(c.destination); g.gain.value = 0.5;
+  for (let t = c.currentTime; t < end; t += 0.9) { o.frequency.setValueAtTime(960, t); o.frequency.setValueAtTime(1420, t + 0.45); }
+  o.start(); o.stop(end);
+  try { navigator.vibrate && navigator.vibrate([600, 250, 600, 250, 900]); } catch {}
+  alarmT = setTimeout(stopAlarm, (secs || 30) * 1000);
+  const stop = () => { stopAlarm(); document.removeEventListener("pointerdown", stop, true); };
+  document.addEventListener("pointerdown", stop, true);
+}
+function stopAlarm() { clearTimeout(alarmT); alarmT = null; try { alarmCtx && alarmCtx.close(); } catch {} alarmCtx = null; }
+function ding() {
+  try { const c = new (window.AudioContext || window.webkitAudioContext)(); [0, .18, .36].forEach((d, i) => { const o = c.createOscillator(), g = c.createGain(); o.frequency.value = [880, 1175, 1568][i]; o.connect(g); g.connect(c.destination);
+    g.gain.setValueAtTime(.0001, c.currentTime + d); g.gain.exponentialRampToValueAtTime(.4, c.currentTime + d + .02); g.gain.exponentialRampToValueAtTime(.0001, c.currentTime + d + .3); o.start(c.currentTime + d); o.stop(c.currentTime + d + .32); }); } catch {}
+}
+async function pollCounts() {
+  try {
+    const r = await call("counts"); cnt = r; badges(); afWatch(r);
+    if (lastUpi === -1) lastUpi = r.upiNewest || 0;
+    if (r.newest > lastNewest) {
+      if (lastNewest) { alarm(12); try { if (Notification.permission === "granted") new Notification("📥 New request · NETZONE", { body: `${r.newLeads} new request(s) waiting`, icon: "/icon-192.png" }); } catch {} if (!$("t-requests").hidden) loadSvc(); }
+      lastNewest = r.newest; localStorage.setItem("nzAdmNewest", String(r.newest));
+    }
+    // customer says "paid by UPI" → loud siren until the shop taps the screen
+    if ((r.upiNewest || 0) > lastUpi) {
+      if (lastUpi >= 0) { alarm(30); toast(`🔔 UPI payment to check (${r.upiWait})`);
+        try { if (Notification.permission === "granted") new Notification("🔔 UPI payment – check & confirm", { body: `${r.upiWait} payment(s) waiting for ✅ Received`, icon: "/admin-192.png", tag: "nz-upi", renotify: true, requireInteraction: true, vibrate: [600, 250, 600, 250, 900] }); } catch {}
+        if (!$("t-requests").hidden) loadSvc(); }
+      lastUpi = r.upiNewest || 0;
+    }
+    // still waiting? ring again every 15 minutes until the requests are opened (accepted / rejected)
+    if (r.newLeads > 0 && r.oldestNewMs && Date.now() - r.oldestNewMs > 15 * 60e3 && Date.now() - lastNag > 15 * 60e3) {
+      lastNag = Date.now(); if (sound) { ding(); setTimeout(ding, 700); }
+      const mins = Math.round((Date.now() - r.oldestNewMs) / 60e3);
+      try { if (Notification.permission === "granted") new Notification("⏳ Customer waiting – request pending", { body: `${r.newLeads} request(s) not opened · oldest ${mins} min`, icon: "/icon-192.png", tag: "nz-wait", renotify: true }); } catch {}
+      toast(`⏳ ${r.newLeads} customer request(s) waiting for ${mins} min`);
+    }
+  } catch {}
+}
+let lastNag = 0, lastUpi = -1, lastOtp = -1, lastPv = -1, afFast = null;
+function afWatch(r) {   // red banner while an application is running on the portal + siren when the customer sends the OTP / answers the preview
+  const run = r.afRunning || [];
+  $("afBar").hidden = !run.length;
+  $("afBar").innerHTML = run.map(a => `🔴 Application running: <b>${esc(a.name)}</b> · ${esc(a.item)}${a.step ? " · " + esc(a.step) : ""} · ${Math.max(1, Math.round((Date.now() - a.at) / 60e3))} min · ${callBtn(a.phone)} <button data-afgo>Open</button>`).join("<br>");
+  if (lastOtp >= 0 && (r.otpNewest || 0) > lastOtp) { alarm(20); toast("🔑 Customer OTP వచ్చింది!"); try { if (Notification.permission === "granted") new Notification("🔑 Customer OTP వచ్చింది", { icon: "/admin-192.png", tag: "nz-otp", renotify: true, requireInteraction: true }); } catch {} loadSvc(); }
+  if (lastPv >= 0 && (r.pvNewest || 0) > lastPv) { alarm(10); toast("👀 Customer preview చూశారు"); loadSvc(); }
+  lastOtp = r.otpNewest || 0; lastPv = r.pvNewest || 0;
+  if (run.length && !afFast) afFast = setInterval(pollCounts, 5000); else if (!run.length && afFast) { clearInterval(afFast); afFast = null; }
+  document.title = run.length ? "🔴 Running · NETZONE admin" : document.title.replace(/^🔴 Running · /, "");
+}
+$("afBar").onclick = e => { if (e.target.closest("[data-afgo]")) { const b = document.querySelector('[data-t="apps"]') || document.querySelector('[data-tab="apps"]'); if (b) b.click(); else location.hash = "#apps"; } };
+setInterval(pollCounts, 20000);
+const SEO_PAGES = [["/", "Home – print & services"], ["/job-notifications", "Job notifications"], ["/entrance-exams", "Entrance exams"], ["/apply", "Online applications"],
+  ["/resume-maker", "Resume maker"], ["/bio-data", "Bio-data"], ["/marriage-bio-data", "Marriage bio-data"], ["/photo?m=passport", "Passport photo"], ["/photo?m=edit", "Photo editor"], ["/resize", "Exam photo resizer"],
+  ["/svc?s=recharge", "Mobile recharge"], ["/svc?s=dth", "DTH recharge"], ["/svc?s=bus", "Bus tickets"], ["/svc?s=train", "Train tickets"], ["/svc?s=sim", "SIM cards"], ["/svc?s=accessories", "Accessories"],
+  ["/svc?s=newMobiles", "New mobiles"], ["/svc?s=usedMobiles", "Second-hand mobiles"], ["/svc?s=mobileRepair", "Mobile repair"], ["/svc?s=pcRepair", "PC / laptop repair"], ["/svc?s=ringtones", "Ringtones"]];
+/* ---------- 📣 notifications to customers ---------- */
+let BC = null;
+const AUDN = { alerts: "Offers & news subscribers", jobs: "Job-alert subscribers", both: "Both" };
+function bcPrev() { $("bcPT").textContent = $("bcT").value || "Title"; $("bcPB").textContent = $("bcB").value || "Message"; $("bcLc").hidden = $("bcL").value !== "custom"; }
+async function bcLoad() { try { BC = await callE("pushStats"); } catch (e) { $("bcMsg").innerHTML = `<span class="err">${esc(e.message)}</span>`; return; }
+  [...$("bcA").options].forEach(o => o.textContent = `${AUDN[o.value]} (${BC.counts[o.value]})`);
+  $("bcLog").innerHTML = BC.log.length ? BC.log.map((l, i) => `<div style="padding:6px 0;border-bottom:1px solid #eee;color:#222"><b>${esc(l.title)}</b> <span class="mut">· ${new Date(l.atMs).toLocaleString("en-IN")} · sent to ${l.sent}/${l.targets}</span><div>${esc(l.body)}</div><a href="#" data-bcre="${i}">↻ use again</a></div>`).join("") : "Nothing sent yet.";
+  $("bcLog").querySelectorAll("[data-bcre]").forEach(a => a.onclick = ev => { ev.preventDefault(); const l = BC.log[+a.dataset.bcre]; $("bcT").value = l.title; $("bcB").value = l.body; const opt = [...$("bcL").options].find(o => o.value === l.link); $("bcL").value = opt ? l.link : "custom"; $("bcLc").value = opt ? "" : l.link; $("bcA").value = l.aud; bcPrev(); });
+}
+["bcT", "bcB", "bcL"].forEach(id => $(id).addEventListener("input", bcPrev)); $("bcL").addEventListener("change", bcPrev);
+$("bcGo").onclick = async () => { const aud = $("bcA").value, n = BC ? BC.counts[aud] : "?", link = $("bcL").value === "custom" ? $("bcLc").value.trim() : $("bcL").value;
+  if ($("bcT").value.trim().length < 3) return $("bcMsg").innerHTML = '<span class="err">Write a title first.</span>';
+  if (!confirm(`Send this notification to ${n} customer(s)?\n\n${$("bcT").value}\n${$("bcB").value}`)) return;
+  $("bcGo").disabled = true; $("bcMsg").textContent = "Sending…";
+  try { const r = await callE("pushSend", { title: $("bcT").value, body: $("bcB").value, link, aud }); $("bcMsg").innerHTML = `<span class="okm">✓ Sent to ${r.sent} of ${r.targets}</span>`; $("bcT").value = ""; $("bcB").value = ""; bcPrev(); bcLoad(); }
+  catch (e) { $("bcMsg").innerHTML = `<span class="err">${esc(e.message)}</span>`; }
+  $("bcGo").disabled = false; };
+let CPN = null;
+const callE = async (a, b) => { const r = await call(a, b); if (r && r.error) throw Error(r.error); return r; };
+const rs2 = p => "₹" + (p || 0) / 100;
+function cpnDraw() {
+  const r = CPN, S = r.ref; $("refOn").checked = S.refOn !== false; $("refFO").value = S.friendOff / 100; $("refFM").value = S.friendMin / 100; $("refRO").value = S.rewardOff / 100; $("refRM").value = S.rewardMin / 100; $("refRD").value = S.rewardDays;
+  $("refStats").textContent = `${r.refStats.codes} customers have invite codes · ${r.refStats.friends} friends joined through them`;
+  $("cpnBadge").textContent = r.coupons.length ? `· ${r.coupons.length} coupon${r.coupons.length > 1 ? "s" : ""}` : "";
+  $("cpnList").innerHTML = r.coupons.length ? `<table style="width:100%;font-size:13px;color:#222"><tr><th>Code</th><th>Discount</th><th>Min</th><th>Used</th><th>Expires</th><th>On</th><th></th></tr>${r.coupons.map(c => `<tr><td><a href="#" data-cedit="${esc(c.code)}"><b>${esc(c.code)}</b></a>${c.firstOnly ? " <span class='mut'>1st</span>" : ""}${c.note ? `<div class="mut">${esc(c.note)}</div>` : ""}</td><td>${c.type === "pct" ? c.value + "%" + (c.maxOff ? ` (max ${rs2(c.maxOff)})` : "") : rs2(c.value)}</td><td>${c.minOrder ? rs2(c.minOrder) : "–"}</td><td>${c.uses || 0}${c.maxUses ? " / " + c.maxUses : ""}</td><td>${c.expiresMs ? new Date(c.expiresMs).toLocaleDateString("en-IN") : "never"}</td><td>${c.on === false ? "❌" : "✅"}</td><td><button class="r" data-cdel="${esc(c.code)}">✕</button></td></tr>`).join("")}</table>` : "No coupons yet – make one below (e.g. FIRST10 = ₹10 off first order).";
+  $("cpnList").querySelectorAll("[data-cedit]").forEach(a => a.onclick = ev => { ev.preventDefault(); const c = r.coupons.find(x => x.code === a.dataset.cedit); $("cCode").value = c.code; $("cType").value = c.type; $("cVal").value = c.type === "pct" ? c.value : c.value / 100; $("cMax").value = (c.maxOff || 0) / 100; $("cMin").value = (c.minOrder || 0) / 100; $("cUses").value = c.maxUses || 0; $("cPer").value = c.perPhone || 1;
+    $("cExp").value = c.expiresMs ? new Date(c.expiresMs + 5.5 * 3600e3).toISOString().slice(0, 10) : ""; $("cFirst").checked = !!c.firstOnly; $("cSPrint").checked = (c.scope || []).includes("print"); $("cSDoc").checked = (c.scope || []).includes("doc"); $("cOn").checked = c.on !== false; $("cNote").value = c.note || ""; $("cCode").focus(); });
+  $("cpnList").querySelectorAll("[data-cdel]").forEach(b => b.onclick = async () => { if (!confirm("Delete coupon " + b.dataset.cdel + "?")) return; await callE("couponDel", { code: b.dataset.cdel }).catch(e => alert(e.message)); cpnLoad(); });
+  $("cpnUses").innerHTML = r.uses.length ? r.uses.map(u => `<div style="color:#222">${new Date(u.atMs).toLocaleString("en-IN")} · <b>${esc(u.code)}</b> · ${esc(u.phone)} · −${rs2(u.off)}</div>`).join("") : "None yet.";
+}
+async function cpnLoad() { try { CPN = await callE("couponsGet"); cpnDraw(); } catch (e) { $("cpnList").textContent = e.message; } }
+$("cpnCard").addEventListener("toggle", () => { if ($("cpnCard").open) cpnLoad(); });
+$("refSave").onclick = async () => { try { await callE("refSet", { ref: { refOn: $("refOn").checked, friendOff: $("refFO").value, friendMin: $("refFM").value, rewardOff: $("refRO").value, rewardMin: $("refRM").value, rewardDays: $("refRD").value } }); $("refMsg").innerHTML = '<span class="okm">Saved ✓</span>'; cpnLoad(); } catch (e) { $("refMsg").innerHTML = `<span class="err">${esc(e.message)}</span>`; } };
+$("cSave").onclick = async () => { const scope = [$("cSPrint").checked && "print", $("cSDoc").checked && "doc"].filter(Boolean);
+  try { await callE("couponSave", { coupon: { code: $("cCode").value, type: $("cType").value, value: $("cVal").value, maxOff: $("cMax").value, minOrder: $("cMin").value, maxUses: $("cUses").value, perPhone: $("cPer").value, expires: $("cExp").value, firstOnly: $("cFirst").checked, scope, on: $("cOn").checked, note: $("cNote").value } });
+    $("cMsg").innerHTML = '<span class="okm">Saved ✓</span>'; $("cCode").value = ""; $("cVal").value = ""; $("cNote").value = ""; cpnLoad(); } catch (e) { $("cMsg").innerHTML = `<span class="err">${esc(e.message)}</span>`; } };
+let BOT = { on: true, faqs: [] };
+const botFaqRow = (f, i) => `<div class="card" style="background:#faf7ff;margin:8px 0" data-faq="${i}"><div style="display:flex;justify-content:space-between;align-items:center"><b>Q ${i + 1}</b><button class="r" data-fdel="${i}">✕</button></div>
+  <div class="fl"><label>Keywords</label><input data-f="keys" maxlength="300" value="${esc(f.keys || "")}"></div><div class="fl"><label>Answer – English</label><textarea data-f="en" rows="2" maxlength="700">${esc(f.en || "")}</textarea></div>
+  <div class="fl"><label>Answer – Telugu</label><textarea data-f="te" rows="2" maxlength="700">${esc(f.te || "")}</textarea></div><div class="fl"><label>Button link (optional, e.g. /apply or https://…)</label><input data-f="link" maxlength="200" value="${esc(f.link || "")}"></div><div class="fl"><label>Button text</label><input data-f="linkText" maxlength="40" value="${esc(f.linkText || "")}"></div></div>`;
+const botReadFaqs = () => [...document.querySelectorAll("[data-faq]")].map(d => { const g = k => d.querySelector(`[data-f="${k}"]`).value.trim(); return { keys: g("keys"), en: g("en"), te: g("te"), link: g("link"), linkText: g("linkText") }; });
+function botDraw(qs) {
+  $("botOn").checked = BOT.on !== false; $("botWa").value = BOT.wa || ""; $("botTime").value = BOT.timingNote || ""; $("botGrEn").value = (BOT.greet || {}).en || ""; $("botGrTe").value = (BOT.greet || {}).te || "";
+  $("botFaqs").innerHTML = (BOT.faqs || []).map(botFaqRow).join("") || '<p class="mut">No custom questions yet.</p>';
+  $("botFaqs").querySelectorAll("[data-fdel]").forEach(b => b.onclick = () => { BOT.faqs = botReadFaqs(); BOT.faqs.splice(+b.dataset.fdel, 1); botDraw(); });
+  if (qs) { $("botBadge").textContent = qs.length ? `· ${qs.length} unanswered` : "";
+    $("botQs").innerHTML = qs.length ? qs.map(q => `<div style="display:flex;gap:8px;align-items:center;padding:6px 0;border-bottom:1px solid #eee;color:#222"><div style="flex:1"><b>${esc(q.q)}</b><div class="mut" style="font-size:12px">${new Date(q.atMs).toLocaleString("en-IN")} · ${esc(q.page || "")} · ${q.lang === "te" ? "Telugu" : "English"}</div></div><button data-qadd="${esc(q.q)}">+ Answer</button><button class="r" data-qdel="${q.id}">✕</button></div>`).join("") : "Nothing yet 👍";
+    $("botQs").querySelectorAll("[data-qadd]").forEach(b => b.onclick = () => { BOT.faqs = botReadFaqs(); BOT.faqs.push({ keys: b.dataset.qadd.toLowerCase(), en: "", te: "" }); botDraw(); const l = $("botFaqs").querySelectorAll('[data-f="en"]'); l[l.length - 1].focus(); });
+    $("botQs").querySelectorAll("[data-qdel]").forEach(b => b.onclick = async () => { await call("botQDel", { id: b.dataset.qdel }).catch(() => {}); b.closest("div").remove(); }); }
+}
+$("botCard").addEventListener("toggle", async () => { if (!$("botCard").open) return; try { const r = await call("botGet"); BOT = r.bot || BOT; botDraw(r.questions || []); } catch (e) { $("botQs").textContent = e.message; } });
+$("botAdd").onclick = () => { BOT.faqs = botReadFaqs(); BOT.faqs.push({ keys: "", en: "", te: "" }); botDraw(); };
+$("botSave").onclick = async () => { BOT = { on: $("botOn").checked, wa: $("botWa").value.trim(), timingNote: $("botTime").value.trim(), greet: { en: $("botGrEn").value.trim(), te: $("botGrTe").value.trim() }, faqs: botReadFaqs() };
+  try { BOT = (await call("botSet", { bot: BOT })).bot; botDraw(); $("botMsg").innerHTML = '<span class="okm">Saved ✓ (website updates within 5 minutes)</span>'; } catch (e) { $("botMsg").innerHTML = `<span class="err">${esc(e.message)}</span>`; } };
+$("botQClear").onclick = async () => { if (!confirm("Clear all unanswered questions?")) return; await call("botQDel", { all: true }).catch(() => {}); botDraw([]); };
+let SEO = {};
+$("seoCard").addEventListener("toggle", async () => { if (!$("seoCard").open) return; try { SEO = (await call("seoGet")).pages || {}; } catch (e) { SEO = {}; }
+  $("seoList").innerHTML = SEO_PAGES.map(([p, n]) => { const v = SEO[p] || {}; return `<div class="card" style="background:#faf7ff;margin:8px 0" data-seo="${esc(p)}"><b>${esc(n)}</b> <span class="mut">${esc(p)}</span>
+    <div class="fl"><label>Title</label><input data-s="title" maxlength="70" value="${esc(v.title || "")}"></div><div class="fl"><label>Description</label><input data-s="desc" maxlength="170" value="${esc(v.desc || "")}"></div>
+    <div class="fl"><label>Keywords</label><input data-s="keys" maxlength="300" value="${esc(v.keys || "")}"></div></div>`; }).join(""); });
+$("seoSave").onclick = async () => { const pages = {}; document.querySelectorAll("[data-seo]").forEach(d => { const g = k => d.querySelector(`[data-s="${k}"]`).value.trim(); pages[d.dataset.seo] = { title: g("title"), desc: g("desc"), keys: g("keys") }; });
+  try { await call("seoSet", { pages }); $("seoMsg").innerHTML = '<span class="okm">Saved ✓ (Google updates in a few days)</span>'; } catch (e) { $("seoMsg").innerHTML = `<span class="err">${esc(e.message)}</span>`; } };
+let instEvt = null;
+window.addEventListener("beforeinstallprompt", e => { e.preventDefault(); instEvt = e; $("instBtn").hidden = false; $("tInst").hidden = false; });
+$("instBtn").onclick = async () => { if (!instEvt) return; instEvt.prompt(); await instEvt.userChoice.catch(() => {}); instEvt = null; $("instBtn").hidden = true; $("tInst").hidden = true; };
+if ("serviceWorker" in navigator) navigator.serviceWorker.register("/sw.js").catch(() => {});
+$("meNotif").onclick = async () => {
+  $("nfMsg").textContent = "";
+  try {
+    const v = $("vapid").value.trim(); if (!v) throw Error("First paste the Web Push key and press Save services.");
+    try { if (Notification.permission !== "granted") await Notification.requestPermission(); } catch {}
+    const tok = await NZPush.token(v); if (!tok) throw Error("Notifications are blocked in this browser – allow them in settings.");
+    const r = await call("adminPush", { pushToken: tok }); $("nfMsg").textContent = `✓ This device will get a notification for every new request (${r.devices} device(s)).`;
+  } catch (e) { $("nfMsg").textContent = "⚠ " + e.message; }
+};
+$("pushTest").onclick = async () => { try { const r = await call("pushTest"); $("nfMsg").textContent = r.sent ? "✓ Test sent – check your notifications." : "No devices yet – press 'Notify me here' first."; } catch (e) { $("nfMsg").textContent = "⚠ " + e.message; } };
+
+/* ---------- orders ---------- */
+function beep() { if (!sound) return; try { const a = new AudioContext(), o = a.createOscillator(), g = a.createGain(); o.connect(g); g.connect(a.destination); o.frequency.value = 880; g.gain.value = .2; o.start(); setTimeout(() => { o.frequency.value = 1320; }, 180); setTimeout(() => { o.stop(); a.close(); }, 420); } catch {} }
+$("apBtn").onclick = async () => {
+  const on = !autoPrint;
+  if (!confirm(on ? "Turn Auto print ON? B&W orders will print immediately after payment." : "Turn Auto print OFF? B&W orders will wait here – press 🖨 Print to print them.")) return;
+  try { await call("setAutoPrint", { on }); await load(); } catch (e) { alert(e.message); }
+};
+$("sound").onclick = () => { sound = !sound; $("sound").textContent = sound ? "🔔 Sound on" : "🔕 Sound off"; };
+$("fStatus").onclick = e => { const b = e.target.closest("button"); if (!b) return; view.s = b.dataset.s; [...$("fStatus").children].forEach(x => x.classList.toggle("on", x === b)); render(); };
+$("fDays").onclick = e => { const b = e.target.closest("button"); if (!b) return; view.d = +b.dataset.d; [...$("fDays").children].forEach(x => x.classList.toggle("on", x === b)); load(); };
+$("search").oninput = () => { view.q = $("search").value.trim().toLowerCase(); render(); };
+
+async function load() {
+  try {
+    const j = await call("orders", { days: view.d });
+    const newOnes = j.orders.filter(o => o.status === "paid" || o.status === "printing").map(o => o.oid);
+    if (known && newOnes.some(id => !known.has(id))) beep();
+    const fresh = known ? new Set(newOnes.filter(id => !known.has(id))) : new Set();
+    known = new Set([...(known || []), ...j.orders.map(o => o.oid)]);
+    orders = j.orders; render(fresh);
+    $("pChip").textContent = j.printerOnline ? "🟢 Printer online" : "🔴 Printer offline";
+    autoPrint = j.autoPrint; $("apBtn").textContent = autoPrint ? "🖨 Auto print: ON" : "✋ Auto print: OFF"; $("apBtn").className = autoPrint ? "on" : "off"; $("tAutoS").textContent = autoPrint ? "Auto ON" : "Auto OFF"; $("tAuto").className = autoPrint ? "apon" : "apoff";
+    const td = new Date().toDateString(); $("todayP").textContent = "🖨 Printed today: " + j.orders.filter(o => o.printedMs && new Date(o.printedMs).toDateString() === td).length + " · ";
+    $("upd").textContent = "Updated " + new Date().toLocaleTimeString("en-IN");
+  } catch (e) { $("upd").textContent = "⚠ " + e.message; }
+}
+function waLink(o) {
+  const ph = "91" + (o.delivery?.phone || ""), track = `${location.origin}/track.html?o=${o.oid}&p=${o.delivery?.phone}`;
+  const t = { ready: "మీ ఆర్డర్ రెడీ ✅ షాప్ దగ్గర తీసుకోండి.", shipped: "మీ ఆర్డర్ బయలుదేరింది 🛵" + (o.tracking ? " Tracking: " + o.tracking : ""), completed: "Thank you! 🙏", printed: "మీ ప్రింట్ అయింది ✅" }[o.status] || "మీ ఆర్డర్ అందింది ✅";
+  return `https://wa.me/${ph}?text=${encodeURIComponent(`NETZONE: ${t}\nOrder: ${o.oid}\nTrack: ${track}`)}`;
+}
+function render(fresh = new Set()) {
+  window._todo = orders.filter(o => TODO.includes(o.status)).length; setBadge("oN", window._todo);
+  let list = orders.filter(o => view.s === "all" ? true : view.s === "todo" ? TODO.includes(o.status) : o.status === view.s);
+  if (view.q) list = list.filter(o => [o.oid, o.delivery?.name, o.delivery?.phone].join(" ").toLowerCase().includes(view.q));
+  if (view.s === "todo") list.sort((a, b) => a.createdMs - b.createdMs);   // oldest first = do first
+  $("orders").innerHTML = list.length ? list.map(o => {
+    const d = o.delivery || {}, m = { pickup: "🏪 Pickup", local: "🛵 Local delivery", courier: "📦 Courier" }[d.method] || d.method;
+    const next = [];
+    if (o.auto && o.status === "paid") next.push(`<button class="p" data-a="print">🖨 Print</button>`);
+    else if (o.auto && o.status !== "printing" && o.status !== "cancelled") next.push(`<button class="b" data-a="print">🖨 Print again</button>`);
+    if (["paid", "printing"].includes(o.status)) next.push(`<button data-a="printed">✔ Printed</button>`);
+    if (d.method === "pickup" && ["paid", "printing", "printed"].includes(o.status)) next.push(`<button class="b" data-a="ready">📦 Ready</button>`);
+    if (d.method !== "pickup" && ["paid", "printing", "printed"].includes(o.status)) next.push(`<button class="b" data-a="shipped">🛵 Shipped</button>`);
+    if (o.status !== "completed" && o.status !== "cancelled") next.push(`<button class="g" data-a="completed">✅ Done</button>`, `<button class="r" data-a="cancelled">✕ Cancel</button>`);
+    return `<div class="o ${o.status} ${fresh.has(o.oid) ? "new" : ""}" data-oid="${o.oid}">
+      <div class="oh"><b>${esc(d.name)}</b><span class="badge">${LABEL[o.status] || o.status}</span></div>
+      <div class="mut">${new Date(o.paidMs || o.createdMs).toLocaleString("en-IN", { day: "numeric", month: "short", hour: "numeric", minute: "2-digit" })} · ${o.oid}</div>
+      <div class="del">📞 <a href="tel:${esc(d.phone)}">${esc(d.phone)}</a> · ${m}${d.slot ? " · ⏰ " + esc(d.slot === "Now" ? "Now (at shop)" : d.slot) : ""}
+        ${d.method !== "pickup" ? `<br>📍 ${esc(d.address)}${d.landmark ? ", " + esc(d.landmark) : ""}${d.pincode ? " – " + esc(d.pincode) : ""}` : ""}
+        ${o.tracking ? `<br>🚚 ${esc(o.tracking)}` : ""}</div>
+      ${o.printedMs ? `<div class="ptime">🖨 Printed ${new Date(o.printedMs).toLocaleString("en-IN", { day: "numeric", month: "short", hour: "numeric", minute: "2-digit" })}</div>` : o.status === "printing" ? `<div class="ptime">🖨 Printing now…</div>` : ""}
+      ${o.printError ? `<div class="perr">⚠ Print failed: ${esc(o.printError)} – fix printer, then 🖨 Print</div>` : ""}
+      ${(o.tasks || []).length ? `<div class="tasks">${o.tasks.map(t => `<span>${esc(t)}</span>`).join("")}</div>` : ""}
+      <div class="lines">${(o.lines || []).map(l => `<div><span>${esc(l.label)}</span><span>${money(l.amount)}</span></div>`).join("")}<div class="tot"><span>Total</span><span>${money(o.amount)}</span></div>
+        ${o.service === "print" ? `<div class="mut">${o.printPages} page(s) file · ${o.copies} cop${o.copies > 1 ? "ies" : "y"} · ${o.duplex === "duplex" ? "double side" : "single side"} · ${String(o.paper).toUpperCase()}</div>` : ""}</div>
+      <div class="acts"><button class="p" data-a="file">📄 Open file</button>${next.join("")}<a href="${waLink(o)}" target="_blank" rel="noopener">💬 WhatsApp</a></div>
+    </div>`;
+  }).join("") : `<div class="empty">No orders here 🎉</div>`;
+}
+$("orders").onclick = async e => {
+  const b = e.target.closest("button[data-a]"); if (!b) return;
+  const oid = b.closest(".o").dataset.oid, a = b.dataset.a;
+  b.disabled = true;
+  try {
+    if (a === "file") {
+      const w = window.open("", "_blank");
+      const blob = await call("file", { oid }, true);
+      if (!(blob instanceof Blob)) throw Error("File not available");
+      const url = URL.createObjectURL(blob); if (w) w.location = url; else location.href = url;
+    } else if (a === "print") { const o = orders.find(x => x.oid === oid); if (o.status === "paid" || confirm("Print this order again?")) await call("print", { oid }); }
+    else {
+      if (a === "cancelled" && !confirm("Cancel this order? (Refund the customer from Razorpay dashboard if needed.)")) return;
+      const extra = {};
+      if (a === "shipped") { const o = orders.find(x => x.oid === oid); if (o.delivery.method === "courier") { const t = prompt("Courier name + tracking ID (optional)", o.tracking || ""); if (t === null) return; extra.tracking = t; } }
+      await call("setStatus", { oid, status: a, ...extra });
+    }
+    await load();
+  } catch (err) { alert(err.message); } finally { b.disabled = false; }
+};
+
+/* ---------- prices ---------- */
+const RATES = [["bwSheet", "B&W per sheet (only if page price is OFF)"], ["colorSide", "Colour print – per side"], ["laminationSheet", "Lamination – per sheet"], ["spiralCopy", "Spiral binding – per copy"], ["pvcCard", "PVC card – per card"], ["passportSet", "Passport photos – per set"]];
+const rs = p => (p / 100).toString(), ps = v => Math.round(parseFloat(v || "0") * 100);
+async function loadCfg() {
+  try { cfg = (await call("getConfig")).config; } catch (e) { return alert(e.message); }
+  $("rates").innerHTML = RATES.map(([k, l]) => `<div class="fl"><label>${l}</label><input type="number" min="0" step="0.5" data-r="${k}" value="${rs(cfg.rates[k])}"></div>`).join("");
+  $("perSide").checked = !!cfg.chargePerSide; $("colorOn").checked = !!cfg.colorOn; $("printOn").checked = cfg.printOn !== false;
+  const B = cfg.bwSlab || { on: false, upTo: 2, first: 1000, extra: 300 };
+  $("slabOn").checked = !!B.on; $("slabUpTo").value = B.upTo; $("slabFirst").value = rs(B.first); $("slabExtra").value = rs(B.extra); slabEx();
+  const D = cfg.delivery;
+  $("delv").innerHTML = [["pickup", "🏪 Store pickup"], ["local", "🛵 Local delivery"], ["courier", "📦 Courier"]].map(([m, l]) => `<div class="fl" style="background:#f8f9fb;padding:10px;border-radius:12px">
+    <label style="display:flex;gap:8px;align-items:center"><input type="checkbox" data-on="${m}" style="width:auto" ${D[m].on ? "checked" : ""}> ${l}</label>
+    ${m === "local" ? `<label>Fee ₹</label><input type="number" min="0" data-fee="local" value="${rs(D.local.fee)}">` : ""}
+    <label>Note for customers</label><input data-note="${m}" value="${esc(D[m].note)}"></div>`).join("");
+  $("slabs").innerHTML = ""; D.courier.slabs.forEach(addSlab);
+  $("slots").value = cfg.slots.join("\n");
+  const S = cfg.shop;
+  $("sName").value = S.name; $("sPhone").value = S.phone; $("sOpen").value = S.open; $("sClose").value = S.close; $("sAddr").value = S.address; $("sDmc").value = S.downloadMyCardUrl;
+  $("sDays").innerHTML = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].map((d, i) => `<label style="display:flex;gap:4px;align-items:center"><input type="checkbox" data-day="${i}" style="width:auto" ${S.closedDays.includes(i) ? "checked" : ""}>${d}</label>`).join("");
+}
+function slabEx() {
+  const u = parseInt($("slabUpTo").value || "0", 10) || 0, f = parseFloat($("slabFirst").value || "0"), x = parseFloat($("slabExtra").value || "0");
+  const pr = n => "₹" + (n <= u ? f : f + (n - u) * x);
+  $("slabEx").textContent = `1 pg ${pr(1)} · 2 pg ${pr(2)} · 5 pg ${pr(5)} · 10 pg ${pr(10)}`;
+}
+["slabUpTo", "slabFirst", "slabExtra"].forEach(id => $(id).addEventListener("input", slabEx));
+function addSlab(s = { upTo: 0, fee: 0 }) {
+  const d = document.createElement("div"); d.className = "slab";
+  d.innerHTML = `<input type="number" min="0" placeholder="Bill up to ₹ (empty = above)" value="${s.upTo ? rs(s.upTo) : ""}"><input type="number" min="0" placeholder="Courier ₹" value="${rs(s.fee)}"><button class="r">✕</button>`;
+  d.querySelector("button").onclick = () => d.remove(); $("slabs").appendChild(d);
+}
+$("addSlab").onclick = () => addSlab();
+$("saveCfg").onclick = async () => {
+  const c = JSON.parse(JSON.stringify(cfg));
+  document.querySelectorAll("[data-r]").forEach(i => c.rates[i.dataset.r] = ps(i.value));
+  c.chargePerSide = $("perSide").checked; c.colorOn = $("colorOn").checked; c.printOn = $("printOn").checked;
+  c.bwSlab = { on: $("slabOn").checked, upTo: Math.max(0, parseInt($("slabUpTo").value || "0", 10)), first: ps($("slabFirst").value), extra: ps($("slabExtra").value) };
+  document.querySelectorAll("[data-on]").forEach(i => c.delivery[i.dataset.on].on = i.checked);
+  document.querySelectorAll("[data-note]").forEach(i => c.delivery[i.dataset.note].note = i.value);
+  c.delivery.local.fee = ps(document.querySelector("[data-fee=local]").value);
+  c.delivery.courier.slabs = [...$("slabs").children].map(r => { const [a, b] = r.querySelectorAll("input"); return { upTo: a.value ? ps(a.value) : 0, fee: ps(b.value) }; });
+  c.slots = $("slots").value.split("\n").map(s => s.trim()).filter(Boolean);
+  Object.assign(c.shop, { name: $("sName").value, phone: $("sPhone").value, open: $("sOpen").value, close: $("sClose").value, address: $("sAddr").value, downloadMyCardUrl: $("sDmc").value,
+    closedDays: [...document.querySelectorAll("[data-day]")].filter(i => i.checked).map(i => +i.dataset.day) });
+  $("cfgMsg").textContent = "";
+  try { cfg = (await call("setConfig", { config: c })).config; $("cfgMsg").innerHTML = '<span class="okm">Saved ✓ Customers see new prices within 1 minute.</span>'; loadCfg(); }
+  catch (e) { $("cfgMsg").innerHTML = `<span class="err">${esc(e.message)}</span>`; }
+};
+
+/* ---------- sales ---------- */
+async function loadSales() {
+  let list; try { list = (await call("orders", { days: 30 })).orders.filter(o => o.status !== "cancelled" && o.status !== "created"); } catch (e) { return alert(e.message); }
+  const day = t => new Date(t + (new Date().getTimezoneOffset() + 330) * 60000).toISOString().slice(0, 10);
+  const today = day(Date.now()), yest = day(Date.now() - 864e5);
+  const sum = f => { const l = list.filter(f); return { n: l.length, a: l.reduce((s, o) => s + o.amount, 0) }; };
+  const box = (t, s) => `<div>${t}<b>${money(s.a)}</b><span class="mut">${s.n} orders</span></div>`;
+  const svc = k => sum(o => o.service === k), dl = k => sum(o => o.delivery?.method === k);
+  $("stats").innerHTML = box("Today", sum(o => day(o.paidMs || o.createdMs) === today)) + box("Yesterday", sum(o => day(o.paidMs || o.createdMs) === yest)) +
+    box("Last 7 days", sum(o => Date.now() - (o.paidMs || o.createdMs) < 7 * 864e5)) + box("Last 30 days", sum(() => true)) +
+    box("📄 Print", svc("print")) + box("🪪 PVC", svc("pvc")) + box("📸 Passport", svc("passport")) + box("🛵 Deliveries", { n: dl("local").n + dl("courier").n, a: dl("local").a + dl("courier").a });
+  const by = {}; list.forEach(o => { const k = day(o.paidMs || o.createdMs); by[k] = by[k] || { n: 0, a: 0 }; by[k].n++; by[k].a += o.amount; });
+  $("byDay").innerHTML = "<tr><th>Date</th><th>Orders</th><th>Amount</th></tr>" + Object.keys(by).sort().reverse().map(k => `<tr><td>${k}</td><td>${by[k].n}</td><td>${money(by[k].a)}</td></tr>`).join("");
+}
+
+/* ---------- customers ---------- */
+let custs = [], cDays = 30, openC = null;
+$("cDays").onclick = e => { const b = e.target.closest("button"); if (!b) return; cDays = +b.dataset.d; [...$("cDays").children].forEach(x => x.classList.toggle("on", x === b)); loadCustomers(); };
+$("cSearch").oninput = renderCustomers;
+async function loadCustomers() { try { custs = (await call("customers", { days: cDays })).customers; renderCustomers(); } catch (e) { alert(e.message); } }
+function renderCustomers() {
+  const q = $("cSearch").value.trim().toLowerCase();
+  const list = custs.filter(c => !q || [c.name, c.phone, c.email].join(" ").toLowerCase().includes(q));
+  $("cSum").textContent = `${list.length} customers · ${money(list.reduce((s, c) => s + c.amount, 0))}`;
+  const svc = s => Object.entries(s).map(([k, n]) => ({ print: "📄", pvc: "🪪", passport: "📸" }[k] || k) + n).join(" ");
+  $("cTable").innerHTML = "<tr><th>Customer</th><th>Mobile</th><th>Orders</th><th>Sheets</th><th>Services</th><th>Last order</th><th>Total</th></tr>" + list.map((c, i) => `
+    <tr class="c" data-i="${i}"><td><b>${esc(c.name)}</b>${c.email ? `<div class="mut">${esc(c.email)}</div>` : ""}</td><td><a href="tel:${esc(c.phone)}">${esc(c.phone)}</a></td><td>${c.orders}</td><td>${c.sheets}</td><td>${svc(c.services)}</td><td>${new Date(c.last).toLocaleDateString("en-IN")}</td><td><b>${money(c.amount)}</b></td></tr>
+    ${openC === c ? c.list.sort((a, b) => b.at - a.at).map(o => `<tr class="sub"><td colspan="2">${new Date(o.at).toLocaleString("en-IN")}</td><td colspan="3">${esc(o.lines.join(" · "))}</td><td>${esc(LABEL[o.status] || o.status)}</td><td>${money(o.amount)}</td></tr>`).join("") : ""}`).join("");
+  $("cTable").querySelectorAll("tr.c").forEach(r => r.onclick = () => { const c = list[+r.dataset.i]; openC = openC === c ? null : c; renderCustomers(); });
+}
+
+/* ---------- backup ---------- */
+function download(name, text, type) { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([text], { type })); a.download = name; a.click(); }
+$("bkBtn").onclick = async () => { try { const j = await call("backup"); download(`netzone-backup-${new Date().toISOString().slice(0, 10)}.json`, JSON.stringify(j, null, 1), "application/json"); $("bkMsg").innerHTML = `<span class="okm">${j.orders.length} orders saved ✓</span>`; } catch (e) { alert(e.message); } };
+$("csvBtn").onclick = async () => {
+  try {
+    const j = await call("backup"), q = v => `"${String(v == null ? "" : v).replace(/"/g, '""')}"`;
+    const rows = [["Date", "Order", "Status", "Name", "Mobile", "Service", "Delivery", "Address", "Items", "Amount ₹"]].concat(j.orders.sort((a, b) => a.createdMs - b.createdMs).map(o => [new Date(o.createdMs).toLocaleString("en-IN"), o.oid, o.status, o.delivery?.name, o.delivery?.phone, o.service, o.delivery?.method, [o.delivery?.address, o.delivery?.pincode].filter(Boolean).join(" "), (o.lines || []).map(l => l.label).join(" | "), (o.amount / 100).toFixed(2)]));
+    download(`netzone-orders-${new Date().toISOString().slice(0, 10)}.csv`, "﻿" + rows.map(r => r.map(q).join(",")).join("\r\n"), "text/csv");
+  } catch (e) { alert(e.message); }
+};
+
+function start() { sessionStorage.removeItem("nzWantAdmin"); $("who").textContent = localStorage.getItem("nzAdminWho") || ""; $("login").hidden = true; $("app").hidden = false; $("whoT").textContent = localStorage.getItem("nzAdminWho") || "";
+  { const s = location.hash.slice(1); showSec(SEC_T[s] ? s : "orders", false); history.replaceState({ sec: SEC_T[s] ? s : "orders" }, "", "#" + (SEC_T[s] ? s : "orders")); }
+  setTimeout(setTopH, 50); load(); if (typeof loadSvc === "function") loadSvc().catch(() => {}); clearInterval(window._poll); window._poll = setInterval(load, 15000); pollCounts(); try { if ("Notification" in window && Notification.permission === "default") Notification.requestPermission(); } catch {} }
+
+// ---------- 📢 Notices (AI) ----------
+let NTS = null, nFil = "draft";
+const USD_INR = 88;
+const inr = usd => "₹" + (usd * USD_INR).toFixed(usd * USD_INR < 10 ? 2 : 0);
+async function loadNotices() { try { NTS = await call("aiGet"); } catch (e) { $("ntList").innerHTML = `<div class="card">⚠ ${esc(e.message)}</div>`; return; } drawNotices(); }
+function ntBadge() { if (!NTS) return; const n = NTS.notices.filter(x => x.status === "draft").length; $("ntN").hidden = !n; $("ntN").textContent = n; }
+function drawNotices() {
+  const ai = NTS.ai, lr = ai.lastRun, u = ai.usage; ntBtnLabel();
+  if (ai.runState && ai.runState.state === "running" && Date.now() - ai.runState.at < 15 * 60e3) { ntShowRun(ai.runState); if (!ntPoll) ntWatch(); }
+  else if (ai.runState && ai.runState.state === "error" && !$("ntRunMsg").textContent) ntShowRun(ai.runState);
+  $("ntLast").innerHTML = lr ? `Last run: ${new Date(lr.at).toLocaleString("en-IN")} (${lr.trigger}) · ${lr.cats || "?"} categories · found ${lr.found}, new ${lr.added}, updated ${lr.updated} · cost ${inr(lr.usd)}${lr.failed && lr.failed.length ? ` · <span style="color:var(--bad)">not searched: ${esc(lr.failed.join(", "))}</span>` : ""}` : "Not run yet.";
+  $("ntUse").textContent = `Total: ${u.runs} runs · ${u.searches} searches · ${inr(u.usd)} ($${u.usd.toFixed(3)})${NTS.keySet ? "" : " · ⚠ add API key in ⚙️ AI settings"}`;
+  document.querySelectorAll("#ntFilter button").forEach(b => b.classList.toggle("on", b.dataset.n === nFil));
+  $("ntSetup").hidden = nFil !== "setup"; $("ntList").hidden = nFil === "setup"; ntBadge();
+  if (nFil === "setup") return drawNtSetup();
+  const today = new Date().toISOString().slice(0, 10);
+  const l = NTS.notices.filter(n => nFil === "all" || n.status === nFil);
+  const autoWarn = ai.autoPublish ? `<div class="card" style="border:2px solid var(--bad);color:#222">⚠️ <b>Auto-publish is ON</b> – AI jobs go live to customers without your check. To review each job first, open <b>setup</b> → untick “Auto-publish” → Save.</div>`
+    : nFil === "draft" && l.length ? `<div class="card" style="color:#222">🕵️ These ${l.length} jobs are <b>drafts</b> – customers can't see them. Check each one (company real? dates right?), set the salary, then press <b>✅ Publish</b>.</div>` : "";
+  $("ntList").innerHTML = autoWarn + (l.length ? l.map(n => { const closed = n.lastDate && n.lastDate < today;
+    return `<div class="o" style="border-color:${n.status === "live" ? "var(--ok)" : n.status === "draft" ? "var(--brand)" : "#aaa"}${closed ? ";opacity:.6" : ""}">
+      <div class="oh"><b>${n.kind === "exam" ? "🎓" : "💼"} ${n.stage === "upcoming" ? "🔜 " : ""}${esc(n.title)}</b><span class="badge">${n.status}${n.source === "ai" ? " · 🤖" : ""}${n.aiUpdated ? " · 🔄 updated" : ""}</span></div>
+      <div class="mut">${esc(n.org)}${n.state ? " · " + esc(n.state) : ""}</div>
+      <div class="lines" style="font-size:13px">${n.stage === "upcoming" ? `<b>🔜 Upcoming:</b> ${esc(n.expected || "dates not announced")}<br>` : n.lastDate ? `<b>Last date:</b> ${n.lastDate}${closed ? " (closed)" : ""}<br>` : "<b style='color:var(--bad)'>No last date – check</b><br>"}
+        ${n.vacancies ? `<b>Posts:</b> ${esc(n.vacancies)} · ` : ""}${n.fee ? `<b>Fee:</b> ${esc(n.fee)}` : ""}${n.age ? `<br><b>Age:</b> ${esc(n.age)}` : ""}
+        ${n.summary ? `<br>${esc(n.summary)}` : ""}
+        <br><span class="mut">${n.elig && n.elig.maxAge ? `🎯 age ${n.elig.minAge || "?"}–${n.elig.maxAge}, ${n.elig.minQual || "edu ?"}` : "🎯 eligibility not set"} · ${n.fees && n.fees.gen != null ? `fee ₹${n.fees.gen}` : "fee ?"} · ${n.summaryTe ? "తెలుగు ✓" : "no Telugu"} · ${n.syllabus ? "syllabus ✓" : "no syllabus"}${n.pushedTo ? ` · 🔔 sent to ${n.pushedTo}` : ""}</span>${n.officialLink ? `<br><a href="${esc(n.officialLink)}" target="_blank" rel="noopener">🌐 Official site</a>` : ""}${n.applyLink ? ` · <a href="${esc(n.applyLink)}" target="_blank" rel="noopener">🔗 Apply link</a>` : ""}</div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end;background:#faf7ff;border-radius:10px;padding:8px;margin:6px 0;color:#222"><div><label class="mut" style="font-size:12px">💰 Salary</label><input data-qs="${esc(n.id)}" value="${esc(n.salary || "")}" placeholder="₹25,500–81,100" style="width:200px"></div><button data-qsave="${esc(n.id)}">💾</button></div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap">${n.status !== "live" ? `<button class="g" data-ns="live" data-id="${esc(n.id)}">✅ Publish</button>` : `<button data-ns="hidden" data-id="${esc(n.id)}">🙈 Hide</button>`}
+        <button class="b" data-ne="${esc(n.id)}">✏️ Edit</button><button class="r" data-nd="${esc(n.id)}">🗑</button></div></div>`; }).join("")
+    : `<div class="card mut">${nFil === "draft" ? "No drafts. Press 🤖 Fetch to find new notifications." : "Nothing here."}</div>`);
+  $("ntList").querySelectorAll("[data-ns]").forEach(b => b.onclick = async () => { b.disabled = true; try { const r = await call("noticeSet", { id: b.dataset.id, status: b.dataset.ns }); await loadNotices(); if (r.queued) $("ntRunMsg").textContent = "🔔 Matching customers get it in the next 8 AM / 6 PM job alert" + (r.sizes ? ` · 📐 ${r.sizes} photo size(s) added to the exam photo resizer` : ""); } catch (e) { alert(e.message); b.disabled = false; } });
+  $("ntList").querySelectorAll("[data-nd]").forEach(b => b.onclick = async () => { if (!confirm("Delete this notification?")) return; try { await call("noticeDel", { id: b.dataset.nd }); await loadNotices(); } catch (e) { alert(e.message); } });
+  $("ntList").querySelectorAll("[data-ne]").forEach(b => b.onclick = () => ntEdit(NTS.notices.find(x => x.id === b.dataset.ne)));
+  $("ntList").querySelectorAll("[data-qsave]").forEach(b => b.onclick = async () => { const id = b.dataset.qsave; b.disabled = true;
+    try { await callE("noticeQuick", { id, salary: $("ntList").querySelector(`[data-qs="${id}"]`).value }); await loadNotices(); } catch (e) { alert(e.message); b.disabled = false; } });
+}
+const NT_F = [["title", "Title *"], ["org", "Organisation"], ["state", "State (AP / TS / All India)"], ["posts", "Posts"], ["vacancies", "Vacancies"], ["qualification", "Qualification"], ["age", "Age limit"], ["fee", "Fee"], ["salary", "Salary / pay (e.g. ₹25,500–81,100 or ₹3.5 LPA)"],
+  ["startDate", "Start date", "date"], ["lastDate", "Last date", "date"], ["examDate", "Exam date"], ["hallTicket", "Hall ticket (text or link)"], ["result", "Result (text or link)"], ["officialLink", "Official website link"], ["applyLink", "Apply link"], ["expected", "Expected (for upcoming) e.g. Applications expected Mar 2027"]];
+const NT_E = [["minAge", "Min age"], ["maxAge", "Max age (General)"], ["ageDate", "Age counted on", "date"], ["relaxObc", "BC relax (yrs)"], ["relaxSc", "SC relax"], ["relaxSt", "ST relax"], ["relaxPwd", "PwD relax"], ["minQual", "Min education", "q"], ["streams", "Only these groups / branches (comma) e.g. MPC, BiPC", "s"], ["appearingOk", "Final-year can apply?", "a"], ["gender", "Gender", "g"], ["local", "Local only", "l"]];
+function ntEdit(n) {
+  n = n || { kind: "job", status: "draft", documents: [] };
+  $("ntEdit").hidden = false;
+  $("ntEdit").innerHTML = `<h3 style="margin-top:0">${n.id ? "✏️ Edit" : "➕ New"} notification</h3>
+    <div class="fl"><label>Type</label><select id="ne_kind"><option value="job">💼 Job notification</option><option value="exam">🎓 Entrance exam</option></select></div>
+    <div class="fl"><label>Stage</label><select id="ne_stage"><option value="open">✅ Open / dates announced</option><option value="upcoming"${n.stage === "upcoming" ? " selected" : ""}>🔜 Upcoming (expected soon)</option></select></div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:0 12px">${NT_F.map(([k, l, ty]) => `<div class="fl"><label>${l}</label><input id="ne_${k}" type="${ty || "text"}" value="${esc(n[k] || "")}"></div>`).join("")}</div>
+    <div class="fl"><label>Summary (2–3 lines, your own words)</label><textarea id="ne_summary" rows="3">${esc(n.summary || "")}</textarea></div>
+    <div class="fl"><label>Summary in Telugu</label><textarea id="ne_summaryTe" rows="2">${esc(n.summaryTe || "")}</textarea></div>
+    <div class="fl"><label>Summary in Hindi</label><textarea id="ne_summaryHi" rows="2">${esc(n.summaryHi || "")}</textarea></div>
+    <div class="fl"><label>Documents needed (one per line)</label><textarea id="ne_documents" rows="4">${esc((n.documents || []).join("\n"))}</textarea></div>
+    <h4 style="margin:14px 0 4px">🎯 Who can apply (used for "You can apply" on customer profiles)</h4>
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,150px),1fr));gap:0 10px">${NT_E.map(([k, l, ty]) => `<div class="fl"><label>${l}</label>${ty === "q" ? `<select id="nl_${k}"><option value="">–</option>${(NTS.quals || []).map(q => `<option${(n.elig || {})[k] === q ? " selected" : ""}>${q}</option>`).join("")}</select>`
+      : ty === "g" ? `<select id="nl_${k}"><option value="">Anyone</option><option value="female"${(n.elig || {})[k] === "female" ? " selected" : ""}>Women only</option><option value="male"${(n.elig || {})[k] === "male" ? " selected" : ""}>Men only</option></select>`
+      : ty === "s" ? `<input id="nl_${k}" value="${esc(((n.elig || {})[k] || []).join(", "))}">`
+      : ty === "a" ? `<select id="nl_${k}"><option value="">No</option><option value="true"${(n.elig || {})[k] ? " selected" : ""}>Yes</option></select>`
+      : ty === "l" ? `<select id="nl_${k}"><option value="">Anyone</option><option${(n.elig || {})[k] === "AP" ? " selected" : ""}>AP</option><option${(n.elig || {})[k] === "TS" ? " selected" : ""}>TS</option></select>`
+      : `<input id="nl_${k}" type="${ty || "number"}" value="${esc((n.elig || {})[k] ?? "")}">`}</div>`).join("")}</div>
+    <h4 style="margin:14px 0 4px">💰 Exam fee by category (₹, empty = not known)</h4>
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,110px),1fr));gap:0 10px">${[["gen", "General"], ["obc", "BC/OBC"], ["sc", "SC"], ["st", "ST"], ["ews", "EWS"], ["female", "Women"], ["pwd", "PwD"]].map(([k, l]) => `<div class="fl"><label>${l}</label><input id="nf_${k}" type="number" min="0" value="${esc((n.fees || {})[k] ?? "")}"></div>`).join("")}
+      <div class="fl"><label>Our charge for this one (empty = default)</label><input id="ne_appCharge" type="number" min="0" value="${esc(n.appCharge ?? "")}"></div></div>
+    <div class="fl"><label>📐 Photo / signature sizes – one per line: <code>Document | WIDTHxHEIGHT | minKB-maxKB | note</code> (added to the free exam photo resizer when you publish)</label><textarea id="ne_photoSpecs" rows="3" style="font-family:monospace;font-size:13px!important">${esc((n.photoSpecs || []).map(p => `${p.doc} | ${p.w}x${p.h} | ${p.minKB || 1}-${p.maxKB} | ${p.note || ""}`).join("\n"))}</textarea></div>
+    <div class="fl"><label>📚 Exam pattern</label><textarea id="ne_pattern" rows="3">${esc(n.pattern || "")}</textarea></div>
+    <div class="fl"><label>📚 Syllabus</label><textarea id="ne_syllabus" rows="5">${esc(n.syllabus || "")}</textarea></div>
+    <div class="fl"><label>🎯 How to prepare (English)</label><textarea id="ne_prep" rows="4">${esc(n.prep || "")}</textarea></div>
+    <div class="fl"><label>🎯 How to prepare (Telugu)</label><textarea id="ne_prepTe" rows="4">${esc(n.prepTe || "")}</textarea></div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="g" id="ne_pub">✅ Save &amp; publish</button><button class="p" id="ne_save">💾 Save as draft</button><button id="ne_x">Cancel</button><span id="ne_msg"></span></div>`;
+  $("ne_kind").value = n.kind;
+  const save = async status => { const o = { id: n.id, kind: $("ne_kind").value, stage: $("ne_stage").value, cat: n.cat, status, summary: $("ne_summary").value, documents: $("ne_documents").value,
+      elig: Object.fromEntries(NT_E.map(([k]) => [k, $("nl_" + k).value])), fees: Object.fromEntries(["gen", "obc", "sc", "st", "ews", "female", "pwd"].map(k => [k, $("nf_" + k).value])) };
+    ["summaryTe", "summaryHi", "pattern", "syllabus", "prep", "prepTe", "appCharge"].forEach(k => o[k] = $("ne_" + k).value);
+    o.photoSpecs = $("ne_photoSpecs").value.split("\n").map(l => l.split("|").map(x => x.trim())).filter(p => p.length >= 3).map(p => { const wh = /(\d+)\s*[x×]\s*(\d+)/i.exec(p[1]) || [], kb = /(\d+)\s*-\s*(\d+)/.exec(p[2]) || [];
+      return { doc: p[0], w: +wh[1], h: +wh[2], minKB: +kb[1], maxKB: +kb[2], note: p[3] || "" }; });
+    NT_F.forEach(([k]) => o[k] = $("ne_" + k).value);
+    try { const r = await call("noticeSave", { notice: o }); $("ntEdit").hidden = true; nFil = status; await loadNotices(); if (r.queued) $("ntRunMsg").textContent = "🔔 Matching customers get it in the next 8 AM / 6 PM job alert" + (r.sizes ? ` · 📐 ${r.sizes} photo size(s) added to the exam photo resizer` : ""); } catch (e) { $("ne_msg").textContent = "⚠ " + e.message; } };
+  $("ne_pub").onclick = () => save("live"); $("ne_save").onclick = () => save("draft"); $("ne_x").onclick = () => $("ntEdit").hidden = true;
+  $("ntEdit").scrollIntoView({ behavior: "smooth" });
+}
+function drawNtSetup() {
+  const ai = NTS.ai, u = ai.usage;
+  $("ntKeyState").innerHTML = NTS.keySet ? `<span style="color:var(--ok)">✅ Key saved (…${esc(NTS.keyEnd)})</span>` : `<span style="color:var(--bad)">❌ No key yet – AI fetch will not work.</span>`;
+  $("ntKeyDel").hidden = !NTS.keySet;
+  $("ntDays").value = String(ai.everyDays); $("ntNext").value = ai.nextAt || ""; $("ntNext").min = new Date().toISOString().slice(0, 10);
+  const nxt = () => { const d = +$("ntDays").value, pick = $("ntNext").value; let t = "";
+    if (pick) t = new Date(pick + "T07:15:00");
+    else if (d) { t = new Date(Math.max(Date.now(), (ai.lastAuto || 0) + d * 864e5 - 3 * 36e5)); t.setHours(7, 15, 0, 0); if (t < Date.now()) t = new Date(t.getTime() + 864e5); }
+    $("ntNextInfo").textContent = t ? `🗓 Next automatic fetch: ${t.toLocaleDateString("en-IN", { weekday: "short", day: "numeric", month: "short" })}, around 7:15 AM` : "No automatic fetch – only when you press the button."; };
+  $("ntNext").onchange = nxt; $("ntDays").addEventListener("change", nxt); nxt(); $("ntNotify").checked = ai.notifyMatch !== false;
+  $("ntCats").innerHTML = NTS.cats.map(c => `<label style="display:flex;gap:6px;align-items:center;font-weight:600"><input type="checkbox" data-cat="${c.k}" style="width:auto"${(ai.cats || []).includes(c.k) ? " checked" : ""}> ${esc(c.label)}</label>`).join("");
+  $("ntPer").value = ai.perCat || 4;
+  const ntEstDraw = () => { const n = document.querySelectorAll("#ntCats input:checked").length, per = Math.max(1, Math.min(8, +$("ntPer").value || 4)), d = +$("ntDays").value;
+    const run = NTS.catUsd * n * per / 4;
+    $("ntEst").textContent = `≈ ${inr(run)} per fetch (${n} categories)` + (d ? ` · automatic every ${d} day(s) ≈ ${inr(run * 30 / d)} per month` : " · automatic OFF");
+    $("ntDaysCost").textContent = d ? `≈ ${inr(run * 30 / d)} per month` : "No automatic cost."; };
+  document.querySelectorAll("#ntCats input").forEach(x => x.onchange = ntEstDraw); $("ntPer").oninput = ntEstDraw; $("ntDays").onchange = ntEstDraw; ntEstDraw();
+  const c = ai.charges; $("chOn").checked = c.on === true; $("chApp").value = c.app; $("chAi").value = c.ai; $("chAiOn").checked = c.aiOn; $("chSep").checked = c.aiSeparate; $("chPay").checked = c.payOnline; chPreview();
+  $("ntAuto").checked = ai.autoPublish; $("ntFocus").value = ai.focus;
+  $("ntModel").innerHTML = NTS.models.map(m => `<option value="${m}">${m}${m.includes("haiku") ? " (cheapest)" : ""}</option>`).join(""); $("ntModel").value = ai.model;
+  const per = u.runs ? u.usd / u.runs : 0;
+  $("ntCost").innerHTML = `<table style="width:100%;font-size:14px"><tr><td>Runs</td><td><b>${u.runs}</b></td></tr><tr><td>Web searches</td><td><b>${u.searches}</b> (${inr(u.searches * 0.01)})</td></tr>
+    <tr><td>Tokens in / out</td><td><b>${u.inTok.toLocaleString("en-IN")}</b> / <b>${u.outTok.toLocaleString("en-IN")}</b></td></tr><tr><td>Total (estimate)</td><td><b>${inr(u.usd)}</b> ($${u.usd.toFixed(3)})</td></tr>
+    <tr><td>Average per run</td><td><b>${u.runs ? inr(per) : "–"}</b></td></tr><tr><td>Weekly only, per month</td><td><b>${u.runs ? inr(per * 4.3) : `≈ ${inr(0.12 * 4.3)} (guess before first run)`}</b></td></tr></table>`;
+}
+document.querySelectorAll("#ntFilter button").forEach(b => b.onclick = () => { nFil = b.dataset.n; if (NTS) drawNotices(); });
+$("ntReload").onclick = loadNotices;
+$("ntAdd").onclick = () => { if (nFil === "setup") { nFil = "draft"; drawNotices(); } ntEdit(null); };
+let ntPoll = null, ntPrevAt = 0, ntTicks = 0;
+function ntShowRun(rs) {
+  if (!rs) { $("ntRun").disabled = false; ntBtnLabel(); return; }
+  if (rs.state === "running") { $("ntRun").disabled = true; $("ntRun").textContent = `🤖 AI is searching the web… (${Math.max(0, Math.round((Date.now() - rs.at) / 1000))} s) – you can leave this page`; return; }
+  $("ntRun").disabled = false; ntBtnLabel();
+  if (rs.state === "done" && rs.run) { const r = rs.run; $("ntRunMsg").innerHTML = `<span style="color:var(--ok)">✅ Found ${r.found} · new drafts ${r.added} · updated ${r.updated} · ${r.searches} searches · cost ${inr(r.usd)}</span>`; }
+  if (rs.state === "error") $("ntRunMsg").innerHTML = `<span style="color:var(--bad)">⚠ ${esc(rs.error || "AI error")}</span>`;
+}
+function ntWatch() {   // the AI keeps working on the server; this page just checks every 5 s
+  clearInterval(ntPoll); ntPoll = null; ntTicks = 0;
+  ntPoll = setInterval(async () => {
+    try { const g = await call("aiGet"); NTS = g; const rs = g.ai.runState; ntTicks++;
+      if ((!rs || rs.at === ntPrevAt) && rs?.state !== "running") {   // server never started this run
+        if (ntTicks < 3) return;
+        clearInterval(ntPoll); ntPoll = null; ntShowRun(null); $("ntRunMsg").innerHTML = `<span style="color:var(--bad)">⚠ Could not reach the server – check the internet and press the button again.</span>`; return; }
+      ntShowRun(rs);
+      if (!rs || rs.state !== "running") { clearInterval(ntPoll); ntPoll = null; nFil = rs && rs.state === "done" ? "draft" : nFil; drawNotices(); ntShowRun(rs); } } catch {}
+  }, 5000);
+}
+$("ntRun").onclick = async () => {
+  if (NTS && !NTS.keySet) { nFil = "setup"; drawNotices(); return $("ntRunMsg").textContent = "⚠ First paste the Anthropic API key below and save."; }
+  if (NTS && !confirm(`AI will search the web now.\nCost about ${inr(NTS.estimateUsd)} (from your Anthropic credit).\n\nContinue?`)) return;
+  ntPrevAt = (NTS && NTS.ai.runState && NTS.ai.runState.at) || 0;
+  $("ntRunMsg").textContent = ""; ntShowRun({ state: "running", at: Date.now() }); ntWatch();
+  try {
+    const r = await fetch(API.replace(/\/admin$/, "/aiRun"), { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ token }) });
+    const j = await r.json().catch(() => ({}));
+    if (!r.ok && j.error) { clearInterval(ntPoll); ntPoll = null; $("ntRun").disabled = false; ntBtnLabel(); $("ntRunMsg").innerHTML = `<span style="color:var(--bad)">⚠ ${esc(j.error)}</span>`; await loadNotices(); return; }
+  } catch { /* connection dropped – the server keeps going; ntWatch shows the result */ }
+};
+function ntBtnLabel() { $("ntRun").textContent = `🤖 Fetch new notifications now (AI)${NTS ? ` · ≈ ${inr(NTS.estimateUsd)}` : ""}`; }
+const chRead = () => ({ on: $("chOn").checked, app: +$("chApp").value || 0, ai: +$("chAi").value || 0, aiOn: $("chAiOn").checked, aiSeparate: $("chSep").checked, payOnline: $("chPay").checked });
+function chPreview() {
+  const c = chRead(), ai = c.aiOn ? c.ai : 0, lines = [["Exam / Govt fee", 300]];
+  if (c.aiSeparate && ai) lines.push(["Application charge", c.app], ["AI / processing charge", ai]); else lines.push(["Application charge", c.app + ai]);
+  $("chPrev").innerHTML = `<b>Example the customer sees (govt fee ₹300):</b><br>${lines.map(([l, v]) => `${l}: ₹${v}`).join("<br>")}<br><b>Total: ₹${lines.reduce((a, x) => a + x[1], 0)}</b>`;
+}
+["chOn", "chApp", "chAi", "chAiOn", "chSep", "chPay"].forEach(id => $(id).oninput = $(id).onchange = chPreview);
+$("ntSave").onclick = async () => {
+  const key = $("ntKey").value.trim();
+  try { await call("aiSet", { ai: { model: $("ntModel").value, everyDays: +$("ntDays").value, nextAt: $("ntNext").value, notifyMatch: $("ntNotify").checked, charges: chRead(), autoPublish: $("ntAuto").checked, cats: [...document.querySelectorAll("#ntCats input:checked")].map(x => x.dataset.cat), perCat: +$("ntPer").value, focus: $("ntFocus").value }, key });
+    $("ntKey").value = ""; $("ntSaveMsg").textContent = "✅ Saved"; await loadNotices(); } catch (e) { $("ntSaveMsg").textContent = "⚠ " + e.message; }
+};
+$("ntKeyDel").onclick = async () => { if (!confirm("Remove the API key? AI fetch will stop.")) return; try { await call("aiSet", { ai: NTS.ai, removeKey: true }); await loadNotices(); } catch (e) { alert(e.message); } };
+if (token) start(); else { $("login").hidden = false; }
+// login screen shows while Google signs in silently; once a token arrives start() hides it
+})();
+</script>
+</body>
+</html>

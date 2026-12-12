@@ -1,0 +1,1427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#5f259f">
+<link rel="manifest" href="/manifest.json">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="NETZONE Print">
+<title>NETZONE Print – Print from your phone · Xerox, Recharge &amp; Mobile services · Krishnalanka, Vijayawada</title>
+<meta name="description" content="Print PDFs and photos from your phone at NETZONE, Krishnalanka, Vijayawada. Pay online, collect at the counter. Also lamination, spiral binding, PVC cards, passport photos, mobile & DTH recharge, bus/train tickets, SIM cards, accessories, mobiles and repairs.">
+<link rel="canonical" href="https://netzone24.com/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="NETZONE">
+<meta property="og:title" content="NETZONE Print – print from your phone, Vijayawada">
+<meta property="og:description" content="Upload, pay online, collect your prints at the counter. Krishnalanka, Vijayawada.">
+<meta property="og:url" content="https://netzone24.com/"><meta property="og:image" content="https://netzone24.com/icon-512.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LocalBusiness","name":"NETZONE – Sri Lakshmi Ganesh Agencies","url":"https://netzone24.com/","image":"https://netzone24.com/icon-512.png",
+"telephone":"+91-9966868377","email":"support@netzone24.com","address":{"@type":"PostalAddress","streetAddress":"D.No: 41-23/1-38, Bramarambhapuram, Krishnalanka","addressLocality":"Vijayawada","addressRegion":"Andhra Pradesh","postalCode":"520013","addressCountry":"IN"},
+"knowsAbout":["Document printing","Photo printing","Lamination","Spiral binding","PVC card printing","Passport size photos","Mobile recharge","DTH recharge","Bus tickets","Train tickets","SIM cards","Mobile accessories","Mobile repair","Laptop repair"]}</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Crect width=%2264%22 height=%2264%22 rx=%2214%22 fill=%22%23111%22/%3E%3Ctext x=%2232%22 y=%2243%22 font-size=%2230%22 font-family=%22Arial%22 font-weight=%22900%22 fill=%22%23f5b301%22 text-anchor=%22middle%22%3ENZ%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://us-central1-netzone-da2c1.cloudfunctions.net" crossorigin>
+<link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+<script src="/compose.js"></script>
+<script src="/auth.js"></script>
+<style>
+:root{--ink:#14161a;--muted:#6b7280;--line:#e6e8ec;--bg:#f5f6f8;--card:#fff;--brand:#f5b301;--brand2:#ffcc33;--ok:#12a150;--bad:#d92d20;--blue:#2563eb;--r:16px}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,"Nirmala UI","Noto Sans Telugu",Arial,sans-serif}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+button:disabled{opacity:.4;cursor:not-allowed}
+.te{font-size:.82em;color:var(--muted);font-weight:500}
+/* top bar */
+.top{position:sticky;top:0;z-index:20;background:#111;color:#fff;display:flex;align-items:center;justify-content:space-between;padding:10px 14px;padding-top:max(10px,env(safe-area-inset-top))}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px}.brand b{color:var(--brand)}
+.logo{width:34px;height:34px;border-radius:10px;background:var(--brand);color:#111;display:grid;place-items:center;font-weight:900;font-size:15px}
+#chip{font-size:12px;font-weight:700;padding:6px 10px;border-radius:99px;background:#222;color:#bbb;white-space:nowrap}
+#chip.on{background:#0d3b22;color:#6ee7a0}#chip.man{background:#3d3105;color:#ffd666}#chip.off{background:#40130f;color:#ff9a8f}
+/* layout */
+main{max-width:1200px;margin:0 auto;padding:14px 12px 120px;display:grid;gap:14px}
+body.noprint #upCard,body.noprint #chip{display:none!important}
+#upCard{grid-area:up}#pagesCard{grid-area:pages}#optCard{grid-area:opt}#previewCard{grid-area:prev}#delCard{grid-area:del}#moreCard{grid-area:more}#siteFoot{grid-area:foot}
+.sitefoot{font-size:12.5px;color:#6b7280;line-height:1.6;padding:6px 4px}.sitefoot nav{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:8px}.sitefoot a{color:#2563eb;text-decoration:none}
+.side{display:contents}
+main{grid-template-areas:"up" "pages" "opt" "prev" "del" "more" "foot"}
+@media(min-width:960px){main{grid-template-columns:minmax(0,1fr) 390px;grid-template-areas:"up side" "pages side" "prev side" "more side" "foot side";grid-template-rows:auto auto auto auto 1fr;align-items:start}
+ .side{display:grid;gap:14px;grid-area:side;position:sticky;top:70px;align-self:start;max-height:calc(100vh - 160px);overflow:auto;padding-bottom:4px}
+ #optCard,#delCard{grid-area:auto}}
+.chip.tog.on{background:#0f7a3d;color:#fff}
+.field{display:grid;gap:5px;margin-bottom:10px}.field label{font-weight:700;font-size:13px}
+.field input,.field textarea,.field select{width:100%;padding:12px;border:2px solid var(--line);border-radius:12px;font:inherit;background:#fff}
+.field input:focus,.field textarea:focus,.field select:focus{outline:none;border-color:var(--brand)}
+.field.bad input,.field.bad textarea{border-color:var(--bad)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.hours{font-size:13px;font-weight:700;margin-bottom:10px}
+.svcs{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.svc{display:flex;gap:12px;align-items:center;padding:14px;border-radius:14px;background:#f5f6f8;color:inherit;text-decoration:none}
+.svc span{font-size:30px}.svc small{display:block;color:var(--muted);font-size:12px}
+.tright{display:flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:flex-end}.top .trk{cursor:pointer;border:0;font:inherit;line-height:1.2}
+.top a.trk,.top button.trk{color:#fff;text-decoration:none;font-size:12px;font-weight:700;padding:6px 10px;border-radius:99px;background:#222;margin-right:6px}
+.paybar .det{cursor:pointer}
+.bd{width:100%;border-collapse:collapse;margin:8px 0;text-align:left;font-size:14px}.bd td{padding:6px 2px;border-bottom:1px solid var(--line)}.bd td:last-child{text-align:right;font-weight:700}
+.card{background:var(--card);border-radius:var(--r);padding:16px;box-shadow:0 1px 2px #0000000d,0 6px 24px #0000000a}
+.card h2{margin:0 0 12px;font-size:16px;display:flex;align-items:center;gap:8px}
+.num{width:24px;height:24px;border-radius:50%;background:var(--ink);color:#fff;display:inline-grid;place-items:center;font-size:13px;flex:none}
+/* upload */
+#drop{border:2px dashed #cfd4dc;border-radius:14px;padding:22px 14px;text-align:center;background:#fafbfc;transition:.15s}
+#drop.over{border-color:var(--brand);background:#fff8e1}
+.upbtns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:12px}
+.big{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:14px 18px;border-radius:14px;font-weight:800;font-size:16px;min-height:52px}
+.primary{background:var(--brand);color:#111}.primary:active{background:var(--brand2)}
+.ghost{background:#eef0f3;color:var(--ink)}
+input[type=file]{display:none}
+.srcbtns{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.src.one{width:100%;box-sizing:border-box;min-height:120px;flex-direction:column;background:linear-gradient(135deg,#ffd23f,#f5a300)!important;color:#2a1050!important;box-shadow:0 6px 18px #0003}.src.one span{font-size:40px}.src.one b{font-size:19px}.src.one small{color:#3b2a00!important;font-size:12.5px}
+.wahow{margin-top:10px;font-size:13.5px}.wahow summary{cursor:pointer;font-weight:700}.wahow div{margin-top:6px;opacity:.9}
+.src{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:16px 6px;border-radius:16px;background:#eef0f3;min-height:112px;text-align:center;cursor:pointer;font:inherit;color:inherit}
+.src span{font-size:34px;line-height:1.1}.src b{font-size:14px}.src small{font-size:11.5px;color:var(--muted)}
+.src.wa{background:#e7f8ee}.src.wa b{color:#0f7a3d}
+.src:active{transform:scale(.98)}
+#installBar{margin-top:12px;display:flex;align-items:center;gap:10px;background:#fff8e1;border:1px solid #f3dd8b;border-radius:14px;padding:10px 12px;font-size:13.5px}
+#installBar[hidden]{display:none}#installBar span{flex:1}
+#installBtn{padding:10px 16px;min-height:auto;font-size:14px}
+.guide{text-align:left}.guide ol{padding-left:20px;margin:8px 0}.guide li{margin:6px 0}
+.guide h3{text-align:center}.gbtns{display:grid;gap:8px;margin-top:14px}
+.hint{font-size:13px;color:var(--muted);margin-top:8px}
+/* pages grid */
+.rowhead{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;flex-wrap:wrap}
+.link{color:var(--blue);font-weight:700;font-size:14px;padding:6px 4px}
+#pages{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:10px}
+.pg{position:relative;border:2px solid var(--line);border-radius:12px;background:#fff;padding:6px;user-select:none}
+.pg.sel{border-color:var(--brand)}
+.pg .th{height:118px;display:grid;place-items:center;background:#f2f3f5;border-radius:8px;overflow:hidden}
+.pg .th canvas{max-width:100%;max-height:118px;box-shadow:0 1px 4px #0003;background:#fff}
+.pg .tick{position:absolute;top:2px;left:2px;width:30px;height:30px;border-radius:50%;background:#fff;border:2px solid #c7ccd4;display:grid;place-items:center;font-weight:900;color:transparent}
+.pg.sel .tick{background:var(--brand);border-color:var(--brand);color:#111}
+.pg .meta{display:flex;justify-content:space-between;align-items:center;margin-top:6px;font-size:12px;color:var(--muted)}
+.pg .ed{background:#111;color:#fff;border-radius:8px;padding:6px 10px;font-weight:700;font-size:12px}
+.pg .badge{position:absolute;top:6px;right:6px;background:#2563eb;color:#fff;font-size:10px;font-weight:800;border-radius:6px;padding:1px 5px}
+/* options */
+.opt{margin-bottom:14px}.opt>label{display:block;font-weight:700;font-size:13px;margin-bottom:7px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{padding:10px 12px;border-radius:12px;background:#eef0f3;font-weight:700;font-size:14px;min-height:44px;flex:1 1 auto;text-align:center}
+.chip.on{background:var(--ink);color:#fff}
+.chip small{display:block;font-weight:500;font-size:11px;opacity:.75}
+.stepper{display:flex;align-items:center;gap:10px}
+.stepper button{width:48px;height:48px;border-radius:12px;background:#eef0f3;font-size:24px;font-weight:800}
+.stepper input{width:70px;height:48px;text-align:center;font:inherit;font-size:20px;font-weight:800;border:2px solid var(--line);border-radius:12px}
+.range{width:100%;padding:11px;border:2px solid var(--line);border-radius:12px;font:inherit}
+/* preview */
+.pvbar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
+.pvbar .ctrl{display:flex;gap:6px}
+.icon{width:44px;height:44px;border-radius:12px;background:#eef0f3;font-size:20px;font-weight:800;display:grid;place-items:center}
+#stage{background:#e9ebef;border-radius:12px;height:min(70vh,640px);overflow:auto;display:flex;align-items:flex-start;justify-content:center;padding:14px;position:relative}
+#sheet{background:#fff;box-shadow:0 4px 18px #0003;transform-origin:top center;margin:auto}
+#pvEmpty{color:var(--muted);align-self:center;text-align:center}
+#pvBusy{position:absolute;top:10px;right:10px;background:#111c;color:#fff;font-size:12px;border-radius:99px;padding:4px 10px;display:none}
+.note{font-size:12.5px;color:var(--muted);margin-top:8px}
+/* pay bar */
+.paybar{position:fixed;left:0;right:0;bottom:0;z-index:30;background:#fff;border-top:1px solid var(--line);box-shadow:0 -6px 24px #0000001a;padding:10px 14px;padding-bottom:max(10px,env(safe-area-inset-bottom))}
+.paybar .in{max-width:1200px;margin:auto;display:flex;align-items:center;gap:12px}
+.paybar .sum{flex:1;min-width:0}
+.paybar .amt{font-size:22px;font-weight:900}
+.paybar .det{font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#payBtn{min-width:170px}
+#msg{max-width:1200px;margin:0 auto 6px;font-size:13px;font-weight:600;color:var(--bad)}
+#msg:empty{display:none}#msg.ok{color:var(--ok)}
+/* editor */
+.modal{position:fixed;inset:0;z-index:50;background:#0b0c0f;color:#fff;display:none;flex-direction:column}
+.modal.show{display:flex}
+.mhead{display:flex;align-items:center;justify-content:space-between;padding:10px 12px;padding-top:max(10px,env(safe-area-inset-top))}
+.mhead b{font-size:16px}
+.done{background:var(--brand);color:#111;font-weight:800;border-radius:12px;padding:10px 18px}
+#edStage{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;padding:10px;position:relative;touch-action:none}
+#edWrap{position:relative;display:inline-block;line-height:0}
+#edCanvas{max-width:100%;max-height:100%;display:block}
+#cropBox{position:absolute;border:2px solid #fff;box-shadow:0 0 0 9999px #0009;display:none;touch-action:none}
+#cropBox.on{display:block}
+#cropBox .h{position:absolute;width:26px;height:26px;background:var(--brand);border:2px solid #111;border-radius:50%}
+.h.nw{left:-13px;top:-13px}.h.ne{right:-13px;top:-13px}.h.sw{left:-13px;bottom:-13px}.h.se{right:-13px;bottom:-13px}
+#cropBox .grid{position:absolute;inset:0;background:linear-gradient(#fff4,#fff4) 33.3% 0/1px 100% no-repeat,linear-gradient(#fff4,#fff4) 66.6% 0/1px 100% no-repeat,linear-gradient(#fff4,#fff4) 0 33.3%/100% 1px no-repeat,linear-gradient(#fff4,#fff4) 0 66.6%/100% 1px no-repeat}
+.tools{background:#16181d;padding:12px;padding-bottom:max(12px,env(safe-area-inset-bottom));display:grid;gap:10px}
+.tbtns{display:flex;gap:8px;overflow-x:auto;padding-bottom:2px}
+.tb{flex:1 0 auto;min-width:54px;padding:8px 6px;border-radius:12px;background:#24272e;color:#fff;font-size:12px;font-weight:700;display:flex;flex-direction:column;align-items:center;gap:2px}
+.tb span{font-size:20px;line-height:1.1}.tb.on{background:var(--brand);color:#111}
+.sl{display:grid;grid-template-columns:96px 1fr 44px;align-items:center;gap:10px;font-size:13px}
+.sl input{width:100%;accent-color:var(--brand)}
+.sl output{text-align:right;color:#bbb}
+.zrow{display:flex;align-items:center;gap:10px;font-size:13px}
+.zrow button{width:44px;height:40px;border-radius:10px;background:#24272e;font-size:20px;font-weight:800}
+.zrow b{min-width:52px;text-align:center}
+.small{font-size:12px;color:#9aa0aa}
+/* overlay */
+#overlay{position:fixed;inset:0;z-index:60;background:#000b;display:none;align-items:center;justify-content:center;padding:18px}
+#overlay.show{display:flex}
+.ocard{background:#fff;border-radius:20px;padding:26px 22px;max-width:420px;width:100%;text-align:center}
+.spin{width:46px;height:46px;border:5px solid #eee;border-top-color:var(--brand);border-radius:50%;animation:sp 1s linear infinite;margin:0 auto 12px}
+@keyframes sp{to{transform:rotate(360deg)}}
+.big-ok{font-size:64px;line-height:1;color:var(--ok)}
+.ocard h3{margin:8px 0 6px;font-size:22px}.ocard p{margin:6px 0;color:#333}
+.ref{font-size:12px;color:var(--muted);word-break:break-all}
+
+/* ===== v8 colourful theme (PhonePe-like) ===== */
+[hidden]{display:none!important}
+:root{--brand:#5f259f;--brand2:#7b3fc4;--bg:#f4f0fa;--ink:#1d1530;--line:#e4dcf0;--soft:#f1eafb}
+.top{background:linear-gradient(90deg,#4b1a85,#6e2fc0)}
+.logo{background:#fff;color:#5f259f}.brand b{color:#ffd85e}
+.top .trk,.top a.trk,.top button.trk{background:rgba(255,255,255,.16);color:#fff}
+#lang{background:rgba(255,255,255,.16);color:#fff;border:0;border-radius:99px;padding:6px 8px;font:inherit;font-size:12px;font-weight:700;max-width:118px}
+#lang option{color:#111}
+#chip{background:rgba(0,0,0,.25);color:#fff}#chip.on{background:#0f7a3d;color:#fff}#chip.man{background:#b77800;color:#fff}#chip.off{background:#b42318;color:#fff}
+.num{background:var(--brand)}
+.card{box-shadow:0 1px 2px #2a10500d,0 8px 26px #2a105012}
+.chip{position:relative;background:#fff;border:2px solid #e1d7ef;color:#2b2140;transition:.12s}
+.chip small{color:inherit;opacity:.75}
+.chip.on,.chip.tog.on{background:var(--brand);border-color:var(--brand);color:#fff;box-shadow:0 6px 14px #5f259f40}
+.chip.on::after{content:"✓";position:absolute;top:-8px;right:-8px;width:22px;height:22px;border-radius:50%;background:#12a150;color:#fff;font-size:12px;font-weight:900;display:grid;place-items:center;border:2px solid #fff}
+.chip.dis{opacity:.45;cursor:not-allowed;border-style:dashed}
+.chips.lay{display:grid;grid-template-columns:repeat(4,1fr)}
+.chip.ic{display:flex;flex-direction:column;align-items:center;gap:2px;padding:10px 4px}.chip.ic small{font-weight:800;font-size:12px}
+.chip.idc{grid-column:1/-1;display:flex;align-items:center;gap:12px;text-align:left;justify-content:center}.chip.idc small{display:block}
+.primary{background:var(--brand);color:#fff}.primary:active{background:var(--brand2)}
+.ghost{background:var(--soft);color:var(--brand)}
+.src{background:var(--soft)}.src.wa{background:#e3f7ea}
+#drop{border-color:#cdbbe6;background:#fbf9fe}#drop.over{border-color:var(--brand);background:#efe6fb}
+.stepper button{background:var(--soft);color:var(--brand)}.stepper input{border-color:#e1d7ef}
+.pg.sel{border-color:var(--brand)}.pg.sel .tick{background:var(--brand);border-color:var(--brand);color:#fff}
+.pg .ed{background:var(--brand)}
+.link{color:var(--brand)}
+.field input:focus,.field textarea:focus,.field select:focus{border-color:var(--brand)}
+.done{background:var(--brand);color:#fff}.spin{border-top-color:var(--brand)}
+.tb.on{background:var(--brand);color:#fff}
+#installBar{background:#f6efff;border-color:#dcc8f5}
+.paybar .amt{color:var(--brand)}
+.flash{animation:flash 1.2s 2}@keyframes flash{50%{box-shadow:0 0 0 4px #d92d2066}}
+.meline{display:flex;align-items:center;gap:10px;background:var(--soft);border-radius:12px;padding:10px 12px;margin-bottom:10px;font-weight:700}
+.meline button{margin-left:auto;color:var(--brand);font-weight:700;font-size:13px}
+.dmc{display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:center;padding:14px;border-radius:16px;background:linear-gradient(135deg,#fff7e0,#ffe9f0);text-decoration:none;color:inherit;border:2px solid #ffd9a8}
+.dmclogo{display:flex;align-items:center;gap:6px;background:#fff;border-radius:14px;padding:10px 12px;box-shadow:0 2px 8px #0000000f}
+.dmclogo span{font-size:28px}.dmclogo b{font-size:15px;color:#d1461f;letter-spacing:-.3px}.dmclogo b i{color:#5f259f;font-style:normal}.dmclogo small{display:block;font-size:11px;color:#6b7280}
+.dmctext b{display:block;font-size:15px}.dmctext span{display:block;font-size:13px;color:#555;margin:2px 0 6px}.dmctext em{font-style:normal;font-weight:800;color:#d1461f;font-size:13.5px}
+@media(max-width:480px){.dmc{grid-template-columns:1fr}.tright{gap:4px}#lang{max-width:96px}}
+
+/* ===== v9 app look: purple background, screens, compact upload ===== */
+html,body{background:#2f0f5c}
+body{background:transparent;min-height:100vh}body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(180deg,#4b1a85 0%,#3a1470 40%,#2a0b52 100%);transform:translateZ(0)}
+.top{background:rgba(59,20,112,.98)!important;flex-wrap:wrap;row-gap:8px}
+#backBtn{font-size:18px;padding:6px 12px;margin-right:4px}
+#stepbar{flex-basis:100%;display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+#stepbar button{background:rgba(255,255,255,.12);color:#e6d9ff;border-radius:12px;padding:8px 4px;font-size:12.5px;font-weight:800}
+#stepbar button.on{background:#ffd23f;color:#2a0d52}
+#stepbar button.done{background:rgba(255,255,255,.28);color:#fff}
+main{display:block!important;max-width:640px;margin:0 auto;padding:12px 12px 130px}
+.screen>.card{margin-bottom:12px}
+.screen.in-r{animation:inR .22s ease}.screen.in-l{animation:inL .22s ease}
+@keyframes inR{from{opacity:0;transform:translateX(28px)}to{opacity:1;transform:none}}
+@keyframes inL{from{opacity:0;transform:translateX(-28px)}to{opacity:1;transform:none}}
+.card{border-radius:20px}
+/* upload tiles 50% smaller */
+#drop{padding:10px;border-width:2px}
+.srcbtns{gap:8px}
+.src{flex-direction:row;min-height:0;padding:10px 6px;gap:6px;border-radius:14px}
+.src span{font-size:20px}.src b{font-size:12.5px;line-height:1.15}.src small{display:none}.src.one span{font-size:36px}.src.one b{font-size:18px}.src.one small{display:block}
+.hint{margin-top:6px;font-size:12px}
+/* preview bigger in its own screen */
+#stage{height:min(62vh,620px)}
+/* bottom bar */
+.paybar{background:#240947!important;border-top:1px solid #ffffff1f;box-shadow:0 -8px 24px #0006;color:#fff}
+.paybar .amt{color:#fff!important}.paybar .det{color:#d6c6f5}
+#payBtn{background:#ffd23f;color:#2a0d52;min-width:160px}
+#payBtn:disabled{opacity:.5}
+#msg{color:#ffb4ab}#msg.ok{color:#9ff0c0}
+.sitefoot,.sitefoot a{color:#dccbff!important}.sitefoot b{color:#fff}
+.side{display:block!important}
+#sumTable td{font-size:14.5px}
+@media(min-width:960px){main{grid-template-columns:none!important}}
+
+/* compact header on phones + no duplicate step numbers */
+.card h2 .num{display:none}
+.tright{flex-wrap:nowrap}
+@media(max-width:640px){
+ .top{padding:8px 10px}
+ .brand{font-size:15px;gap:6px}.logo{width:30px;height:30px;font-size:13px}
+ .brand>div:last-child{white-space:nowrap}
+ .lbl{display:none}
+ .brand>div:last-child{display:none}
+ #chip,#myOrders{padding:6px 8px}
+ #uBtn{max-width:110px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;padding:6px 8px}
+ #lang{max-width:74px;padding:6px 4px}
+ .tright{gap:4px;margin-left:auto}
+ #stepbar button{font-size:12px;padding:7px 2px}
+}
+@media(max-width:380px){.brand b{display:none}}
+
+/* ===== v10: one colour everywhere (glass cards) + sticky live preview ===== */
+.card{background:rgba(255,255,255,.075)!important;border:1px solid rgba(255,255,255,.13)!important;color:#fff;box-shadow:0 6px 18px #00000024!important}
+.card h2,.pvbar b,.hours,#sheetLabel{color:#fff}
+.opt>label,.field label{color:#eadcff}
+.note,.hint,.te,.muted,.pg .meta,.sitefoot,.chip small,#delNote,#qtyNote{color:#cdb9f2!important}
+#drop{background:transparent!important;border-color:rgba(255,255,255,.28)!important}
+.src{background:rgba(255,255,255,.1)!important;color:#fff}.src b{color:#fff}.src.wa{background:rgba(37,211,102,.2)!important}.src.wa b{color:#b8f5cf}
+.chip{background:rgba(255,255,255,.08)!important;border-color:rgba(255,255,255,.22)!important;color:#fff!important}
+.chip.on,.chip.tog.on{background:#ffd23f!important;border-color:#ffd23f!important;color:#2a0d52!important;box-shadow:0 6px 16px #ffd23f40!important}
+.chip.on small{color:#4a2a00!important}
+.chip.dis{opacity:.4}
+.stepper button{background:rgba(255,255,255,.12)!important;color:#ffd23f!important}
+.stepper input,.range,.field input,.field textarea,.field select{background:rgba(255,255,255,.09)!important;color:#fff!important;border-color:rgba(255,255,255,.22)!important}
+.field select option,#dSlot option{color:#111}
+.field input::placeholder,.range::placeholder,.field textarea::placeholder{color:#bfa9e8}
+.field.bad input,.field.bad textarea{border-color:#ff8a80!important}
+.pg{background:rgba(255,255,255,.06)!important;border-color:rgba(255,255,255,.16)!important}
+.pg.sel{border-color:#ffd23f!important}.pg .tick{background:rgba(0,0,0,.35);border-color:rgba(255,255,255,.5)}
+.pg.sel .tick{background:#ffd23f!important;border-color:#ffd23f!important;color:#2a0d52!important}
+.pg .th{background:rgba(255,255,255,.08)!important}.pg .ed{background:#ffd23f!important;color:#2a0d52!important}
+.pg .badge{background:#ffd23f;color:#2a0d52}
+.link{color:#ffd23f!important}
+#stage{background:rgba(0,0,0,.28)!important;border-radius:14px}
+#pvEmpty{color:#cdb9f2}
+.icon{background:rgba(255,255,255,.12)!important;color:#fff}
+.meline{background:rgba(255,255,255,.1)!important;color:#fff}.meline button{color:#ffd23f!important}
+.bd td{border-color:rgba(255,255,255,.14)!important;color:#fff}
+.dmc{background:rgba(255,255,255,.08)!important;border-color:rgba(255,210,63,.45)!important;color:#fff}
+.dmctext span{color:#d9c9f5!important}.dmctext em{color:#ffd23f!important}
+.svc{background:rgba(255,255,255,.08)!important;color:#fff}.svc small{color:#cdb9f2}
+#installBar{background:rgba(255,210,63,.12)!important;border-color:rgba(255,210,63,.35)!important;color:#fff}
+#installBar small{color:#e9dcff}
+/* sticky live preview */
+#pvWrap{position:sticky;top:var(--hdr,100px);z-index:6;margin:0 -2px}
+#pvWrap .card{margin-bottom:12px;background:rgba(43,12,84,.98)!important}
+#pvWrap.mini .card{padding:10px 12px}
+#pvWrap.mini .pvbar:first-child,#pvWrap.mini .zoomctl,#pvWrap.mini #pvNote{display:none}
+#pvWrap.mini .pvbar{margin-bottom:6px}
+#pvWrap.mini .icon{width:38px;height:36px}
+#pvWrap.mini #stage{height:min(24vh,220px);padding:6px;cursor:zoom-in}
+#pvWrap:not(.mini) #stage{height:min(64vh,640px)}
+
+/* ===== services grid (home) ===== */
+.sgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+@media(max-width:420px){.sgrid{grid-template-columns:repeat(3,1fr)}}
+.st{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:5px;padding:12px 4px 10px;border-radius:16px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);color:#fff;text-decoration:none;font:inherit;cursor:pointer;text-align:center;min-height:88px}
+.st i{font-style:normal;font-size:28px;line-height:1;width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:rgba(255,255,255,.12)}
+.st b{font-size:11.5px;line-height:1.2;font-weight:700}
+.st em{position:absolute;top:4px;right:4px;font-style:normal;font-size:9.5px;font-weight:800;background:#ffd23f;color:#2a0d52;border-radius:99px;padding:1px 6px}
+.st:active{transform:scale(.97)}
+
+/* ===== v13: focus mode + editor tools beside the picture ===== */
+body.focus #moreCard,body.focus #siteFoot,body.focus #svcCard{display:none!important}
+body:not(.focus) #stepbar{display:none}
+#homeBtn{font-size:17px;padding:6px 11px;margin-right:4px}
+.pg .ed{display:flex;align-items:center;gap:4px;font-size:11.5px!important;padding:6px 8px!important}
+#editor.modal.show{display:grid;grid-template-columns:minmax(0,1fr) 118px;grid-template-rows:auto minmax(0,1fr)}
+#editor .mhead{grid-column:1/-1}
+#editor #edStage{grid-column:1;grid-row:2;padding:8px}
+#editor .tools{grid-column:2;grid-row:2;overflow-y:auto;align-content:start;gap:8px;padding:8px 8px max(10px,env(safe-area-inset-bottom));border-left:1px solid #2a2d35}
+#editor .tbtns{flex-direction:column;overflow:visible;gap:6px}
+#editor .tools .tb{flex:none;width:100%;min-width:0;padding:7px 4px}
+#editor .sl{grid-template-columns:1fr;gap:2px;font-size:11.5px;text-align:center}
+#editor .sl output{display:none}
+#editor .sl input{width:100%}
+#editor .zrow{flex-wrap:wrap;justify-content:center;gap:6px;font-size:11.5px;text-align:center}
+#editor .zrow span{flex:1 0 100%!important}
+#editor .zrow button{width:40px;height:36px}
+#editor .zrow #mvL,#editor .zrow #mvR,#editor .zrow #applyAll{flex:1 0 100%;width:100%!important;height:34px;font-size:11.5px!important;padding:0 4px!important}
+#editor #edHint{display:none}
+@media(min-width:820px){#editor.modal.show{grid-template-columns:minmax(0,1fr) 300px}#editor .sl{grid-template-columns:96px 1fr 40px;text-align:left}#editor .sl output{display:block}#editor #edHint{display:block}#editor .tools .tb{flex-direction:row;justify-content:flex-start;gap:10px;padding:9px 12px}}
+
+/* ===== v14: full-width layout on PC / laptop / tablet (like Flipkart / Amazon) ===== */
+@media(min-width:1000px){
+  .top{padding-left:max(24px,calc((100vw - 1280px)/2));padding-right:max(24px,calc((100vw - 1280px)/2))}
+  #stepbar{max-width:720px;margin:0 auto}
+  main{max-width:1280px!important;padding:20px 24px 130px!important}
+  /* home: upload box left, services right */
+  body:not(.focus) #s1a{display:grid;grid-template-columns:minmax(340px,.85fr) minmax(0,1.15fr);gap:20px;align-items:start}
+  body:not(.focus) #s1a>.card{margin:0}
+  body:not(.focus) #s1a{grid-template-areas:none!important}
+  body:not(.focus) #s1a>#upCard{grid-area:auto!important;grid-column:1;grid-row:1}
+  body:not(.focus) #s1a>#svcCard{grid-area:auto!important;grid-column:2;grid-row:1}
+  body:not(.focus) #s1>*{grid-area:auto!important}
+  body:not(.focus) #upCard .tiles{grid-template-columns:repeat(3,1fr)}
+  .sgrid{grid-template-columns:repeat(auto-fill,minmax(118px,1fr))!important;gap:12px}
+  .st{min-height:112px}.st i{width:56px;height:56px;font-size:32px}.st i img{width:40px!important;height:40px!important}.st b{font-size:13px}
+  body:not(.focus) #s1{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:20px}
+  body:not(.focus) #s1>#siteFoot{grid-column:1/-1}
+  body:not(.focus) #moreCard{grid-column:1/-1}
+  #moreCard .dmc{max-width:none}
+  /* printing: big live preview on the left, steps on the right */
+  body.focus main{display:grid!important;grid-template-columns:minmax(0,1fr) 460px;column-gap:24px;align-items:start}
+  body.focus main>#pvWrap{grid-column:1;grid-row:1 / span 30;position:sticky;top:calc(var(--hdr,100px) + 12px);margin:0}
+  body.focus main>section.screen{grid-column:2}
+  body.focus #pvWrap.mini .card{padding:16px}
+  body.focus #pvWrap.mini .pvbar:first-child,body.focus #pvWrap.mini .zoomctl{display:flex!important}
+  body.focus #pvWrap.mini #pvNote{display:block!important}
+  body.focus #pvWrap #stage{height:calc(100vh - var(--hdr,100px) - 230px)!important;min-height:420px;cursor:default}
+  .pages{grid-template-columns:repeat(auto-fill,minmax(120px,1fr))!important}
+  .paybar .in{max-width:1280px;padding:0 12px}
+}
+@media(min-width:1500px){ main,.paybar .in{max-width:1440px!important} .top{padding-left:max(24px,calc((100vw - 1440px)/2));padding-right:max(24px,calc((100vw - 1440px)/2))} }
+</style>
+<script src="/seo.js" defer></script>
+</head>
+<body>
+<div class="top">
+  <button class="trk" id="backBtn" hidden aria-label="Back">←</button>
+  <button class="trk" id="homeBtn" hidden aria-label="Home">🏠</button>
+  <div class="brand"><div class="logo">NZ</div><div>NETZONE <b>Print</b></div></div>
+  <div class="tright">
+    <select id="lang" aria-label="Language"><option value="en">🌐 EN</option><option value="te">🌐 తెలుగు</option><option value="hi">🌐 हिंदी</option></select>
+    <button class="trk" id="uBtn" hidden>👤 <span data-i18n="login">Login</span></button>
+    <a class="trk" href="/track.html" id="myOrders">📦 <span data-i18n="track">Track</span></a>
+    <a class="trk" href="/notices" aria-label="Job notifications" title="Job notifications">🔔</a>
+    <a class="trk" href="/track.html#requests" id="myReq" aria-label="My requests" style="position:relative">📬<i id="myReqN" hidden style="position:absolute;top:-5px;right:-5px;font-style:normal;background:#ff3b30;color:#fff;border-radius:99px;font-size:10.5px;font-weight:900;padding:1px 6px;box-shadow:0 0 0 2px #3b1470"></i></a>
+    <span id="chip">…</span>
+  </div>
+  <nav id="stepbar"><button data-go="1">📄 <span data-i18n="stFile">File</span></button><button data-go="2">⚙️ <span data-i18n="stOpt">Options</span></button><button data-go="3">👁 <span data-i18n="stPrev">Preview</span></button><button data-go="4">💳 <span data-i18n="stPay">Pay</span></button></nav>
+</div>
+
+<main>
+<section class="screen" id="s1a">
+<section class="card" id="upCard">
+    <h2><span class="num">1</span> <span data-i18n="whereFile">Where is your file?</span></h2>
+    <div id="drop">
+      <label class="src one" for="fileInput"><span>📎</span><b data-i18n="upOne">Upload file for print</b><small data-i18n="upOneSub">PDF or photos · from WhatsApp, Gallery or Files · many files allowed</small></label>
+      <details class="wahow"><summary data-i18n="waQ">💬 File is in WhatsApp?</summary><div data-i18n="waHow">Tap “Upload file for print” → in the file screen open ☰ (menu) → choose WhatsApp or Documents, or look under Recent.</div><div id="waShareTip" hidden data-i18n="waShare">Or in WhatsApp: press and hold the file → Share ➜ NETZONE.</div></details>
+    </div>
+    <div id="installBar" hidden><span>📲 <b data-i18n="install">Install NETZONE app</b><br><small data-i18n="installSub">Share files straight from WhatsApp</small></span><button id="installBtn" class="big primary" type="button" data-i18n="installBtn">Install</button></div>
+    <input id="fileInput" type="file" multiple accept="application/pdf,.pdf,image/*">
+    <input id="camInput" type="file" accept="image/*" capture="environment">
+  </section>
+<section class="card" id="svcCard" hidden>
+    <h2 id="svcHead">Our services</h2>
+    <div class="sgrid" id="sgrid"></div>
+  </section>
+</section>
+<div id="pvWrap" hidden>
+<section class="card" id="previewCard">
+    <div class="pvbar"><h2 style="margin:0"><span class="num">4</span> <span data-i18n="preview">Final preview</span></h2></div>
+    <div class="pvbar">
+      <div class="ctrl"><button class="icon" id="prevSheet">‹</button><button class="icon" id="nextSheet">›</button></div>
+      <b id="sheetLabel">Sheet 0 / 0</b>
+      <div class="ctrl zoomctl"><button class="icon" id="zoomOut">−</button><button class="icon" id="zoomIn">+</button></div>
+    </div>
+    <div id="stage"><div id="pvEmpty">Preview</div><canvas id="sheet" hidden></canvas><div id="pvBusy">…</div></div>
+    <div class="note" id="pvNote" data-i18n="previewNote">Exactly what will print (white border = printer margin).</div>
+  </section>
+</div>
+<section class="screen" id="s1">
+
+<section class="card" id="pagesCard" hidden>
+    <div class="rowhead">
+      <h2 style="margin:0"><span class="num">2</span> <span data-i18n="pages">Pages</span></h2>
+      <div><button class="link" id="selAll" data-i18n="selAll">Select all</button><button class="link" id="selNone" data-i18n="clear">Clear</button><button class="link" id="addMore" data-i18n="add">+ Add</button></div>
+    </div>
+    <div id="pages"></div>
+    <div class="note" data-i18n="pageNote">Tap a page to include / skip it. ✎ Edit = crop, zoom, rotate, brightness, contrast.</div>
+  </section>
+<section class="card" id="moreCard">
+    <h2 data-i18n="more">More services</h2>
+    <a class="dmc" id="dmcLink" href="https://downloadmycard.com" target="_blank" rel="noopener">
+      <div class="dmclogo"><span>🪪</span><div><b>download<i>my</i>card</b><small>.com</small></div></div>
+      <div class="dmctext"><b data-i18n="dmcTitle">Download DL, RC, PAN, Aadhaar &amp; Voter ID</b><span data-i18n="dmcText">Need your driving licence, RC, PAN or other cards? Get them on our website downloadmycard.com</span><em data-i18n="dmcBtn">Click here to visit downloadmycard.com →</em></div>
+    </a>
+    <a class="svc" href="/track.html" style="margin-top:10px"><span>📦</span><div><b data-i18n="trackTitle">Track my order</b><small data-i18n="trackSub">Where is my order?</small></div></a>
+  </section>
+  <footer class="sitefoot" id="siteFoot">
+    <div><b>NETZONE24</b> · Sri Lakshmi Ganesh Agencies<br>D.No: 41-23/1-38, Bramarambhapuram, Krishnalanka, Vijayawada, Andhra Pradesh – 520013, India<br>📞 +91 99668 68377, +91 99667 77332 · ✉ <a href="mailto:support@netzone24.com">support@netzone24.com</a> · <a href="mailto:admin@netzone24.com">admin@netzone24.com</a></div>
+    <nav><a href="/contact">Contact Us</a><a href="/terms">Terms &amp; Conditions</a><a href="/privacy">Privacy Policy</a><a href="/refund">Refund &amp; Cancellation</a><a href="/shipping">Shipping &amp; Delivery</a></nav>
+  </footer>
+</section>
+<section class="screen" id="s2" hidden>
+<section class="card" id="optCard">
+    <h2><span class="num">3</span> <span data-i18n="options">Options</span></h2>
+    <div id="printOpts">
+      <div class="opt"><label data-i18n="perSheet">Pages on one sheet</label>
+        <div class="chips lay" data-opt="perSheet">
+          <button class="chip ic on" data-v="1"><svg width="26" height="34" viewBox="0 0 26 34"><rect x=".75" y=".75" width="24.5" height="32.5" rx="3" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="4.0" y="4.0" width="18.0" height="26.0" rx="1.5" fill="currentColor" opacity=".85"/></svg><small>1</small></button><button class="chip ic" data-v="2"><svg width="26" height="34" viewBox="0 0 26 34"><rect x=".75" y=".75" width="24.5" height="32.5" rx="3" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="4.0" y="4.0" width="18.0" height="11.0" rx="1.5" fill="currentColor" opacity=".85"/><rect x="4.0" y="19.0" width="18.0" height="11.0" rx="1.5" fill="currentColor" opacity=".85"/></svg><small>2</small></button><button class="chip ic" data-v="3"><svg width="26" height="34" viewBox="0 0 26 34"><rect x=".75" y=".75" width="24.5" height="32.5" rx="3" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="4.0" y="4.0" width="18.0" height="6.0" rx="1.5" fill="currentColor" opacity=".85"/><rect x="4.0" y="14.0" width="18.0" height="6.0" rx="1.5" fill="currentColor" opacity=".85"/><rect x="4.0" y="24.0" width="18.0" height="6.0" rx="1.5" fill="currentColor" opacity=".85"/></svg><small>3</small></button><button class="chip ic" data-v="4"><svg width="26" height="34" viewBox="0 0 26 34"><rect x=".75" y=".75" width="24.5" height="32.5" rx="3" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="4.0" y="4.0" width="7.0" height="11.0" rx="1.5" fill="currentColor" opacity=".85"/><rect x="15.0" y="4.0" width="7.0" height="11.0" rx="1.5" fill="currentColor" opacity=".85"/><rect x="4.0" y="19.0" width="7.0" height="11.0" rx="1.5" fill="currentColor" opacity=".85"/><rect x="15.0" y="19.0" width="7.0" height="11.0" rx="1.5" fill="currentColor" opacity=".85"/></svg><small>4</small></button>
+          <button class="chip idc" data-v="id"><svg width="34" height="34" viewBox="0 0 26 34"><rect x=".75" y=".75" width="24.5" height="32.5" rx="3" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="5" y="4" width="16" height="10" rx="2" fill="currentColor" opacity=".85"/><rect x="5" y="17" width="16" height="10" rx="2" fill="currentColor" opacity=".55"/></svg><span><b data-i18n="idcard">ID card – front + back</b><small data-i18n="idcardSub">Aadhaar / PAN / ATM real size</small></span></button>
+        </div>
+      </div>
+      <div class="opt"><label data-i18n="sides">Sides</label>
+        <div class="chips" data-opt="duplex"><button class="chip on" data-v="simplex"><span data-i18n="single">Single side</span></button><button class="chip" data-v="duplex"><span data-i18n="both">Front &amp; back</span><small data-i18n="bothSub">double side</small></button></div>
+      </div>
+      <div class="opt"><label data-i18n="copies">Copies</label>
+        <div class="stepper"><button id="cMinus">−</button><input id="copies" type="number" min="1" max="100" value="1" inputmode="numeric"><button id="cPlus">+</button></div>
+      </div>
+      <div class="opt"><label data-i18n="orient">Orientation</label>
+        <div class="chips" data-opt="orientation"><button class="chip on" data-v="portrait">▯ <span data-i18n="portrait">Portrait</span></button><button class="chip" data-v="landscape">▭ <span data-i18n="landscape">Landscape</span></button></div>
+      </div>
+      <div class="opt"><label data-i18n="extras">Extras</label>
+        <div class="chips"><button class="chip tog" id="xLam">✨ <span data-i18n="lam">Lamination</span><small id="rLam"></small></button><button class="chip tog" id="xSpiral">📒 <span data-i18n="spiral">Spiral binding</span><small id="rSpiral"></small></button></div>
+      </div>
+    </div>
+    <div class="opt"><label data-i18n="other">Other services</label>
+      <div class="chips" id="svcChips"><button class="chip tog" data-s="pvc">🪪 <span data-i18n="pvc">PVC card</span><small id="rPvc"></small></button><button class="chip tog" data-s="passport">📸 <span data-i18n="pass">Passport photo</span><small id="rPass"></small></button></div>
+    </div>
+    <div id="qtyOpts" hidden>
+      <div class="opt"><label id="qtyLabel">How many?</label>
+        <div class="stepper"><button id="qMinus">−</button><input id="qty" type="number" min="1" max="100" value="1" inputmode="numeric"><button id="qPlus">+</button></div>
+      </div>
+      <div class="note" id="qtyNote"></div>
+    </div>
+    <div id="printOpts2">
+      <div class="opt"><label data-i18n="quick">Quick select pages (optional)</label><input id="range" class="range" placeholder="1-5, 8"></div>
+      <div class="opt" style="margin-bottom:0"><label data-i18n="colour">Print colour</label>
+        <div class="chips" data-opt="color"><button class="chip on" data-v="bw">⚫ <span data-i18n="bw">Black &amp; White</span><small id="rBw"></small></button><button class="chip dis" data-v="color" id="colChip" disabled>🌈 <span data-i18n="color">Colour</span><small id="rColor" data-i18n="colorSoon">Coming soon</small></button></div>
+      </div>
+    </div>
+  </section>
+</section>
+<section class="screen" id="s3" hidden></section>
+<section class="screen" id="s4" hidden>
+<section class="card" id="delCard">
+    <h2><span class="num">5</span> <span data-i18n="delivery">Delivery &amp; contact</span></h2>
+    <div class="hours" id="shopHours"></div>
+    <div class="opt"><div class="chips" id="delChips"></div></div>
+    <div class="meline" id="meLine" hidden></div>
+    <div class="row2" id="contactRow">
+      <div class="field" id="fName"><label data-i18n="name">Name</label><input id="dName" autocomplete="name" maxlength="60"></div>
+      <div class="field" id="fPhone"><label data-i18n="mobile">Mobile</label><input id="dPhone" type="tel" inputmode="numeric" autocomplete="tel" maxlength="14" placeholder="10 digits"></div>
+    </div>
+    <div id="addrBox" hidden>
+      <div class="field" id="fAddr"><label data-i18n="addr">Delivery address</label><textarea id="dAddr" rows="3" maxlength="300" autocomplete="street-address"></textarea></div>
+      <div class="row2">
+        <div class="field"><label data-i18n="landmark">Landmark</label><input id="dLand" maxlength="100"></div>
+        <div class="field" id="fPin"><label data-i18n="pin">PIN code</label><input id="dPin" inputmode="numeric" maxlength="6" autocomplete="postal-code"></div>
+      </div>
+    </div>
+    <div class="field" id="slotBox"><label id="slotLabel">Time</label><select id="dSlot"></select></div>
+    <div class="note" id="delNote"></div>
+  </section>
+<section class="card" id="sumCard"><h2 data-i18n="summary">Order summary</h2><table class="bd" id="sumTable"></table>
+  <div id="cpnBox" style="margin-top:10px"><div style="display:flex;gap:8px"><input id="cpnIn" placeholder="🎁 Coupon / invite code" maxlength="16" style="flex:1;text-transform:uppercase"><button id="cpnGo" type="button" style="padding:0 16px;border-radius:12px;font-weight:800">Apply</button></div><div id="cpnMsg" style="font-size:13px;margin-top:6px"></div></div></section>
+</section>
+</main>
+
+<div class="paybar">
+  <div id="msg"></div>
+  <div class="in">
+    <div class="sum"><div class="amt" id="amt">₹0</div><div class="det" id="det"></div></div>
+    <button class="big primary" id="payBtn" disabled>PAY</button>
+  </div>
+</div>
+
+<!-- editor -->
+<div class="modal" id="editor">
+  <div class="mhead"><button class="tb" id="edCancel" style="flex:none;min-width:auto;padding:8px 12px">✕</button><b id="edTitle">Edit</b><button class="done" id="edDone">Done ✓</button></div>
+  <div id="edStage"><div id="edWrap"><canvas id="edCanvas"></canvas><div id="cropBox"><div class="grid"></div><i class="h nw" data-h="nw"></i><i class="h ne" data-h="ne"></i><i class="h sw" data-h="sw"></i><i class="h se" data-h="se"></i></div></div></div>
+  <div class="tools">
+    <div class="tbtns">
+      <button class="tb" id="tCrop"><span>✂</span>Crop</button>
+      <button class="tb" id="tRotL"><span>⟲</span>Left</button>
+      <button class="tb" id="tRotR"><span>⟳</span>Right</button>
+      <button class="tb" id="tBW"><span>◐</span>B &amp; W</button>
+      <button class="tb" id="tAuto"><span>✨</span>Auto</button>
+      <button class="tb" id="tReset"><span>↺</span>Reset</button>
+    </div>
+    <div class="sl"><span>☀ Brightness</span><input id="sBright" type="range" min="-100" max="100" value="0"><output id="oBright">0</output></div>
+    <div class="sl"><span>◑ Contrast</span><input id="sContrast" type="range" min="-100" max="100" value="0"><output id="oContrast">0</output></div>
+    <div class="zrow"><span style="flex:1">🔍 Size on paper</span><button id="zMinus">−</button><b id="zVal">100%</b><button id="zPlus">+</button></div>
+    <div class="zrow"><button id="mvL" style="width:auto;padding:0 12px;font-size:13px">◀ Earlier</button><button id="mvR" style="width:auto;padding:0 12px;font-size:13px">Later ▶</button><span style="flex:1"></span><button id="applyAll" style="width:auto;padding:0 12px;font-size:13px">Same look for all</button></div>
+    <div class="small" id="edHint">Crop: drag the yellow corners. Size above 100% zooms in (edges are cut).</div>
+  </div>
+</div>
+
+<div id="overlay"><div class="ocard" id="ocard"></div></div>
+
+<script>
+(() => {
+"use strict";
+const API = "https://us-central1-netzone-da2c1.cloudfunctions.net";
+const CREATE_ORDER_URL = API + "/createOrder";
+const VERIFY_PAYMENT_URL = API + "/verifyPayment";
+const MAX_UPLOAD = 30 * 1024 * 1024;
+// heavy PDF / payment libraries load in the background after the page shows (the page itself opens at once)
+const loadJs = src => new Promise((ok, bad) => { const old = document.querySelector(`script[data-src="${src}"]`);
+  if (old) { if (old.dataset.ok) return ok(); old.addEventListener("load", () => ok()); old.addEventListener("error", bad); return; }
+  const sc = document.createElement("script"); sc.src = src; sc.dataset.src = src; sc.async = true; sc.onload = () => { sc.dataset.ok = "1"; ok(); }; sc.onerror = () => { sc.remove(); bad(Error("Could not load " + src)); }; document.head.appendChild(sc); });
+let PDFDocument = null, libsP = null;
+const libs = () => libsP || (libsP = Promise.all([loadJs("https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"), loadJs("/pdf-lib.min.js")]).then(() => {
+  PDFDocument = PDFLib.PDFDocument; pdfjsLib.GlobalWorkerOptions.workerSrc = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js"; }).catch(e => { libsP = null; throw e; }));
+const payLib = () => loadJs("https://checkout.razorpay.com/v1/checkout.js");
+// load the PDF libraries only when the customer starts a print (touches the upload card / shares a file) – keeps the home page light on phones
+(() => { const go = () => { libs().catch(() => {}); }, up = document.getElementById("upCard");
+  if (/[?&](shared|wa)=/.test(location.search)) return go();
+  if (up) ["pointerdown", "touchstart", "focusin", "dragenter"].forEach(ev => up.addEventListener(ev, go, { once: true, passive: true }));
+  const cn = navigator.connection; if (!(cn && (cn.saveData || /2g|3g/.test(cn.effectiveType || "")))) setTimeout(() => (window.requestIdleCallback || (f => f()))(go, { timeout: 5000 }), 12000); })();
+const C = NZCompose;
+const $ = id => document.getElementById(id);
+/* ---------- languages ---------- */
+const I18N = {
+  en: { login: "Login", track: "Track", myOrders: "My orders", whereFile: "Where is your file?", waSub: "File is in WhatsApp", phone: "Phone / Gallery", phoneSub: "Choose files", cam: "Camera", camSub: "Take a photo",
+    upHint: "PDF or photos (JPG, PNG) · many files allowed", upOne: "Upload file for print", upOneSub: "PDF or photos · from WhatsApp, Gallery or Files · many files allowed", waQ: "💬 File is in WhatsApp?", waHow: "Tap “Upload file for print” → in the file screen open ☰ (menu) → choose WhatsApp or Documents, or look under Recent.", waShare: "Or in WhatsApp: press and hold the file → Share ➜ NETZONE.", install: "Install NETZONE app", installSub: "Share files straight from WhatsApp", installBtn: "Install",
+    pages: "Pages", selAll: "Select all", clear: "Clear", add: "+ Add", pageNote: "Tap a page to include / skip it. ✎ Edit = crop, zoom, rotate, brightness, contrast.",
+    options: "Options", perSheet: "Pages on one sheet", idcard: "ID card – front + back", idcardSub: "Aadhaar / PAN / ATM real size", sides: "Sides", single: "Single side", both: "Front & back", bothSub: "double side",
+    copies: "Copies", orient: "Orientation", portrait: "Portrait", landscape: "Landscape", extras: "Extras", lam: "Lamination", spiral: "Spiral binding", other: "Other services", pvc: "PVC card", pass: "Passport photo",
+    quick: "Quick select pages (optional)", colour: "Print colour", bw: "Black & White", color: "Colour", colorSoon: "Coming soon",
+    qtyCards: "Number of cards", qtySets: "Number of sets", pvcNote: "Upload Aadhaar / PAN / Voter PDF or front + back photos. We print on PVC card.", passNote: "Upload a clear front-face photo (plain background is best). 1 set = 8 photos.",
+    preview: "Final preview", previewNote: "Exactly what will print (white border = printer margin).", noPagesSel: "No pages selected", previewHere: "Preview appears here", side: "Sheet side", blankBack: "(blank back)",
+    delivery: "Delivery & contact", pickup: "Pickup at shop", local: "Local delivery", courier: "Courier", free: "FREE", name: "Name", mobile: "Mobile", addr: "Delivery address", landmark: "Landmark", pin: "PIN code",
+    pickTime: "Pickup time", delTime: "Delivery time", now: "Now – I'm at the shop", keepReady: "We'll keep it ready at the counter.", freeCourier: "Free courier for orders above", change: "Change",
+    open: "Shop open now", closed: "Shop closed now", online: "Printer online", manual: "Manual printing", offline: "Printer offline",
+    more: "More services", dmcTitle: "Download DL, RC, PAN, Aadhaar & Voter ID", dmcText: "Need your driving licence, RC, PAN or other cards? Get them on our website downloadmycard.com", dmcBtn: "Click here to visit downloadmycard.com →",
+    trackTitle: "Track my order", trackSub: "Where is my order?", pay: "PAY", uploadStart: "Upload a file to start", tapDetails: "tap for details", page: "page", pagesW: "pages", copy: "copy", copiesW: "copies",
+    priceDetails: "Price details", total: "Total",
+    errName: "Please enter your name.", errPhone: "Please enter a valid 10-digit mobile number.", errAddr: "Please enter the full delivery address.", errPin: "Please enter a 6-digit PIN code.",
+    errNoFile: "Please choose a file first.", errNoPages: "Please select at least one page.", loggedIn: "Logged in ✓ Your orders will be saved in My account.", stFile: "File", stOpt: "Options", stPrev: "Preview", stPay: "Pay", next: "Next", summary: "Order summary", offMsg: "Shop printer is offline now – your order will print as soon as the shop opens.", manMsg: "The shop will print your order shortly." },
+  te: { login: "లాగిన్", track: "ట్రాక్", myOrders: "నా ఆర్డర్లు", whereFile: "మీ ఫైల్ ఎక్కడ ఉంది?", waSub: "WhatsApp లో ఉంది", phone: "ఫోన్ / గ్యాలరీ", phoneSub: "ఫైళ్ళు ఎంచుకోండి", cam: "కెమెరా", camSub: "ఫోటో తీయండి",
+    upHint: "PDF లేదా ఫోటోలు (JPG, PNG) · ఎన్ని ఫైళ్ళు అయినా", upOne: "ప్రింట్ కోసం ఫైల్ అప్లోడ్ చేయండి", upOneSub: "PDF లేదా ఫోటోలు · WhatsApp, గ్యాలరీ, ఫైల్స్ నుండి · ఎన్ని ఫైళ్ళు అయినా", waQ: "💬 ఫైల్ WhatsApp లో ఉందా?", waHow: "పైన బటన్ నొక్కండి → ఫైల్ స్క్రీన్ లో ☰ (మెనూ) తెరవండి → WhatsApp లేదా Documents ఎంచుకోండి, లేదా Recent లో చూడండి.", waShare: "లేదా WhatsApp లో: ఫైల్ ని నొక్కి పట్టుకోండి → Share ➜ NETZONE.", install: "NETZONE యాప్ ఇన్‌స్టాల్ చేయండి", installSub: "WhatsApp నుంచి నేరుగా Share చేయొచ్చు", installBtn: "ఇన్‌స్టాల్",
+    pages: "పేజీలు", selAll: "అన్నీ", clear: "తీసేయి", add: "+ జోడించు", pageNote: "పేజీ మీద నొక్కితే ఎంచుకోవచ్చు / వదిలేయొచ్చు. ✎ Edit = క్రాప్, జూమ్, రొటేట్, బ్రైట్‌నెస్, కాంట్రాస్ట్.",
+    options: "ఆప్షన్లు", perSheet: "ఒక షీట్‌లో ఎన్ని పేజీలు", idcard: "ID కార్డ్ – ముందు + వెనుక", idcardSub: "ఆధార్ / PAN / ATM అసలు సైజు", sides: "వైపులు", single: "ఒక వైపు", both: "రెండు వైపులా", bothSub: "డబుల్ సైడ్",
+    copies: "కాపీలు", orient: "దిశ", portrait: "నిలువు", landscape: "అడ్డం", extras: "అదనపు సేవలు", lam: "లామినేషన్", spiral: "స్పైరల్ బైండింగ్", other: "ఇతర సేవలు", pvc: "PVC కార్డ్", pass: "పాస్‌పోర్ట్ ఫోటో",
+    quick: "పేజీలు త్వరగా ఎంచుకోండి (ఐచ్ఛికం)", colour: "ప్రింట్ రంగు", bw: "బ్లాక్ & వైట్", color: "కలర్", colorSoon: "త్వరలో",
+    qtyCards: "కార్డుల సంఖ్య", qtySets: "సెట్ల సంఖ్య", pvcNote: "ఆధార్ / PAN / ఓటర్ PDF లేదా ముందు + వెనుక ఫోటోలు అప్‌లోడ్ చేయండి. PVC కార్డ్‌పై ప్రింట్ చేస్తాం.", passNote: "స్పష్టమైన ముఖం ఫోటో అప్‌లోడ్ చేయండి (తెల్లని బ్యాక్‌గ్రౌండ్ మంచిది). 1 సెట్ = 8 ఫోటోలు.",
+    preview: "ఫైనల్ ప్రివ్యూ", previewNote: "ప్రింట్ సరిగ్గా ఇలాగే వస్తుంది (తెల్లని అంచు = ప్రింటర్ మార్జిన్).", noPagesSel: "ఏ పేజీ ఎంచుకోలేదు", previewHere: "ప్రివ్యూ ఇక్కడ వస్తుంది", side: "షీట్ వైపు", blankBack: "(వెనుక ఖాళీ)",
+    delivery: "డెలివరీ & కాంటాక్ట్", pickup: "షాప్‌లో తీసుకుంటాను", local: "లోకల్ డెలివరీ", courier: "కొరియర్", free: "ఉచితం", name: "పేరు", mobile: "మొబైల్", addr: "డెలివరీ అడ్రస్", landmark: "ల్యాండ్‌మార్క్", pin: "PIN కోడ్",
+    pickTime: "ఎప్పుడు తీసుకుంటారు?", delTime: "డెలివరీ టైమ్", now: "ఇప్పుడే – నేను షాప్‌లో ఉన్నాను", keepReady: "కౌంటర్ దగ్గర రెడీగా ఉంచుతాం.", freeCourier: "ఈ అమౌంట్ పైన కొరియర్ ఉచితం:", change: "మార్చు",
+    open: "షాప్ ఓపెన్", closed: "షాప్ క్లోజ్", online: "ప్రింటర్ ఆన్‌లైన్", manual: "మాన్యువల్ ప్రింటింగ్", offline: "ప్రింటర్ ఆఫ్‌లైన్",
+    more: "ఇతర సేవలు", dmcTitle: "DL, RC, PAN, ఆధార్ & ఓటర్ ID డౌన్‌లోడ్", dmcText: "డ్రైవింగ్ లైసెన్స్, RC, PAN లేదా ఇతర కార్డులు కావాలా? మా వెబ్‌సైట్ downloadmycard.com లో పొందండి", dmcBtn: "downloadmycard.com కి వెళ్ళడానికి ఇక్కడ నొక్కండి →",
+    trackTitle: "నా ఆర్డర్ ట్రాక్", trackSub: "నా ఆర్డర్ ఎక్కడ ఉంది?", pay: "చెల్లించండి", uploadStart: "ముందు ఫైల్ అప్‌లోడ్ చేయండి", tapDetails: "వివరాలకు నొక్కండి", page: "పేజీ", pagesW: "పేజీలు", copy: "కాపీ", copiesW: "కాపీలు",
+    priceDetails: "ధర వివరాలు", total: "మొత్తం",
+    errName: "దయచేసి మీ పేరు ఇవ్వండి.", errPhone: "సరైన 10 అంకెల మొబైల్ నంబర్ ఇవ్వండి.", errAddr: "పూర్తి డెలివరీ అడ్రస్ ఇవ్వండి.", errPin: "6 అంకెల PIN కోడ్ ఇవ్వండి.",
+    errNoFile: "ముందు ఫైల్ ఎంచుకోండి.", errNoPages: "కనీసం ఒక పేజీ ఎంచుకోండి.", loggedIn: "లాగిన్ అయింది ✓ మీ ఆర్డర్లు నా అకౌంట్‌లో సేవ్ అవుతాయి.", stFile: "ఫైల్", stOpt: "ఆప్షన్లు", stPrev: "ప్రివ్యూ", stPay: "చెల్లింపు", next: "తర్వాత", summary: "ఆర్డర్ వివరాలు", offMsg: "షాప్ ప్రింటర్ ఇప్పుడు ఆఫ్‌లైన్‌లో ఉంది – షాప్ తెరవగానే మీ ఆర్డర్ ప్రింట్ అవుతుంది.", manMsg: "షాప్ వాళ్ళు మీ ఆర్డర్ త్వరలో ప్రింట్ చేస్తారు." },
+  hi: { login: "लॉगिन", track: "ट्रैक", myOrders: "मेरे ऑर्डर", whereFile: "आपकी फ़ाइल कहाँ है?", waSub: "WhatsApp में है", phone: "फ़ोन / गैलरी", phoneSub: "फ़ाइलें चुनें", cam: "कैमरा", camSub: "फ़ोटो लें",
+    upHint: "PDF या फ़ोटो (JPG, PNG) · कई फ़ाइलें चुन सकते हैं", upOne: "प्रिंट के लिए फ़ाइल अपलोड करें", upOneSub: "PDF या फ़ोटो · WhatsApp, गैलरी या फ़ाइलों से · कई फ़ाइलें", waQ: "💬 फ़ाइल WhatsApp में है?", waHow: "ऊपर का बटन दबाएँ → फ़ाइल स्क्रीन में ☰ (मेनू) खोलें → WhatsApp या Documents चुनें, या Recent में देखें।", waShare: "या WhatsApp में: फ़ाइल को दबाकर रखें → Share ➜ NETZONE.", install: "NETZONE ऐप इंस्टॉल करें", installSub: "WhatsApp से सीधे Share करें", installBtn: "इंस्टॉल",
+    pages: "पेज", selAll: "सभी", clear: "हटाएँ", add: "+ जोड़ें", pageNote: "पेज पर टैप करके चुनें / छोड़ें। ✎ Edit = क्रॉप, ज़ूम, घुमाएँ, ब्राइटनेस, कॉन्ट्रास्ट।",
+    options: "विकल्प", perSheet: "एक शीट पर कितने पेज", idcard: "ID कार्ड – आगे + पीछे", idcardSub: "आधार / PAN / ATM असली साइज़", sides: "साइड", single: "एक तरफ़", both: "दोनों तरफ़", bothSub: "डबल साइड",
+    copies: "कॉपी", orient: "दिशा", portrait: "खड़ा", landscape: "आड़ा", extras: "अतिरिक्त", lam: "लैमिनेशन", spiral: "स्पाइरल बाइंडिंग", other: "अन्य सेवाएँ", pvc: "PVC कार्ड", pass: "पासपोर्ट फ़ोटो",
+    quick: "जल्दी पेज चुनें (वैकल्पिक)", colour: "प्रिंट रंग", bw: "ब्लैक & व्हाइट", color: "कलर", colorSoon: "जल्द आ रहा है",
+    qtyCards: "कार्ड की संख्या", qtySets: "सेट की संख्या", pvcNote: "आधार / PAN / वोटर PDF या आगे + पीछे की फ़ोटो अपलोड करें। हम PVC कार्ड पर प्रिंट करेंगे।", passNote: "साफ़ चेहरे की फ़ोटो अपलोड करें (सफ़ेद बैकग्राउंड बेहतर)। 1 सेट = 8 फ़ोटो।",
+    preview: "फ़ाइनल प्रीव्यू", previewNote: "प्रिंट बिल्कुल ऐसा ही आएगा (सफ़ेद किनारा = प्रिंटर मार्जिन)।", noPagesSel: "कोई पेज नहीं चुना", previewHere: "प्रीव्यू यहाँ दिखेगा", side: "शीट साइड", blankBack: "(पीछे खाली)",
+    delivery: "डिलीवरी & संपर्क", pickup: "दुकान से लूँगा", local: "लोकल डिलीवरी", courier: "कूरियर", free: "मुफ़्त", name: "नाम", mobile: "मोबाइल", addr: "डिलीवरी पता", landmark: "लैंडमार्क", pin: "PIN कोड",
+    pickTime: "कब लेंगे?", delTime: "डिलीवरी समय", now: "अभी – मैं दुकान पर हूँ", keepReady: "हम काउंटर पर तैयार रखेंगे।", freeCourier: "इससे ऊपर के ऑर्डर पर कूरियर मुफ़्त:", change: "बदलें",
+    open: "दुकान खुली है", closed: "दुकान बंद है", online: "प्रिंटर ऑनलाइन", manual: "मैनुअल प्रिंटिंग", offline: "प्रिंटर ऑफ़लाइन",
+    more: "अन्य सेवाएँ", dmcTitle: "DL, RC, PAN, आधार & वोटर ID डाउनलोड", dmcText: "ड्राइविंग लाइसेंस, RC, PAN या अन्य कार्ड चाहिए? हमारी वेबसाइट downloadmycard.com पर पाएँ", dmcBtn: "downloadmycard.com पर जाने के लिए यहाँ क्लिक करें →",
+    trackTitle: "मेरा ऑर्डर ट्रैक करें", trackSub: "मेरा ऑर्डर कहाँ है?", pay: "भुगतान करें", uploadStart: "पहले फ़ाइल अपलोड करें", tapDetails: "विवरण के लिए टैप करें", page: "पेज", pagesW: "पेज", copy: "कॉपी", copiesW: "कॉपी",
+    priceDetails: "कीमत विवरण", total: "कुल",
+    errName: "कृपया अपना नाम लिखें।", errPhone: "सही 10 अंकों का मोबाइल नंबर लिखें।", errAddr: "पूरा डिलीवरी पता लिखें।", errPin: "6 अंकों का PIN कोड लिखें।",
+    errNoFile: "पहले फ़ाइल चुनें।", errNoPages: "कम से कम एक पेज चुनें।", loggedIn: "लॉगिन हो गया ✓ आपके ऑर्डर मेरे अकाउंट में सेव होंगे।", stFile: "फ़ाइल", stOpt: "विकल्प", stPrev: "प्रीव्यू", stPay: "भुगतान", next: "आगे", summary: "ऑर्डर विवरण", offMsg: "दुकान का प्रिंटर अभी ऑफ़लाइन है – दुकान खुलते ही आपका ऑर्डर प्रिंट होगा।", manMsg: "दुकान वाले जल्द ही आपका ऑर्डर प्रिंट करेंगे।" }
+};
+let lang = (() => { try { return localStorage.getItem("nzLang") || "en"; } catch { return "en"; } })();
+if (!I18N[lang]) lang = "en";
+const t = k => (I18N[lang] && I18N[lang][k]) || I18N.en[k] || k;
+function applyLang() {
+  document.documentElement.lang = lang;
+  document.querySelectorAll("[data-i18n]").forEach(el => { el.textContent = t(el.dataset.i18n); });
+  $("lang").value = lang;
+  if (window.NZAuth && NZAuth.setLang) NZAuth.setLang(lang);
+}
+
+
+
+/* ---------- state ---------- */
+let srcDoc = null, srcView = null;            // all PDF pages (pdf-lib + pdf.js)
+let items = [];                               // pages in print order
+const OPTS0 = { service: "print", color: "bw", perSheet: "1", duplex: "simplex", paper: "a4", orientation: "portrait" };
+let opts = { ...OPTS0 };
+let cfg = null, extras = { lam: false, spiral: false }, qty = 1, delMethod = "pickup";
+let copies = 1, printerOn = false, busy = false, nextId = 1;
+let preview = { doc: null, page: 1, zoom: 1, result: null, key: "" };
+
+const money = p => (p < 0 ? "−" : "") + "₹" + (Math.abs(p) / 100).toFixed(p % 100 ? 2 : 0);
+/* ---------- coupons & invite codes (the server checks them again when the order is created) ---------- */
+var coupon = null, cpnAuto = false;
+const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const CPN = { en: { apply: "Apply", ph: "🎁 Coupon / invite code", ok: (c, o) => `✓ ${c} applied – you save ${o}`, rm: "Remove", needPh: "Enter your mobile number (step 3) first.", min: m => `Add items worth ${m} or more to use this coupon.` },
+  te: { apply: "వాడండి", ph: "🎁 కూపన్ / ఇన్వైట్ కోడ్", ok: (c, o) => `✓ ${c} వాడారు – మీకు ${o} తగ్గింపు`, rm: "తీసేయండి", needPh: "ముందు మొబైల్ నంబర్ ఇవ్వండి (3వ స్టెప్).", min: m => `ఈ కూపన్ కి కనీసం ${m} ఆర్డర్ కావాలి.` } };
+const ct = (k, ...a) => { const v = (CPN[lang] || CPN.en)[k]; return typeof v === "function" ? v(...a) : v; };
+try { const rp = new URLSearchParams(location.search).get("ref"); if (rp && /^[A-Za-z0-9]{3,16}$/.test(rp)) localStorage.setItem("nzRef", rp.toUpperCase()); } catch {}
+function drawCoupon() {
+  if (!$("cpnBox")) return; $("cpnGo").textContent = ct("apply"); $("cpnIn").placeholder = ct("ph");
+  if (!$("cpnIn").value && !coupon) { try { $("cpnIn").value = localStorage.getItem("nzRef") || ""; } catch {} }
+  const e = estimate();
+  $("cpnMsg").innerHTML = coupon ? (e && e.off ? `<span style="color:#1aa260;font-weight:700">${esc(ct("ok", coupon.code, money(e.off)))}</span> · <a href="#" id="cpnRm">${ct("rm")}</a>` : `<span style="color:#d92d20">${esc(ct("min", money(coupon.rule.minOrder || 0)))}</span> · <a href="#" id="cpnRm">${ct("rm")}</a>`) : ($("cpnMsg").dataset.err || "");
+  if ($("cpnRm")) $("cpnRm").onclick = ev => { ev.preventDefault(); coupon = null; $("cpnIn").value = ""; try { localStorage.removeItem("nzRef"); } catch {} $("cpnMsg").dataset.err = ""; refreshPay(); };
+}
+async function applyCoupon(code, quiet) {
+  code = String(code || "").toUpperCase().replace(/[^A-Z0-9]/g, ""); if (!code) return;
+  const ph = ($("dPhone").value || "").replace(/\D/g, "").slice(-10), e = estimate();
+  if (!/^[6-9]\d{9}$/.test(ph)) { if (!quiet) { $("cpnMsg").dataset.err = `<span style="color:#d92d20">${esc(ct("needPh"))}</span>`; drawCoupon(); } return; }
+  $("cpnGo").disabled = true;
+  try { const r = await (await fetch(API + "/shop", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ action: "couponCheck", code, phone: ph, amount: e ? e.subtotal : 0, scope: "print" }) })).json();
+    if (r.ok) { coupon = { code: r.code, rule: r.rule, phone: ph }; $("cpnMsg").dataset.err = ""; } else { coupon = null; if (!quiet) $("cpnMsg").dataset.err = `<span style="color:#d92d20">${esc(r.error || "Not valid")}</span>`; }
+  } catch { if (!quiet) $("cpnMsg").dataset.err = `<span style="color:#d92d20">Network problem – try again.</span>`; }
+  $("cpnGo").disabled = false; refreshPay();
+}
+// invite link / saved code: apply it once, as soon as a valid mobile number is there
+function autoCoupon() { const ph = ($("dPhone").value || "").replace(/\D/g, "").slice(-10);
+  if (!coupon && !cpnAuto && $("cpnIn") && $("cpnIn").value && /^[6-9]\d{9}$/.test(ph)) { cpnAuto = true; applyCoupon($("cpnIn").value, true); } }
+if ($("dPhone")) $("dPhone").addEventListener("input", () => { if (coupon && coupon.phone && coupon.phone !== $("dPhone").value.replace(/\D/g, "").slice(-10)) { coupon = null; cpnAuto = false; } autoCoupon(); });
+if ($("cpnGo")) { $("cpnGo").onclick = () => applyCoupon($("cpnIn").value); $("cpnIn").onkeydown = ev => { if (ev.key === "Enter") { ev.preventDefault(); applyCoupon($("cpnIn").value); } }; }
+
+function setMsg(t, ok) { $("msg").textContent = t || ""; $("msg").className = ok ? "ok" : ""; }
+async function fetchT(url, o = {}, ms = 20000) { const ac = new AbortController(); const t = setTimeout(() => ac.abort(), ms); try { return await fetch(url, { ...o, signal: ac.signal }); } finally { clearTimeout(t); } }
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+const canvasToJpg = (cv, q = 0.9) => new Promise(r => cv.toBlob(b => b.arrayBuffer().then(a => r(new Uint8Array(a))), "image/jpeg", q));
+
+/* ---------- shop services grid (switched on/off in admin → Services) ---------- */
+let svcs = null;
+const SVC = [
+  ["recharge", "📱", { en: "Mobile recharge", te: "మొబైల్ రీఛార్జ్", hi: "मोबाइल रिचार्ज" }],
+  ["dth", "📡", { en: "DTH recharge", te: "DTH రీఛార్జ్", hi: "DTH रिचार्ज" }],
+  ["dthNew", "/ic/dth-new.svg", { en: "New DTH", te: "కొత్త DTH", hi: "नया DTH" }],
+  ["bus", "/ic/bus.svg", { en: "Bus tickets", te: "బస్ టికెట్లు", hi: "बस टिकट" }],
+  ["train", "/ic/train.svg", { en: "Train tickets", te: "ట్రైన్ టికెట్లు", hi: "ट्रेन टिकट" }],
+  ["sim", "/ic/sim.svg", { en: "New SIM numbers", te: "కొత్త SIM నంబర్లు", hi: "नए SIM नंबर" }],
+  ["accessories", "🎧", { en: "Accessories", te: "యాక్సెసరీస్", hi: "एक्सेसरीज़" }],
+  ["newMobiles", "📲", { en: "New mobiles", te: "కొత్త మొబైల్స్", hi: "नए मोबाइल" }],
+  ["usedMobiles", "♻️", { en: "Buy / sell used phone", te: "పాత ఫోన్ కొనండి / అమ్మండి", hi: "पुराना फ़ोन खरीदें / बेचें" }],
+  ["mobileRepair", "/ic/mobile-repair.svg", { en: "Mobile repair", te: "మొబైల్ రిపేర్", hi: "मोबाइल रिपेयर" }],
+  ["pcRepair", "/ic/pc-repair.svg", { en: "PC / Laptop repair", te: "PC / ల్యాప్‌టాప్ రిపేర్", hi: "PC / लैपटॉप रिपेयर" }],
+  ["passport", "📸", { en: "Passport photo", te: "పాస్‌పోర్ట్ ఫోటో", hi: "पासपोर्ट फोटो" }],
+  ["photoEditor", "🖼️", { en: "Photo editor", te: "ఫోటో ఎడిటర్", hi: "फोटो एडिटर" }],
+  ["resizer", "📐", { en: "Exam photo & sign", te: "ఎగ్జామ్ ఫోటో & సంతకం", hi: "परीक्षा फोटो व हस्ताक्षर" }],
+  ["pvc", "🪪", { en: "PVC card", te: "PVC కార్డ్", hi: "PVC कार्ड" }],
+  ["resume", "📄", { en: "Resume & marriage bio-data", te: "రెజ్యూమ్ & పెళ్ళి బయో-డేటా", hi: "रिज्यूमे व शादी बायो-डेटा" }],
+  ["ringtones", "🎵", { en: "Ringtones", te: "రింగ్‌టోన్స్", hi: "रिंगटोन" }],
+  ["notices", "🔔", { en: "New job notifications", te: "కొత్త ఉద్యోగ నోటిఫికేషన్లు", hi: "नई नौकरी नोटिफ़िकेशन" }],
+  ["exams", "🎓", { en: "Entrance exams", te: "ఎంట్రన్స్ ఎగ్జామ్స్", hi: "प्रवेश परीक्षाएँ" }],
+  ["apps", "📝", { en: "Online services", te: "ఆన్‌లైన్ సర్వీసులు", hi: "ऑनलाइन सेवाएँ" }]
+];
+try { if (!svcs) svcs = JSON.parse(localStorage.getItem("nzSvcCache") || "null"); } catch {}
+function renderSvc() {
+  if (!svcs) return;
+  try { localStorage.setItem("nzSvcCache", JSON.stringify(svcs)); } catch {}
+  const on = SVC.filter(([k]) => svcs[k] && svcs[k].on && !svcs[k].soon);   // "coming soon" = not shown until it is ready
+  $("svcCard").hidden = !on.length || (items.length > 0 && !document.body.classList.contains("noprint"));
+  $("svcHead").textContent = { en: "Our services", te: "మా సర్వీసులు", hi: "हमारी सेवाएँ" }[lang] || "Our services";
+  const ico = ic => ic.startsWith("/") ? `<img src="${ic}" alt="" style="width:34px;height:34px">` : ic;
+  const myTxt = { en: "My requests", te: "నా రిక్వెస్టులు", hi: "मेरी रिक्वेस्ट" }[lang] || "My requests";
+  const href = k => ({ passport: "/photo?m=passport", photoEditor: "/photo?m=edit", apps: "/apply", jobs: "/apply?c=job", notices: "/job-notifications", exams: "/entrance-exams", resume: "/resume-maker", resizer: "/resize" })[k] || `/svc?s=${k}`;
+  $("sgrid").innerHTML = on.map(([k, ic, nm]) => k === "pvc"
+    ? `<button class="st" type="button" data-pre="${k}"><i>${ico(ic)}</i><b>${nm[lang] || nm.en}</b></button>`
+    : `<a class="st" href="${href(k)}"><i>${ico(ic)}</i><b>${nm[lang] || nm.en}</b></a>`).join("");
+  $("myReq").title = myTxt;
+}
+$("sgrid").addEventListener("click", e => {
+  const b = e.target.closest("[data-pre]"); if (!b) return;
+  opts.service = b.dataset.pre; applyService();   // passport / PVC: choose the photo, price & options follow
+  $("fileInput").click();
+});
+
+async function reqBadge() {
+  try {
+    const ids = JSON.parse(localStorage.getItem("nzLeads") || "[]").map(x => x.id), ph = (JSON.parse(localStorage.getItem("nzCustomer") || "{}").phone) || "";
+    if (!ids.length || !ph) return;
+    const l = (await fetch(`${API}/shop?my=${ids.join(",")}&phone=${ph}`).then(r => r.json())).requests || [], seen = +(localStorage.getItem("nzLeadsSeen") || 0);
+    const n = l.filter(x => x.updated > seen && x.status !== "new").length + l.filter(x => x.status === "accepted" && x.payAmount && !x.paid).length;
+    $("myReqN").hidden = !n; $("myReqN").textContent = n;
+  } catch {}
+}
+setTimeout(reqBadge, 1500); setInterval(reqBadge, 60000);
+
+/* ---------- printer status ---------- */
+async function checkPrinter() {
+  try {
+    const r = await fetchT(CREATE_ORDER_URL + (cfg ? "" : "?config=1"), {}, 8000); const j = await r.json();
+    printerOn = !!j.printerOnline;
+    if (j.config) { cfg = j.config; applyConfig(); }
+    if (j.services) { svcs = j.services; renderSvc(); }
+    if (cfg && typeof j.autoPrint === "boolean") cfg.autoPrint = j.autoPrint;
+  } catch { printerOn = false; }
+  const manual = cfg && cfg.autoPrint === false;
+  $("chip").innerHTML = (!printerOn ? "🔴" : manual ? "🟡" : "🟢") + `<span class="lbl"> ${!printerOn ? t("offline") : manual ? t("manual") : t("online")}</span>`;
+  $("chip").title = !printerOn ? t("offline") : manual ? t("manual") : t("online");
+  $("chip").className = !printerOn ? "off" : manual ? "man" : "on";
+  refreshPay();
+  return printerOn;
+}
+setInterval(() => { if (!busy) checkPrinter(); }, 15000);
+
+/* ---------- loading files ---------- */
+async function loadImage(file) {
+  const url = URL.createObjectURL(file);
+  try {
+    const img = new Image();
+    await new Promise((ok, bad) => { img.onload = ok; img.onerror = () => bad(Error(file.name + ": this image type can't be opened. Use JPG or PNG.")); img.src = url; });
+    const k = Math.min(1, 3000 / Math.max(img.naturalWidth, img.naturalHeight));
+    const cv = document.createElement("canvas"); cv.width = Math.round(img.naturalWidth * k); cv.height = Math.round(img.naturalHeight * k);
+    const g = cv.getContext("2d"); g.fillStyle = "#fff"; g.fillRect(0, 0, cv.width, cv.height); g.drawImage(img, 0, 0, cv.width, cv.height);
+    return cv;
+  } finally { URL.revokeObjectURL(url); }
+}
+
+async function rasterPdf(bytes, name) {   // locked / unusual PDFs -> images
+  let pdf;
+  try { pdf = await pdfjsLib.getDocument({ data: bytes.slice(0) }).promise; }
+  catch (e) { if (e && e.name === "PasswordException") throw Error(name + " has a password. Remove it and try again."); throw Error(name + " could not be opened."); }
+  const out = [];
+  for (let n = 1; n <= pdf.numPages; n++) {
+    const pg = await pdf.getPage(n), v1 = pg.getViewport({ scale: 1 });
+    const v = pg.getViewport({ scale: Math.min(200 / 72, 3000 / Math.max(v1.width, v1.height)) });
+    const cv = document.createElement("canvas"); cv.width = Math.ceil(v.width); cv.height = Math.ceil(v.height);
+    const g = cv.getContext("2d"); g.fillStyle = "#fff"; g.fillRect(0, 0, cv.width, cv.height);
+    await pg.render({ canvasContext: g, viewport: v }).promise; out.push(cv);
+  }
+  return out;
+}
+
+function newItem(o) { return { id: nextId++, sel: true, rot: 0, zoom: 1, crop: null, bright: 0, contrast: 0, bw: false, cache: null, ...o }; }
+
+async function addFiles(files) {
+  if (document.body.classList.contains("noprint") && (opts.service || "print") === "print") return setMsg("Printing is closed right now. Please try again later. · ప్రింటింగ్ ఇప్పుడు అందుబాటులో లేదు.");
+  try { await libs(); } catch { return setMsg("Internet is slow – could not load the file reader. Please try again."); }
+  files = [...files]; if (!files.length || busy) return;
+  busy = true; showOverlay(`<div class="spin"></div><h3>Opening files…</h3><p class="te">ఫైళ్ళు ఓపెన్ అవుతున్నాయి</p>`);
+  try {
+    let pdfChanged = false;
+    for (const f of files) {
+      const isPdf = f.type === "application/pdf" || /\.pdf$/i.test(f.name);
+      if (isPdf) {
+        const bytes = new Uint8Array(await f.arrayBuffer());
+        let src = null; try { src = await PDFDocument.load(bytes, { ignoreEncryption: true, updateMetadata: false }); } catch {}
+        if (src && !src.isEncrypted) {
+          srcDoc = srcDoc || await PDFDocument.create();
+          const start = srcDoc.getPageCount();
+          for (const p of await srcDoc.copyPages(src, src.getPageIndices())) srcDoc.addPage(p);
+          for (let i = 0; i < src.getPageCount(); i++) items.push(newItem({ kind: "pdf", index: start + i, name: f.name }));
+          pdfChanged = true;
+        } else for (const cv of await rasterPdf(bytes, f.name)) items.push(newItem({ kind: "img", base: cv, name: f.name }));
+      } else if (/^image\//.test(f.type) || /\.(jpe?g|png|webp|gif|bmp)$/i.test(f.name)) {
+        items.push(newItem({ kind: "img", base: await loadImage(f), name: f.name }));
+      } else throw Error(f.name + ": only PDF or photos can be printed. Save Word files as PDF first.");
+    }
+    if (pdfChanged) srcView = await pdfjsLib.getDocument({ data: await srcDoc.save() }).promise;
+    $("pagesCard").hidden = false; $("previewCard").hidden = false; syncPv();
+    // ID card mode is handy when exactly 2 photos are uploaded
+    renderPages(); setMsg(""); schedulePreview(0);
+  } catch (e) { console.error(e); setMsg(e.message || "Could not open file."); }
+  finally { busy = false; hideOverlay(); $("fileInput").value = ""; $("camInput").value = ""; refreshPay(); }
+}
+$("fileInput").onchange = e => addFiles(e.target.files);
+$("camInput").onchange = e => addFiles(e.target.files);
+$("addMore").onclick = () => $("fileInput").click();
+const drop = $("drop");
+["dragenter", "dragover"].forEach(ev => drop.addEventListener(ev, e => { e.preventDefault(); drop.classList.add("over"); }));
+["dragleave", "drop"].forEach(ev => drop.addEventListener(ev, e => { e.preventDefault(); drop.classList.remove("over"); }));
+drop.addEventListener("drop", e => addFiles(e.dataTransfer.files));
+
+/* ---------- page images & edits ---------- */
+const pdfBaseCache = new Map();
+async function baseCanvas(it, maxPx) {      // unedited page/photo as a canvas (display orientation)
+  if (it.kind === "img") return it.base;
+  const key = it.index + ":" + maxPx;
+  if (pdfBaseCache.has(key)) return pdfBaseCache.get(key);
+  const pg = await srcView.getPage(it.index + 1), v1 = pg.getViewport({ scale: 1 });
+  const v = pg.getViewport({ scale: maxPx / Math.max(v1.width, v1.height) });
+  const cv = document.createElement("canvas"); cv.width = Math.ceil(v.width); cv.height = Math.ceil(v.height);
+  const g = cv.getContext("2d"); g.fillStyle = "#fff"; g.fillRect(0, 0, cv.width, cv.height);
+  await pg.render({ canvasContext: g, viewport: v }).promise;
+  if (pdfBaseCache.size > 40) pdfBaseCache.delete(pdfBaseCache.keys().next().value);
+  pdfBaseCache.set(key, cv); return cv;
+}
+function rotated(src, rot) {
+  rot = ((rot % 360) + 360) % 360; if (!rot) return src;
+  const cv = document.createElement("canvas"), sw = rot % 180;
+  cv.width = sw ? src.height : src.width; cv.height = sw ? src.width : src.height;
+  const g = cv.getContext("2d"); g.translate(cv.width / 2, cv.height / 2); g.rotate(rot * Math.PI / 180); g.drawImage(src, -src.width / 2, -src.height / 2);
+  return cv;
+}
+function cropped(src, c) {
+  if (!c) return src;
+  const x = Math.round(c.x * src.width), y = Math.round(c.y * src.height), w = Math.max(1, Math.round(c.w * src.width)), h = Math.max(1, Math.round(c.h * src.height));
+  const cv = document.createElement("canvas"); cv.width = w; cv.height = h; cv.getContext("2d").drawImage(src, x, y, w, h, 0, 0, w, h); return cv;
+}
+function toneLUT(it) {
+  const b = 1 + it.bright / 100 * 0.6, c = 1 + it.contrast / 100 * 0.85, lut = new Uint8ClampedArray(256);
+  for (let v = 0; v < 256; v++) lut[v] = (((v / 255) * b - 0.5) * c + 0.5) * 255;
+  return lut;
+}
+function toned(src, it) {
+  if (!it.bright && !it.contrast && !it.bw) return src;
+  const cv = document.createElement("canvas"); cv.width = src.width; cv.height = src.height;
+  const g = cv.getContext("2d"); g.drawImage(src, 0, 0);
+  const d = g.getImageData(0, 0, cv.width, cv.height), a = d.data, lut = toneLUT(it);
+  for (let i = 0; i < a.length; i += 4) {
+    if (it.bw) { const y = 0.2126 * a[i] + 0.7152 * a[i + 1] + 0.0722 * a[i + 2]; a[i] = a[i + 1] = a[i + 2] = lut[y | 0]; }
+    else { a[i] = lut[a[i]]; a[i + 1] = lut[a[i + 1]]; a[i + 2] = lut[a[i + 2]]; }
+  }
+  g.putImageData(d, 0, 0); return cv;
+}
+const cssFilter = it => `${it.bw ? "grayscale(1) " : ""}brightness(${1 + it.bright / 100 * 0.6}) contrast(${1 + it.contrast / 100 * 0.85})`;
+const edited = it => !!(it.crop || it.bright || it.contrast || it.bw);
+
+// What the print engine needs for one page
+async function resolveItem(it) {
+  if (it.kind === "pdf" && !edited(it)) return { type: "pdf", index: it.index, rot: it.rot, zoom: it.zoom };
+  const key = JSON.stringify([it.rot, it.crop, it.bright, it.contrast, it.bw]);
+  if (!it.cache || it.cache.key !== key) {
+    let cv = await baseCanvas(it, 2400);
+    cv = toned(cropped(rotated(cv, it.rot), it.crop), it);
+    it.cache = { key, jpg: await canvasToJpg(cv, 0.9) };
+  }
+  // rotation is already inside the JPEG; stop the engine from auto-rotating a page the customer turned on purpose
+  return { type: "img", jpg: it.cache.jpg, rot: 0, zoom: it.zoom, noAuto: !!(((it.rot % 360) + 360) % 360) };
+}
+
+/* ---------- pages grid ---------- */
+function renderPages() {
+  const box = $("pages"); box.innerHTML = "";
+  items.forEach((it, i) => {
+    const d = document.createElement("div"); d.className = "pg" + (it.sel ? " sel" : ""); d.dataset.id = it.id;
+    d.innerHTML = `<div class="th"><canvas></canvas></div><div class="tick">✓</div>${edited(it) || it.rot || it.zoom !== 1 ? '<div class="badge">EDITED</div>' : ""}<div class="meta"><span>${i + 1}</span><button class="ed">🛠 <span>${({ en: "Edit tools", te: "ఎడిట్ టూల్స్", hi: "एडिट टूल्स" })[lang] || "Edit tools"}</span></button></div>`;
+    d.querySelector(".th").onclick = d.querySelector(".tick").onclick = () => { it.sel = !it.sel; d.classList.toggle("sel", it.sel); $("range").value = ""; schedulePreview(); };
+    d.querySelector(".ed").onclick = e => { e.stopPropagation(); openEditor(it); };
+    box.appendChild(d); drawThumb(it, d.querySelector("canvas"));
+  });
+}
+async function drawThumb(it, cv) {
+  const src = cropped(rotated(await baseCanvas(it, 300), it.rot), it.crop);
+  const k = 220 / Math.max(src.width, src.height);
+  cv.width = Math.round(src.width * k); cv.height = Math.round(src.height * k);
+  const g = cv.getContext("2d"); g.filter = cssFilter(it); g.drawImage(src, 0, 0, cv.width, cv.height);
+  if (!("filter" in g)) cv.style.filter = cssFilter(it);
+}
+$("selAll").onclick = () => { items.forEach(i => i.sel = true); $("range").value = ""; renderPages(); schedulePreview(); };
+$("selNone").onclick = () => { items.forEach(i => i.sel = false); $("range").value = ""; renderPages(); schedulePreview(); };
+$("range").oninput = () => {
+  const raw = $("range").value.trim(); if (!raw) return;
+  const set = new Set();
+  for (const part of raw.split(",")) { const m = part.trim().match(/^(\d+)(?:\s*-\s*(\d+))?$/); if (!m) return setMsg("Use like 1-5, 8"); const a = +m[1], b = +(m[2] || m[1]); for (let n = a; n <= b && n <= items.length; n++) set.add(n); }
+  setMsg(""); items.forEach((it, i) => it.sel = set.has(i + 1)); renderPages(); schedulePreview();
+};
+
+/* ---------- options ---------- */
+document.querySelectorAll(".chips").forEach(g => g.addEventListener("click", e => {
+  const b = e.target.closest(".chip"); if (!b || !g.dataset.opt) return;
+  g.querySelectorAll(".chip").forEach(x => x.classList.toggle("on", x === b));
+  opts[g.dataset.opt] = b.dataset.v;
+  if (g.dataset.opt === "service") applyService();
+  if (g.dataset.opt === "perSheet" && b.dataset.v === "id" && opts.orientation !== "portrait") { opts.orientation = "portrait"; syncChips(); }
+  schedulePreview(0);
+}));
+function syncChips() { document.querySelectorAll(".chips[data-opt]").forEach(g => g.querySelectorAll(".chip").forEach(x => x.classList.toggle("on", x.dataset.v === String(opts[g.dataset.opt])))); }
+function setCopies(n) { copies = Math.max(1, Math.min(100, n | 0 || 1)); $("copies").value = copies; refreshPay(); }
+$("cMinus").onclick = () => setCopies(copies - 1); $("cPlus").onclick = () => setCopies(copies + 1);
+$("copies").oninput = () => { const n = parseInt($("copies").value, 10); if (n >= 1) setCopies(n); };
+$("copies").onblur = () => setCopies(parseInt($("copies").value, 10));
+
+/* ---------- final preview ---------- */
+let pvTimer = null, pvRun = 0;
+function schedulePreview(ms = 250) { refreshPay(); clearTimeout(pvTimer); pvTimer = setTimeout(buildPreview, ms); }
+const selected = () => items.filter(i => i.sel);
+async function compose() {
+  const sel = selected(); if (!sel.length) throw Error("Choose at least one page.");
+  const resolved = []; for (const it of sel) resolved.push(await resolveItem(it));
+  if (opts.service !== "print") return C.composePrint(PDFLib, srcDoc, resolved, { perSheet: 1, paper: "a4", orientation: "portrait", duplex: "simplex" });
+  return C.composePrint(PDFLib, srcDoc, resolved, { perSheet: opts.perSheet === "id" ? "id" : Number(opts.perSheet), paper: opts.paper, orientation: opts.orientation, duplex: opts.duplex });
+}
+async function buildPreview() {
+  const run = ++pvRun;
+  if (!selected().length) { preview.result = null; preview.doc = null; $("sheet").hidden = true; $("pvEmpty").hidden = false; $("pvEmpty").textContent = items.length ? t("noPagesSel") : t("previewHere"); $("sheetLabel").textContent = t("side") + " 0 / 0"; refreshPay(); return; }
+  $("pvBusy").style.display = "block";
+  try {
+    const r = await compose(); if (run !== pvRun) return;
+    preview.result = r;
+    preview.doc = await pdfjsLib.getDocument({ data: r.bytes.slice(0) }).promise; if (run !== pvRun) return;
+    preview.page = Math.min(preview.page, preview.doc.numPages) || 1;
+    await drawSheet();
+  } catch (e) { console.error(e); if (run === pvRun) setMsg(e.message); }
+  finally { if (run === pvRun) { $("pvBusy").style.display = "none"; refreshPay(); } }
+}
+let drawTask = null;
+async function drawSheet() {
+  const doc = preview.doc; if (!doc || $("pvWrap").hidden) return;
+  const p = await doc.getPage(preview.page), v1 = p.getViewport({ scale: 1 });
+  const st = $("stage"), fit = Math.min((st.clientWidth - 28) / v1.width, (st.clientHeight - 28) / v1.height);
+  const cssScale = fit * preview.zoom, dpr = Math.min(2.5, window.devicePixelRatio || 1);
+  const v = p.getViewport({ scale: cssScale * dpr }), cv = $("sheet");
+  if (drawTask) try { drawTask.cancel(); } catch {}
+  cv.width = Math.round(v.width); cv.height = Math.round(v.height);
+  cv.style.width = Math.round(v1.width * cssScale) + "px"; cv.style.height = Math.round(v1.height * cssScale) + "px";
+  drawTask = p.render({ canvasContext: cv.getContext("2d"), viewport: v });
+  try { await drawTask.promise; } catch (e) { if (e && e.name === "RenderingCancelledException") return; throw e; }
+  cv.hidden = false; $("pvEmpty").hidden = true;
+  cv.style.filter = opts.service === "print" && opts.color === "bw" ? "grayscale(1)" : "none";   // B&W printer
+  const blank = preview.result && preview.page > preview.result.sides;
+  $("sheetLabel").textContent = `${t("side")} ${preview.page} / ${doc.numPages}${blank ? " " + t("blankBack") : ""}`;
+  $("prevSheet").disabled = preview.page <= 1; $("nextSheet").disabled = preview.page >= doc.numPages;
+}
+$("prevSheet").onclick = () => { preview.page--; drawSheet(); };
+$("nextSheet").onclick = () => { preview.page++; drawSheet(); };
+$("zoomIn").onclick = () => { preview.zoom = Math.min(4, preview.zoom * 1.4); drawSheet(); };
+$("zoomOut").onclick = () => { preview.zoom = Math.max(1, preview.zoom / 1.4); drawSheet(); };
+window.addEventListener("resize", () => { clearTimeout(window._rz); window._rz = setTimeout(drawSheet, 200); });
+
+/* ---------- price / pay bar ---------- */
+// Same rules as functions/pricing.js – only for showing the price; the server decides the real amount.
+function estimate() {
+  const r = preview.result; if (!r || !cfg) return null;
+  const R = cfg.rates, lines = [];
+  let sheets = 0;
+  if (opts.service === "print") {
+    sheets = (opts.duplex === "duplex" ? r.printPages / 2 : r.printPages) * copies;
+    if (opts.color === "bw") {
+      const pages = r.sides * copies, b = cfg.bwSlab;
+      if (b && b.on) lines.push({ label: `B&W print · ${pages} page${pages > 1 ? "s" : ""}`, amount: pages <= b.upTo ? b.first : b.first + (pages - b.upTo) * b.extra });
+      else lines.push({ label: `B&W print · ${sheets} sheet${sheets > 1 ? "s" : ""}`, amount: (cfg.chargePerSide ? r.sides * copies : sheets) * R.bwSheet });
+    }
+    else lines.push({ label: `Colour print · ${r.sides * copies} side${r.sides * copies > 1 ? "s" : ""}`, amount: r.sides * copies * R.colorSide });
+    if (extras.lam) lines.push({ label: `Lamination · ${sheets} sheet${sheets > 1 ? "s" : ""}`, amount: sheets * R.laminationSheet });
+    if (extras.spiral) lines.push({ label: `Spiral binding · ${copies} cop${copies > 1 ? "ies" : "y"}`, amount: copies * R.spiralCopy });
+  } else if (opts.service === "pvc") lines.push({ label: `PVC card · ${qty}`, amount: qty * R.pvcCard });
+  else lines.push({ label: `Passport photos · ${qty} set${qty > 1 ? "s" : ""}`, amount: qty * R.passportSet });
+  const subtotal = lines.reduce((s, l) => s + l.amount, 0);
+  const fee = deliveryFee(subtotal);
+  if (fee) lines.push({ label: delMethod === "local" ? "Local delivery" : "Courier", amount: fee });
+  let off = 0;
+  if (coupon && coupon.rule && subtotal >= (coupon.rule.minOrder || 0)) { const R2 = coupon.rule; off = R2.type === "pct" ? Math.min(Math.floor(subtotal * R2.value / 100), R2.maxOff || Infinity) : R2.value; off = Math.max(0, Math.min(off, subtotal + fee - 100)); }
+  if (off) lines.push({ label: `🎁 Coupon ${coupon.code}`, amount: -off });
+  return { lines, subtotal, fee, off, amount: subtotal + fee - off, sheets, auto: opts.service === "print" && opts.color === "bw" };
+}
+function courierFee(sub) { for (const s of cfg.delivery.courier.slabs) if (!s.upTo || sub <= s.upTo) return s.fee; return 0; }
+function deliveryFee(sub) { if (!cfg) return 0; return delMethod === "local" ? cfg.delivery.local.fee : delMethod === "courier" ? courierFee(sub) : 0; }
+
+function refreshPay() {
+  const e = estimate(), sel = selected().length;
+  $("amt").textContent = money(e ? e.amount : 0);
+  const what = opts.service === "print" ? `${sel} ${sel > 1 ? t("pagesW") : t("page")} · ${copies} ${copies > 1 ? t("copiesW") : t("copy")} · ${opts.color === "bw" ? t("bw") : t("color")}`
+    : opts.service === "pvc" ? `${t("pvc")} × ${qty}` : `${t("pass")} × ${qty}`;
+  $("det").textContent = !items.length ? t("uploadStart") : !sel ? t("noPagesSel") : `${what} · ${t(delMethod)} · ${t("tapDetails")}`;
+  $("payBtn").textContent = e && e.amount ? `${t("pay")} ${money(e.amount)}` : t("pay");
+  $("payBtn").disabled = busy || (!!items.length && (!e || e.amount < 100));
+  if (cfg) renderDelChips(e ? e.subtotal : 0);
+  const offT = t("offMsg"), manT = t("manMsg"), cur = $("msg").textContent;
+  if (e && e.auto && items.length && !printerOn && !busy) setMsg(offT);
+  else if (e && e.auto && items.length && cfg && cfg.autoPrint === false && !busy) setMsg(manT, true);
+  else if (Object.values(I18N).some(L => cur === L.offMsg || cur === L.manMsg)) setMsg("");
+  // pay bar button: Next on screens 1–3, PAY on screen 4
+  if (step < 4) { $("payBtn").textContent = t("next") + " →"; $("payBtn").disabled = busy; }
+  if (e) $("sumTable").innerHTML = e.lines.map(l => `<tr><td>${l.label}</td><td>${money(l.amount)}</td></tr>`).join("") + `<tr><td><b>${t("total")}</b></td><td><b>${money(e.amount)}</b></td></tr>`;
+  drawCoupon();
+  if (step === 4) autoCoupon();   // invite link: apply the code automatically once
+}
+$("det").onclick = () => {
+  const e = estimate(); if (!e) return;
+  showOverlay(`<h3>${t("priceDetails")}</h3><table class="bd">${e.lines.map(l => `<tr><td>${l.label}</td><td>${money(l.amount)}</td></tr>`).join("")}<tr><td><b>${t("total")}</b></td><td>${money(e.amount)}</td></tr></table><button class="big primary" style="width:100%" id="bdOk">OK</button>`);
+  $("bdOk").onclick = hideOverlay;
+};
+
+/* ---------- config / services / delivery ---------- */
+const rate = (p, unit) => `${money(p)} / ${unit}`;
+function setPrintOn(v) {
+  document.body.classList.toggle("noprint", !v);
+  try { localStorage.setItem("nzPrintOn", v ? "1" : "0"); } catch {}
+  if (svcs) renderSvc();
+}
+try { if (localStorage.getItem("nzPrintOn") === "0") document.body.classList.add("noprint"); } catch {}
+function applyConfig() {
+  setPrintOn(cfg.printOn !== false);
+  const R = cfg.rates;
+  const B = cfg.bwSlab;
+  $("rBw").textContent = B && B.on ? `${B.upTo > 1 ? "1–" + B.upTo : "1"} pg ${money(B.first)} · +${money(B.extra)}/pg` : rate(R.bwSheet, "sheet");
+  const colOn = cfg.colorOn === true;
+  $("colChip").disabled = !colOn; $("colChip").classList.toggle("dis", !colOn);
+  $("rColor").textContent = colOn ? rate(R.colorSide, "side") : t("colorSoon");
+  if (!colOn && opts.color === "color") { opts.color = "bw"; syncChips(); }
+  $("rLam").textContent = rate(R.laminationSheet, "sheet"); $("rSpiral").textContent = rate(R.spiralCopy, "copy");
+  $("rPvc").textContent = rate(R.pvcCard, "card"); $("rPass").textContent = rate(R.passportSet, "set");
+  if (cfg.shop.downloadMyCardUrl) $("dmcLink").href = cfg.shop.downloadMyCardUrl;
+  const ok = Object.keys(cfg.delivery).filter(m => cfg.delivery[m].on);
+  if (!ok.includes(delMethod)) delMethod = ok[0] || "pickup";
+  showHours(); renderSlots(); renderDelChips(0); refreshPay();
+}
+function showHours() {
+  const s = cfg.shop, d = new Date(Date.now() + (new Date().getTimezoneOffset() + 330) * 60000);   // India time
+  const hm = d.getHours() * 60 + d.getMinutes(), toM = t => +t.slice(0, 2) * 60 + +t.slice(3);
+  const open = !s.closedDays.includes(d.getDay()) && hm >= toM(s.open) && hm < toM(s.close);
+  const fmt = t => { let H = +t.slice(0, 2); const ap = H >= 12 ? "PM" : "AM"; H = H % 12 || 12; return `${H}${t.slice(3) !== "00" ? ":" + t.slice(3) : ""} ${ap}`; };
+  $("shopHours").textContent = (open ? "🟢 " + t("open") : "🔴 " + t("closed")) + ` · ${fmt(s.open)} – ${fmt(s.close)}`;
+}
+function renderDelChips(sub) {
+  const D = cfg.delivery, defs = [
+    ["pickup", "🏪 " + t("pickup"), t("free")],
+    ["local", "🛵 " + t("local"), money(D.local.fee)],
+    ["courier", "📦 " + t("courier"), courierFee(sub) ? money(courierFee(sub)) : t("free")]];
+  const html = defs.filter(([m]) => D[m].on).map(([m, t, f]) => `<button class="chip${m === delMethod ? " on" : ""}" data-m="${m}">${t} · ${f}<small>${(D[m].note || "").replace(/[<>&]/g, "")}</small></button>`).join("");
+  if ($("delChips").innerHTML !== html) $("delChips").innerHTML = html;
+  $("addrBox").hidden = delMethod === "pickup";
+  $("fPin").style.display = delMethod === "courier" ? "" : "none";
+  $("slotBox").hidden = delMethod === "courier";
+  if (delMethod === "courier") {
+    const sl = D.courier.slabs, free = sl.find(s => s.fee === 0 && sl.indexOf(s) > 0);
+    const prev = free ? sl[sl.indexOf(free) - 1] : null;
+    $("delNote").textContent = prev && prev.upTo ? `${t("freeCourier")} ${money(prev.upTo)}` : "";
+  } else $("delNote").textContent = delMethod === "pickup" ? t("keepReady") : "";
+}
+$("delChips").addEventListener("click", e => { const b = e.target.closest(".chip"); if (!b) return; delMethod = b.dataset.m; renderSlots(); refreshPay(); saveCustomer(); });
+function renderSlots() {
+  if (!cfg) return;
+  const list = delMethod === "pickup" ? ["Now", ...cfg.slots] : cfg.slots;
+  $("slotLabel").textContent = delMethod === "pickup" ? t("pickTime") : t("delTime");
+  const cur = $("dSlot").value;
+  $("dSlot").innerHTML = list.map(s => `<option value="${s}">${s === "Now" ? t("now") : s}</option>`).join("");
+  if (list.includes(cur)) $("dSlot").value = cur;
+}
+function applyService() {
+  const p = opts.service === "print";
+  $("printOpts").hidden = !p; $("printOpts2").hidden = !p; $("qtyOpts").hidden = p;
+  document.querySelectorAll("#svcChips .chip").forEach(b => b.classList.toggle("on", b.dataset.s === opts.service));
+  if (!p) {
+    $("qtyLabel").textContent = opts.service === "pvc" ? t("qtyCards") : t("qtySets");
+    $("qtyNote").textContent = opts.service === "pvc" ? t("pvcNote") : t("passNote");
+  }
+  schedulePreview(0);
+}
+function setQty(n) { qty = Math.max(1, Math.min(100, n | 0 || 1)); $("qty").value = qty; refreshPay(); }
+$("qMinus").onclick = () => setQty(qty - 1); $("qPlus").onclick = () => setQty(qty + 1);
+$("qty").oninput = () => { const n = parseInt($("qty").value, 10); if (n >= 1) setQty(n); };
+$("xLam").onclick = () => { extras.lam = !extras.lam; $("xLam").classList.toggle("on", extras.lam); refreshPay(); };
+$("svcChips").addEventListener("click", e => { const b = e.target.closest(".chip"); if (!b) return; opts.service = opts.service === b.dataset.s ? "print" : b.dataset.s; applyService(); });
+$("xSpiral").onclick = () => { extras.spiral = !extras.spiral; $("xSpiral").classList.toggle("on", extras.spiral); refreshPay(); };
+
+function readDelivery() {
+  return { method: delMethod, name: $("dName").value.trim(), phone: $("dPhone").value.replace(/\D/g, "").slice(-10),
+    address: $("dAddr").value.trim(), landmark: $("dLand").value.trim(), pincode: $("dPin").value.replace(/\D/g, ""), slot: delMethod === "courier" ? "" : $("dSlot").value };
+}
+function checkDelivery(d) {
+  ["fName", "fPhone", "fAddr", "fPin"].forEach(id => $(id).classList.remove("bad"));
+  let err = "", f = null;
+  if (d.name.length < 2) { err = t("errName"); f = "fName"; }
+  else if (!/^[6-9]\d{9}$/.test(d.phone)) { err = t("errPhone"); f = "fPhone"; }
+  else if (d.method !== "pickup" && d.address.length < 8) { err = t("errAddr"); f = "fAddr"; }
+  else if (d.method === "courier" && !/^\d{6}$/.test(d.pincode)) { err = t("errPin"); f = "fPin"; }
+  if (f) { $("contactRow").hidden = false; $("meLine").hidden = true; $(f).classList.add("bad"); flashAt($(f)); setTimeout(() => $(f).querySelector("input,textarea").focus(), 400); }
+  return err;
+}
+// error: scroll to the box and flash it
+function flashAt(el) { if (!el) return; el.scrollIntoView({ behavior: "smooth", block: "center" }); el.classList.remove("flash"); void el.offsetWidth; el.classList.add("flash"); }
+function saveCustomer() { try { const d = readDelivery(); localStorage.setItem("nzCustomer", JSON.stringify({ name: d.name, phone: d.phone, address: d.address, landmark: d.landmark, pincode: d.pincode, method: delMethod })); } catch {} }
+function initDelivery() {
+  try { const c = JSON.parse(localStorage.getItem("nzCustomer") || "{}"); $("dName").value = c.name || ""; $("dPhone").value = c.phone || ""; $("dAddr").value = c.address || ""; $("dLand").value = c.landmark || ""; $("dPin").value = c.pincode || ""; } catch {}
+  ["dName", "dPhone", "dAddr", "dLand", "dPin"].forEach(id => { $(id).addEventListener("change", saveCustomer); $(id).addEventListener("input", () => $(id).closest(".field").classList.remove("bad")); });
+}
+/* ---------- customer login (optional) ---------- */
+function showMe(u) {
+  $("uBtn").hidden = !NZAuth.available;
+  $("uBtn").textContent = "👤 " + (u ? (NZAuth.label(u) || "Me") : t("login"));
+  $("myOrders").innerHTML = `📦<span class="lbl"> ${u ? t("myOrders") : t("track")}</span>`;
+  if (u && u.displayName) $("dName").value = u.displayName;
+  if (u && u.phoneNumber) $("dPhone").value = u.phoneNumber.replace(/^\+91/, "");
+  const known = u && u.displayName && /^[6-9]\d{9}$/.test($("dPhone").value.replace(/\D/g, ""));
+  $("meLine").hidden = !known; $("contactRow").hidden = !!known;
+  if (known) { $("meLine").innerHTML = `👤 ${u.displayName.replace(/[<>&]/g, "")} · 📞 ${$("dPhone").value}<button type="button" id="meEdit">${t("change")}</button>`; $("meEdit").onclick = () => { $("meLine").hidden = true; $("contactRow").hidden = false; }; }
+}
+NZAuth.onChange(u => showMe(u));
+$("uBtn").onclick = async () => {
+  if (NZAuth.user) { location.href = "/track.html"; return; }
+  const u = await NZAuth.showLogin();
+  if (u) { showMe(u); setMsg(t("loggedIn"), true); }
+};
+// show login first when the site opens (customer can skip)
+NZAuth.init().then(() => {
+  let skipped = false; try { skipped = sessionStorage.getItem("nzSkipLogin") === "1"; } catch {}
+  if (!NZAuth.user && !skipped && !new URLSearchParams(location.search).has("shared") && !new URLSearchParams(location.search).has("wa")) NZAuth.showLogin({ welcome: true }).then(u => { if (u) showMe(u); else try { sessionStorage.setItem("nzSkipLogin", "1"); } catch {} });
+}).catch(() => { $("uBtn").hidden = true; });
+
+function rememberOrder(oid, phone) {
+  try { const l = JSON.parse(localStorage.getItem("nzOrders") || "[]").filter(o => o.oid !== oid); l.unshift({ oid, phone, at: Date.now() }); localStorage.setItem("nzOrders", JSON.stringify(l.slice(0, 20))); } catch {}
+}
+
+/* ---------- editor ---------- */
+let ed = null;   // { it, backup, view: canvas (rotated, uncropped) }
+async function openEditor(it) {
+  ed = { it, backup: JSON.stringify([it.rot, it.zoom, it.crop, it.bright, it.contrast, it.bw]), cropMode: false };
+  $("editor").classList.add("show"); document.body.style.overflow = "hidden";
+  $("edTitle").textContent = `Edit page ${items.indexOf(it) + 1}`;
+  await edRefresh(true);
+}
+async function edRefresh(redraw) {
+  const it = ed.it;
+  if (redraw) {
+    const view = rotated(await baseCanvas(it, 1400), it.rot);
+    const cv = $("edCanvas"); cv.width = view.width; cv.height = view.height; cv.getContext("2d").drawImage(view, 0, 0);
+    fitEdCanvas();
+  }
+  $("edCanvas").style.filter = cssFilter(it);
+  $("sBright").value = it.bright; $("oBright").textContent = it.bright;
+  $("sContrast").value = it.contrast; $("oContrast").textContent = it.contrast;
+  $("zVal").textContent = Math.round(it.zoom * 100) + "%";
+  $("tBW").classList.toggle("on", it.bw); $("tCrop").classList.toggle("on", ed.cropMode);
+  const box = $("cropBox"); box.classList.toggle("on", ed.cropMode || !!it.crop);
+  box.style.pointerEvents = ed.cropMode ? "auto" : "none";
+  box.querySelectorAll(".h").forEach(h => h.style.display = ed.cropMode ? "block" : "none");
+  const c = it.crop || { x: 0, y: 0, w: 1, h: 1 };
+  Object.assign(box.style, { left: c.x * 100 + "%", top: c.y * 100 + "%", width: c.w * 100 + "%", height: c.h * 100 + "%" });
+}
+function fitEdCanvas() {
+  const st = $("edStage"), cv = $("edCanvas");
+  const k = Math.min((st.clientWidth - 20) / cv.width, (st.clientHeight - 20) / cv.height);
+  cv.style.width = Math.round(cv.width * k) + "px"; cv.style.height = Math.round(cv.height * k) + "px";
+}
+window.addEventListener("resize", () => { if (ed) fitEdCanvas(); });
+function rotCrop(c, dir) { if (!c) return null; return dir > 0 ? { x: 1 - c.y - c.h, y: c.x, w: c.h, h: c.w } : { x: c.y, y: 1 - c.x - c.w, w: c.h, h: c.w }; }
+$("tRotR").onclick = () => { ed.it.rot = (ed.it.rot + 90) % 360; ed.it.crop = rotCrop(ed.it.crop, 1); edRefresh(true); };
+$("tRotL").onclick = () => { ed.it.rot = (ed.it.rot + 270) % 360; ed.it.crop = rotCrop(ed.it.crop, -1); edRefresh(true); };
+$("tBW").onclick = () => { ed.it.bw = !ed.it.bw; edRefresh(); };
+$("tAuto").onclick = () => { Object.assign(ed.it, { bw: true, contrast: 35, bright: 12 }); edRefresh(); };   // good for documents / ID cards
+$("tReset").onclick = () => { Object.assign(ed.it, { rot: 0, zoom: 1, crop: null, bright: 0, contrast: 0, bw: false }); ed.cropMode = false; edRefresh(true); };
+$("tCrop").onclick = () => { ed.cropMode = !ed.cropMode; if (ed.cropMode && !ed.it.crop) ed.it.crop = { x: 0.05, y: 0.05, w: 0.9, h: 0.9 }; if (!ed.cropMode && ed.it.crop && ed.it.crop.w > 0.99 && ed.it.crop.h > 0.99) ed.it.crop = null; edRefresh(); };
+$("sBright").oninput = e => { ed.it.bright = +e.target.value; edRefresh(); };
+$("sContrast").oninput = e => { ed.it.contrast = +e.target.value; edRefresh(); };
+$("zMinus").onclick = () => { ed.it.zoom = Math.max(0.3, Math.round((ed.it.zoom - 0.1) * 10) / 10); edRefresh(); };
+$("zPlus").onclick = () => { ed.it.zoom = Math.min(3, Math.round((ed.it.zoom + 0.1) * 10) / 10); edRefresh(); };
+function move(d) { const i = items.indexOf(ed.it), j = i + d; if (j < 0 || j >= items.length) return; [items[i], items[j]] = [items[j], items[i]]; $("edTitle").textContent = `Edit page ${j + 1}`; }
+$("mvL").onclick = () => move(-1); $("mvR").onclick = () => move(1);
+$("applyAll").onclick = () => { items.forEach(o => { o.bright = ed.it.bright; o.contrast = ed.it.contrast; o.bw = ed.it.bw; }); setMsg("Same brightness / contrast / B&W applied to all pages", true); };
+function closeEditor(save) {
+  if (!save) { const b = JSON.parse(ed.backup); Object.assign(ed.it, { rot: b[0], zoom: b[1], crop: b[2], bright: b[3], contrast: b[4], bw: b[5] }); }
+  $("editor").classList.remove("show"); document.body.style.overflow = ""; ed = null;
+  renderPages(); schedulePreview(0);
+}
+$("edDone").onclick = () => closeEditor(true);
+$("edCancel").onclick = () => closeEditor(false);
+
+// crop dragging (mouse + touch)
+(() => {
+  const box = $("cropBox"); let drag = null;
+  box.addEventListener("pointerdown", e => {
+    if (!ed || !ed.cropMode) return;
+    e.preventDefault(); box.setPointerCapture(e.pointerId);
+    const r = $("edCanvas").getBoundingClientRect();
+    drag = { h: e.target.dataset.h || "move", sx: e.clientX, sy: e.clientY, c: { ...ed.it.crop }, W: r.width, H: r.height };
+  });
+  box.addEventListener("pointermove", e => {
+    if (!drag) return;
+    const dx = (e.clientX - drag.sx) / drag.W, dy = (e.clientY - drag.sy) / drag.H, c = { ...drag.c }, MIN = 0.05;
+    if (drag.h === "move") { c.x = Math.min(1 - c.w, Math.max(0, c.x + dx)); c.y = Math.min(1 - c.h, Math.max(0, c.y + dy)); }
+    else {
+      let x1 = c.x, y1 = c.y, x2 = c.x + c.w, y2 = c.y + c.h;
+      if (drag.h.includes("w")) x1 = Math.min(x2 - MIN, Math.max(0, x1 + dx));
+      if (drag.h.includes("e")) x2 = Math.max(x1 + MIN, Math.min(1, x2 + dx));
+      if (drag.h.includes("n")) y1 = Math.min(y2 - MIN, Math.max(0, y1 + dy));
+      if (drag.h.includes("s")) y2 = Math.max(y1 + MIN, Math.min(1, y2 + dy));
+      Object.assign(c, { x: x1, y: y1, w: x2 - x1, h: y2 - y1 });
+    }
+    ed.it.crop = c; Object.assign(box.style, { left: c.x * 100 + "%", top: c.y * 100 + "%", width: c.w * 100 + "%", height: c.h * 100 + "%" });
+  });
+  const end = () => { drag = null; };
+  box.addEventListener("pointerup", end); box.addEventListener("pointercancel", end);
+})();
+
+/* ---------- overlay ---------- */
+function showOverlay(html) { $("ocard").innerHTML = html; $("overlay").classList.add("show"); }
+function hideOverlay() { $("overlay").classList.remove("show"); }
+
+/* ---------- pay → verify → print ---------- */
+async function pay() {
+  if (busy) return;
+  if (!items.length || !selected().length) return go(1);
+  const d = readDelivery(), bad = checkDelivery(d);
+  if (bad) return setMsg(bad);
+  saveCustomer();
+  busy = true; refreshPay(); setMsg("");
+  try {
+    showOverlay(`<div class="spin"></div><h3>Preparing your order…</h3><p class="te">ఆర్డర్ తయారవుతోంది</p>`);
+    const r = await compose();
+    if (r.bytes.length > MAX_UPLOAD) throw Error("Files are too big to send at once (max 30 MB). Please select fewer pages.");
+    const meta = { service: opts.service, copies, duplex: opts.duplex, paper: opts.paper, orientation: opts.orientation, sides: r.sides,
+      color: opts.color, lamination: extras.lam, spiral: extras.spiral, qty, delivery: d, coupon: coupon && estimate().off ? coupon.code : undefined };
+    if (opts.service !== "print") Object.assign(meta, { copies: 1, duplex: "simplex", paper: "a4", orientation: "portrait", lamination: false, spiral: false });
+    const b64 = btoa(Array.from(new TextEncoder().encode(JSON.stringify(meta)), c => String.fromCharCode(c)).join(""));
+    showOverlay(`<div class="spin"></div><h3>Uploading…</h3><p class="te">అప్‌లోడ్ అవుతోంది</p>`);
+    const headers = { "Content-Type": "application/pdf", "X-Order": b64 };
+    const idt = NZAuth.user ? await NZAuth.token() : null; if (idt) headers.Authorization = "Bearer " + idt;
+    const res = await fetchT(CREATE_ORDER_URL, { method: "POST", headers, body: new Blob([r.bytes], { type: "application/pdf" }) }, 120000);
+    const order = await res.json().catch(() => ({}));
+    if (!res.ok && order.coupon) { coupon = null; $("cpnMsg").dataset.err = `<span style="color:#d92d20">${esc(order.error)}</span>`; }
+    if (!res.ok || !order.order_id) throw Error(order.error || "Could not start payment. Please try again.");
+    if (order.printPages !== r.printPages) throw Error("Page check failed. Please refresh and try again.");
+    hideOverlay();
+    const summary = order.lines.map(l => l.label).join(" · ");
+    await payLib();
+    const rzp = new Razorpay({
+      key: order.key_id, amount: order.amount, currency: order.currency || "INR", order_id: order.order_id,
+      name: (cfg && cfg.shop.name) || "NETZONE", description: summary.slice(0, 250), theme: { color: "#f5b301" },
+      prefill: { name: d.name, contact: d.phone },
+      modal: { ondismiss: () => { busy = false; refreshPay(); setMsg("Payment cancelled. Press PAY to try again."); } },
+      handler: resp => afterPayment(resp, order, d)
+    });
+    rzp.on("payment.failed", f => setMsg((f.error && f.error.description) || "Payment failed."));
+    rzp.open();
+  } catch (e) {
+    console.error(e); hideOverlay(); busy = false; refreshPay();
+    setMsg(e.name === "AbortError" ? "Internet is slow. Please try again." : e.message);
+  }
+}
+
+async function afterPayment(resp, order, d) {
+  rememberOrder(order.order_id, d.phone);
+  showOverlay(`<div class="spin"></div><h3>Payment received ✓</h3><p>Confirming…</p>`);
+  let ok = false;
+  for (let i = 0; i < 4 && !ok; i++) {
+    try { const v = await fetchT(VERIFY_PAYMENT_URL, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(resp) }); const j = await v.json(); if (v.ok && j.verified) ok = true; else if (v.status === 400) break; } catch {}
+    if (!ok) await sleep(2500);
+  }
+  const trackUrl = `/track.html?o=${encodeURIComponent(order.order_id)}&p=${d.phone}`;
+  try { localStorage.removeItem("nzRef"); } catch {} coupon = null; clearShared();
+  const ref = `Order ${order.order_id}<br>${order.lines.map(l => `${l.label} – ${money(l.amount)}`).join("<br>")}<br><b>Paid ${money(order.amount)}</b>`;
+  const btns = `<a class="big ghost" style="width:100%;margin-top:10px;text-decoration:none" href="${trackUrl}">📦 Track order</a><button class="big primary" style="width:100%;margin-top:8px" id="oNew">New order · కొత్త ఆర్డర్ (<span id="cd">60</span>)</button>`;
+  const end = () => { $("oNew").onclick = finish; let left = 60; const t = setInterval(() => { left--; const el = $("cd"); if (el) el.textContent = left; if (left <= 0 || !$("overlay").classList.contains("show")) { clearInterval(t); if (left <= 0) finish(); } }, 1000); };
+  if (!ok) { showOverlay(`<div style="font-size:54px">⏳</div><h3>Payment done</h3><p>Your order will be confirmed automatically in 1–2 minutes. If not, show this screen at the counter.</p><p class="ref">${ref}</p>${btns}`); return end(); }
+
+  if (order.auto && d.method === "pickup") {
+    showOverlay(`<div class="spin"></div><h3>Printing at the shop…</h3><p class="te">షాప్‌లో ప్రింట్ అవుతోంది</p><p class="ref">${ref}</p>`);
+    let status = "printing";
+    for (let t = 0; t < 60 && !["printed", "ready", "completed"].includes(status); t++) {
+      await sleep(3000);
+      try { const s = await (await fetchT(CREATE_ORDER_URL + "?job=" + encodeURIComponent(order.order_id), {}, 8000)).json(); status = s.status || status; } catch {}
+    }
+    const done = ["printed", "ready", "completed"].includes(status);
+    const extra = order.lines.length > 1 ? "We are finishing the extras (lamination / binding)." : "Please collect your pages at the counter.";
+    showOverlay(`<div class="big-ok">${done ? "✓" : "⏳"}</div><h3>${done ? "Printed! · ప్రింట్ అయింది" : "In the print queue"}</h3><p>${done ? extra : "Your pages will come out soon – please wait at the counter."}</p><p class="ref">${ref}</p>${btns}`);
+    return end();
+  }
+  const msg = d.method === "pickup" ? "We'll keep it ready at the counter. Track it any time." : d.method === "local" ? "We'll deliver it to your address. Track it any time." : "We'll send it by courier. Track it any time.";
+  showOverlay(`<div class="big-ok">✓</div><h3>Order placed! · ఆర్డర్ అయింది</h3><p>${msg}</p><p class="ref">${ref}</p>${btns}`);
+  end();
+}
+
+function finish() {
+  hideOverlay(); busy = false;
+  srcDoc = null; srcView = null; items = []; pdfBaseCache.clear();
+  opts = { ...OPTS0 }; syncChips(); setCopies(1); setQty(1); extras = { lam: false, spiral: false };
+  $("xLam").classList.remove("on"); $("xSpiral").classList.remove("on"); applyService(); showMe(NZAuth.user);
+  preview = { doc: null, page: 1, zoom: 1, result: null, key: "" };
+  $("pages").innerHTML = ""; $("pagesCard").hidden = true; $("previewCard").hidden = true; $("pvWrap").hidden = true; $("sheet").hidden = true; $("range").value = "";
+  setMsg(""); go(1, false); history.replaceState({ step: 1 }, "", location.pathname); refreshPay(); syncFocus();
+}
+
+window.addEventListener("beforeunload", e => { if (busy) { e.preventDefault(); e.returnValue = ""; } });
+
+/* ---------- app install + WhatsApp share ---------- */
+const UA = navigator.userAgent;
+const isAndroid = /Android/i.test(UA), isIOS = /iPhone|iPad|iPod/i.test(UA) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+const isApp = () => matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
+let installPrompt = null;
+if ("serviceWorker" in navigator) navigator.serviceWorker.register("/sw.js").catch(e => console.warn("SW", e));
+window.addEventListener("beforeinstallprompt", e => { e.preventDefault(); installPrompt = e; if (!isApp()) $("installBar").hidden = false; });
+window.addEventListener("appinstalled", () => { installPrompt = null; $("installBar").hidden = true; setMsg("App installed ✓ Now in WhatsApp: file → Share → NETZONE Print", true); });
+async function doInstall() {
+  if (!installPrompt) return false;
+  installPrompt.prompt(); const c = await installPrompt.userChoice; installPrompt = null; $("installBar").hidden = true;
+  return c && c.outcome === "accepted";
+}
+$("installBtn").onclick = doInstall;
+
+function waGuide() {
+  const pick = `<button class="big ghost" id="gPick">📂 Choose file now · ఫైల్ ఎంచుకోండి</button>`;
+  let body;
+  if (isAndroid && isApp()) {
+    body = `<ol><li>కింద బటన్ నొక్కితే <b>WhatsApp</b> ఓపెన్ అవుతుంది. పైన <b>←</b> నొక్కి ఫైల్ ఉన్న చాట్‌కి వెళ్ళండి</li><li>ఫైల్ మీద <b>లాంగ్ ప్రెస్</b> → పైన <b>Share ⋮ / ↗</b></li><li>లిస్ట్‌లో <b>NETZONE Print</b> ఎంచుకోండి ✓</li></ol>
+      <div class="gbtns"><button class="big primary" id="gOpenWA">💬 WhatsApp</button><button class="big primary" id="gOpenWB">💼 WhatsApp Business</button>${pick}</div>`;
+  } else if (isAndroid) {
+    body = `<p><b>సులభమైన దారి:</b> NETZONE app ఒక్కసారి ఇన్‌స్టాల్ చేయండి. తర్వాత WhatsApp లో ఫైల్ → <b>Share → NETZONE Print</b>.</p>
+      ${installPrompt ? "" : `<p class="te">Install బటన్ రాకపోతే: Chrome లో పైన <b>⋮ → Add to Home screen / Install app</b></p>`}
+      <p><b>లేదా ఇప్పుడే:</b> కింద బటన్ నొక్కి <b>Recent</b> లేదా <b>WhatsApp Documents / WhatsApp Images</b> ఫోల్డర్‌లో ఫైల్ ఎంచుకోండి.</p>
+      <div class="gbtns">${installPrompt ? `<button class="big primary" id="gInstall">📲 Install NETZONE app</button>` : ""}${pick}</div>`;
+  } else if (isIOS) {
+    body = `<ol><li>WhatsApp లో ఫైల్ ఓపెన్ చేసి <b>Share ↗</b> నొక్కండి</li><li>PDF అయితే <b>Save to Files</b>, ఫోటో అయితే <b>Save</b> నొక్కండి</li><li>తిరిగి ఇక్కడికి వచ్చి కింద బటన్ నొక్కి ఫైల్ ఎంచుకోండి</li></ol><div class="gbtns">${pick}</div>`;
+  } else {
+    body = `<ol><li>WhatsApp Web / Desktop లో ఫైల్ <b>Download</b> చేయండి</li><li>కింద బటన్ నొక్కి <b>Downloads</b> ఫోల్డర్ నుంచి ఎంచుకోండి (లేదా ఫైల్‌ను ఈ పేజీలోకి లాగండి)</li></ol><div class="gbtns">${pick}</div>`;
+  }
+  showOverlay(`<div class="guide"><div style="font-size:44px;text-align:center">💬</div><h3>WhatsApp ఫైల్ ప్రింట్ చేయడం</h3>${body}<button class="link" id="gClose" style="width:100%;margin-top:8px">Close</button></div>`);
+  $("gClose").onclick = hideOverlay;
+  $("gPick").onclick = () => { hideOverlay(); $("fileInput").click(); };
+  const gi = $("gInstall"); if (gi) gi.onclick = async () => { if (await doInstall()) waGuide(); };
+  const go = $("gOpenWA"); if (go) go.onclick = () => { hideOverlay(); openWA("com.whatsapp"); };
+  const gb = $("gOpenWB"); if (gb) gb.onclick = () => { hideOverlay(); openWA("com.whatsapp.w4b"); };
+}
+// Open the WhatsApp app directly (Android). Customer then long-presses the file → Share → NETZONE Print.
+// The choice (WhatsApp / WhatsApp Business) is remembered; if that app is not on the phone we come back with ?wa=missing.
+function openWA(pkg) {
+  try { localStorage.setItem("nzWaPkg", pkg); } catch {}
+  setMsg("WhatsApp: file long press → Share ↗ → NETZONE Print", true);
+  const back = location.origin + "/?wa=missing";
+  // Chrome only lets a page open app links (not the app's home screen), so we open WhatsApp on the shop's chat.
+  // From there: ← back to the chat list → file → Share → NETZONE Print (or just send the file to the shop).
+  let shop = "919966868377"; try { const s = String((cfg && cfg.shop && cfg.shop.phone) || "").replace(/\D/g, ""); if (s.length >= 10) shop = s.length === 10 ? "91" + s : s; } catch {}
+  location.href = "intent://send/?phone=" + shop + "#Intent;scheme=whatsapp;package=" + pkg + ";S.browser_fallback_url=" + encodeURIComponent(back) + ";end";
+}
+if ($("waShareTip")) $("waShareTip").hidden = !(isAndroid && isApp());   // share sheet only works when the app is installed
+if ($("srcWA")) $("srcWA").onclick = () => {
+  let pkg = null; try { pkg = localStorage.getItem("nzWaPkg"); } catch {}
+  if (isAndroid && isApp() && pkg) return openWA(pkg);   // app installed + choice remembered → straight to WhatsApp
+  waGuide();
+};
+if (new URLSearchParams(location.search).get("wa") === "missing") {
+  try { localStorage.removeItem("nzWaPkg"); } catch {}
+  history.replaceState(null, "", "/");
+  setTimeout(() => { waGuide(); setMsg("That WhatsApp app is not on this phone – try the other button, or 📂 choose the file."); }, 600);
+}
+
+// Files shared to the app (WhatsApp → Share → NETZONE Print)
+async function takeSharedFiles() {
+  const sp = new URLSearchParams(location.search);
+  if (!sp.has("shared")) return;
+  const svcIn = sp.get("svc");
+  history.replaceState(null, "", "/");
+  if (sp.get("shared") === "error") return setMsg("Could not receive the shared file. Please use 📂 Phone / Gallery.");
+  try {
+    const cache = await caches.open("nz-shared"), files = [];
+    const keys = (await cache.keys()).sort((a, b) => a.url.localeCompare(b.url, undefined, { numeric: true }));
+    for (const req of keys) {   // kept until the order is placed, so the next WhatsApp share adds to these
+      const res = await cache.match(req); const blob = await res.blob();
+      files.push(new File([blob], decodeURIComponent(res.headers.get("X-File-Name") || "shared"), { type: blob.type || res.headers.get("Content-Type") || "" }));
+    }
+    if (files.length) { await addFiles(files); setMsg(lang === "te" ? `📎 ${files.length} ఫైల్(లు) వచ్చాయి. ఇంకా ఉంటే: WhatsApp కి వెళ్ళి తర్వాతి ఫైల్ కూడా ఇలాగే Share ➜ NETZONE చేయండి – ఇదే ఆర్డర్ లో కలుస్తుంది.` : `📎 ${files.length} file(s) received. More files? Go back to WhatsApp and Share ➜ NETZONE the next one – it joins this same order.`, true); if (svcIn === "passport" || svcIn === "pvc") { opts.service = svcIn; applyService(); refreshPay(); } }
+    else setMsg("No file received. Please share a PDF or photo.");
+  } catch (e) { console.error(e); setMsg("Could not open the shared file."); }
+}
+/* ---------- app screens ---------- */
+let step = 1;
+// live preview: small & fixed on top on screens 1–2, full size on screen 3
+// focus mode: once a file is chosen only the print steps show; 🏠 Home clears it and shows all services again
+function syncFocus() {
+  const f = items.length > 0;
+  document.body.classList.toggle("focus", f);
+  $("homeBtn").hidden = !f;
+  if (!f) renderSvc(); else $("svcCard").hidden = true;
+}
+function clearShared() { try { caches.open("nz-shared").then(c => c.keys().then(ks => ks.forEach(k => c.delete(k)))); } catch {} }
+$("homeBtn").onclick = () => { clearShared();
+  if (items.length && !confirm({ en: "Remove the selected files and go to Home?", te: "ఎంచుకున్న ఫైల్స్ తీసేసి హోమ్‌కి వెళ్ళాలా?", hi: "चुनी गई फ़ाइलें हटाकर होम पर जाएँ?" }[lang] || "Go to Home?")) return;
+  finish(); window.scrollTo({ top: 0, behavior: "smooth" });
+};
+function syncPv() {
+  syncFocus();
+  const show = items.length > 0 && step <= 3;
+  const wasHidden = $("pvWrap").hidden, wasMini = $("pvWrap").classList.contains("mini");
+  $("pvWrap").hidden = !show;
+  $("pvWrap").classList.toggle("mini", step !== 3);
+  if (show && (wasHidden || wasMini !== (step !== 3))) setTimeout(drawSheet, 30);
+}
+function setHdr() { document.documentElement.style.setProperty("--hdr", document.querySelector(".top").offsetHeight + "px"); }
+window.addEventListener("resize", setHdr); setTimeout(setHdr, 50);
+$("stage").addEventListener("click", () => { if (step !== 3 && items.length && innerWidth < 1000) go(3); });
+function go(n, push = true) {
+  n = Math.max(1, Math.min(4, n));
+  if (n > 1 && !items.length) { setMsg(t("errNoFile")); n = 1; flashAt($("upCard")); if (step === 1) return; }
+  else if (n > 1 && !selected().length) { setMsg(t("errNoPages")); n = 1; flashAt($("pagesCard")); if (step === 1) return; }
+  const dir = n >= step ? "in-r" : "in-l";
+  step = n;
+  for (let i = 1; i <= 4; i++) $("s" + i).hidden = i !== n;
+  $("s1a").hidden = n !== 1;
+  syncPv();
+  const s = $("s" + n); s.classList.remove("in-r", "in-l"); void s.offsetWidth; s.classList.add(dir);
+  document.querySelectorAll("#stepbar button").forEach(b => { const k = +b.dataset.go; b.classList.toggle("on", k === n); b.classList.toggle("done", k < n); });
+  $("backBtn").hidden = n === 1;
+  window.scrollTo({ top: 0 });
+  if (push) history.pushState({ step: n }, "", n === 1 ? location.pathname : "#" + ["", "file", "options", "preview", "pay"][n]);
+  setTimeout(drawSheet, 30);
+  if (n !== 4 && /^(Please|దయచేసి|సరైన|పూర్తి|6 అంకెల|कृपया|सही|पूरा)/.test($("msg").textContent) && n !== 1) setMsg("");
+  refreshPay();
+}
+history.replaceState({ step: 1 }, "", location.pathname + location.search);
+window.addEventListener("popstate", e => { if ($("editor").classList.contains("show")) return; go((e.state && e.state.step) || 1, false); });
+$("stepbar").addEventListener("click", e => { const b = e.target.closest("button[data-go]"); if (b) go(+b.dataset.go); });
+$("backBtn").onclick = () => history.back();
+$("payBtn").onclick = () => { if (step < 4) go(step + 1); else pay(); };
+
+$("lang").onchange = () => { lang = $("lang").value; try { localStorage.setItem("nzLang", lang); } catch {} applyLang(); if (cfg) applyConfig(); applyService(); renderSvc(); refreshPay(); renderSlots(); checkPrinter(); showMe(NZAuth.user); };
+applyLang();
+renderSvc(); initDelivery(); checkPrinter(); refreshPay(); takeSharedFiles();
+})();
+</script>
+<script src="/nz-bot.js" defer></script>
+</body>
+</html>

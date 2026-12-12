@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#4b1a85">
+<link rel="manifest" href="/manifest.json"><link rel="icon" href="/icon-192.png">
+<title>My account · Track order · NETZONE</title>
+<style>
+:root{--ink:#1d1530;--muted:#6b6380;--line:#e4dcf0;--bg:#2f0f5c;--brand:#5f259f;--ok:#12a150;--bad:#d92d20;--blue:#2563eb}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,"Nirmala UI","Noto Sans Telugu",Arial,sans-serif}
+.top{background:#111;color:#fff;display:flex;align-items:center;justify-content:space-between;padding:12px 14px}
+.top a{color:#fff;text-decoration:none;font-weight:800;font-size:18px}.top b{color:var(--brand)}
+main{max-width:620px;margin:0 auto;padding:14px 12px 40px}
+.card{background:#fff;border-radius:16px;padding:18px;box-shadow:0 1px 2px #0000000d,0 6px 24px #0000000a;margin-bottom:14px}
+h2{margin:0 0 12px;font-size:18px}h4{margin:16px 0 6px;color:var(--muted);font-size:13px;text-transform:uppercase;letter-spacing:.5px}
+label{display:block;font-weight:700;font-size:13px;margin:8px 0 5px}
+input,select{width:100%;padding:12px;border:2px solid var(--line);border-radius:12px;font:inherit;background:#fff}
+.btn{display:block;width:100%;margin-top:14px;padding:14px;border:0;border-radius:14px;background:var(--brand);font:inherit;font-weight:800;font-size:16px;cursor:pointer;color:#111;text-align:center;text-decoration:none}
+.btn.sec{background:#eef0f3}.small{font-size:13px;color:var(--muted)}
+.err{color:var(--bad);font-weight:600;margin-top:10px}
+.st{font-size:22px;font-weight:900;margin:4px 0}
+.tl{list-style:none;padding:0;margin:14px 0 0}.tl li{display:flex;gap:10px;padding:8px 0;border-left:3px solid var(--line);padding-left:14px;margin-left:8px;position:relative;color:var(--muted)}
+.tl li.done{color:var(--ink);border-color:var(--ok)}.tl li::before{content:"";position:absolute;left:-8px;top:12px;width:13px;height:13px;border-radius:50%;background:#d0d4da}
+.tl li.done::before{background:var(--ok)}.tl small{margin-left:auto;white-space:nowrap}
+table{width:100%;border-collapse:collapse;font-size:14px;margin-top:10px}td{padding:6px 2px;border-bottom:1px solid var(--line)}td:last-child{text-align:right;font-weight:700}
+.ord{display:flex;gap:10px;align-items:center;padding:11px 0;border-bottom:1px solid var(--line)}
+.ord .i{flex:1;min-width:0;cursor:pointer}.ord .i b{display:block}.ord .i span{font-size:12.5px;color:var(--muted);display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ord .a{font-weight:900}.ord button{border:0;background:#fde2df;color:var(--bad);border-radius:10px;padding:8px 10px;font:inherit;font-weight:700;cursor:pointer}
+.ord .i span.pill,.pill{display:inline-block;width:auto;font-size:11px;font-weight:800;border-radius:99px;padding:2px 8px;background:#eef0f3;margin-left:6px}
+.pill.done{background:#e7f8ee;color:#0f7a3d}.pill.act{background:#fff4cc;color:#8a6200}
+.me{display:flex;align-items:center;gap:12px}.me .av{width:46px;height:46px;border-radius:50%;background:var(--brand);display:grid;place-items:center;font-weight:900;font-size:20px}
+html,body{background:#2f0f5c}body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(180deg,#4b1a85 0%,#3a1470 40%,#2a0b52 100%);transform:translateZ(0)}body{background:transparent;min-height:100vh}
+.top{background:rgba(59,20,112,.92)}.top b{color:#ffd85e}
+.btn{background:#5f259f;color:#fff}.btn.sec{background:#f1eafb;color:#5f259f}
+.me .av{background:#5f259f;color:#fff}.card{border-radius:20px}
+
+#qlist .q{padding:10px 0;border-bottom:1px solid #eee}#qlist .q:last-child{border-bottom:0}
+#qlist .h{display:flex;justify-content:space-between;gap:8px;align-items:center}
+#qlist .s{font-size:11.5px;font-weight:900;border-radius:99px;padding:3px 9px;white-space:nowrap}
+.s.new{background:#fff4cc;color:#6b4e00}.s.applied,.s.processing{background:#e5d4ff;color:#3b1470}.s.accepted{background:#cfe3ff;color:#0b3a8a}.s.paid{background:#b8f5cf;color:#05361a}.s.done{background:#00d6b4;color:#003b31}.s.rejected{background:#ffd0cc;color:#7a1408}
+#qlist .n{background:#f4efff;border-radius:10px;padding:7px 9px;margin-top:5px;font-size:14px}
+#qlist .pay{display:inline-block;margin-top:6px;background:#ffd23f;color:#2a0d52;font-weight:800;border-radius:12px;padding:8px 14px;text-decoration:none}
+</style>
+<script src="/seo.js" defer></script>
+</head>
+<body>
+<div class="top"><a href="/">NETZONE <b>Print</b></a><a href="/" style="font-size:13px">+ New order</a></div>
+<main>
+  <section class="card" id="acct" hidden>
+    <div class="me"><div class="av" id="av">?</div><div style="flex:1"><b id="meName"></b><div class="small" id="meSub"></div></div><button class="btn sec" id="out" style="width:auto;margin:0;padding:10px 14px;font-size:14px">Logout</button></div>
+    <label style="margin-top:14px">🗑 Delete my old orders automatically</label>
+    <select id="auto"><option value="0">Never – keep all</option><option value="7">After 7 days</option><option value="30">After 30 days</option><option value="90">After 90 days</option></select>
+    <div class="small" style="margin-top:6px">Deleting removes the order and your file / address from your account. Orders still in progress are never deleted.</div>
+  </section>
+
+  <section class="card" id="res" hidden></section>
+
+  <section class="card" id="requests" hidden><h2>📬 My requests · నా రిక్వెస్టులు</h2><div id="qlist"></div>
+    <a href="/svc?s=my" style="display:block;text-align:center;margin-top:10px;font-weight:800">Open all · పే చేయడానికి →</a></section>
+  <section class="card" id="refer"><h2>🎁 Refer &amp; earn · ఫ్రెండ్స్ ని పిలవండి</h2><div id="refBody" class="small">…</div></section>
+  <section class="card" id="mine" hidden><h2>📦 My orders · నా ఆర్డర్లు</h2><div id="mlist"></div></section>
+
+  <section class="card" id="loginCard" hidden>
+    <h2>👤 My account</h2>
+    <div class="small">Login with your mobile number or Google to see all your orders, date-wise.</div>
+    <button class="btn" id="gl">👤 Login / Sign up</button>
+  </section>
+
+  <section class="card">
+    <h2>🔎 Track any order</h2>
+    <label>Order ID</label><input id="oid" placeholder="order_XXXXXXXX" autocapitalize="off">
+    <label>Mobile number</label><input id="ph" type="tel" inputmode="numeric" placeholder="10 digits">
+    <button class="btn" id="go">Track</button>
+    <div class="err" id="err"></div>
+  </section>
+  <section class="card" id="recent" hidden><h2>Recent on this phone</h2><div id="rlist"></div></section>
+</main>
+<script src="/auth.js"></script>
+<script>
+(() => {
+"use strict";
+const API = "https://us-central1-netzone-da2c1.cloudfunctions.net";
+const $ = id => document.getElementById(id);
+const money = p => "₹" + (p / 100).toFixed(p % 100 ? 2 : 0);
+const FLOW = { pickup: ["paid", "printed", "ready", "completed"], local: ["paid", "printed", "shipped", "completed"], courier: ["paid", "printed", "shipped", "completed"] };
+const LABEL = { paid: "Order received", printing: "Printing", printed: "Printed", ready: "Ready for pickup", shipped: "Out for delivery / Shipped", completed: "Completed", cancelled: "Cancelled" };
+const ACTIVE = ["paying", "paid", "printing", "printed", "shipped"];
+const esc = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+/* ---------- refer & earn: the customer's own invite code + rewards ---------- */
+async function loadRefer(phoneIn) {
+  const box = document.getElementById("refBody"); let ph = phoneIn || "";
+  if (!ph) { try { ph = (JSON.parse(localStorage.getItem("nzCustomer") || "{}").phone) || ""; } catch {} }
+  const rs = p => "₹" + p / 100;
+  if (!/^[6-9]\d{9}$/.test(ph)) { box.innerHTML = `Enter your mobile number to get your invite code.<br>మీ మొబైల్ నంబర్ ఇచ్చి మీ ఇన్వైట్ కోడ్ పొందండి.<div style="display:flex;gap:8px;margin-top:8px"><input id="refPh" type="tel" inputmode="numeric" maxlength="10" placeholder="10 digits" style="flex:1"><button class="btn" id="refGo" style="width:auto;margin:0;padding:0 16px">Get code</button></div>`;
+    document.getElementById("refGo").onclick = () => { const v = document.getElementById("refPh").value.replace(/\D/g, "").slice(-10); if (/^[6-9]\d{9}$/.test(v)) loadRefer(v); }; return; }
+  try {
+    const r = await (await fetch(API + "/shop", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ action: "refCode", phone: ph }) })).json();
+    if (r.off) { document.getElementById("refer").hidden = true; return; }
+    if (r.error) { box.textContent = r.error; return; }
+    if (r.needOrder) { box.innerHTML = `Place your first order (print / resume / any service) to get your invite code. Then your friends get <b>${rs(r.friendOff)} off</b> and you get <b>${rs(r.rewardOff)} off</b> for every friend!<br><br>మీ మొదటి ఆర్డర్ తర్వాత మీ ఇన్వైట్ కోడ్ వస్తుంది – ఫ్రెండ్ కి ${rs(r.friendOff)} తగ్గింపు, ప్రతి ఫ్రెండ్ కి మీకు ${rs(r.rewardOff)} తగ్గింపు!`; return; }
+    const link = `${location.origin}/?ref=${r.code}`, msg = `NETZONE lo print, xerox, resume, online applications – anni phone nunde! 🖨️\nNa code ${r.code} tho first order ki ${rs(r.friendOff)} off 🎁\n${link}`;
+    box.innerHTML = `<div style="text-align:center;margin:6px 0"><div class="small">Your invite code · మీ ఇన్వైట్ కోడ్</div><div style="font-size:30px;font-weight:900;letter-spacing:3px;color:#ffd23f">${esc(r.code)}</div></div>
+      <div>👫 Friend gets <b>${rs(r.friendOff)} off</b> on first order${r.friendMin ? ` (min ${rs(r.friendMin)})` : ""} · 🎁 You get <b>${rs(r.rewardOff)} off</b> for each friend</div>
+      <div class="small" style="margin-top:4px">ఫ్రెండ్ కి మొదటి ఆర్డర్ పై ${rs(r.friendOff)} తగ్గింపు · ప్రతి ఫ్రెండ్ కి మీకు ${rs(r.rewardOff)} తగ్గింపు</div>
+      <a class="btn" style="display:block;text-align:center;background:#25d366;color:#fff;margin-top:10px;text-decoration:none" href="https://wa.me/?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener">💬 Share on WhatsApp</a>
+      <button class="btn" id="refCopy" style="background:#eee;color:#333">📋 Copy link</button>
+      <div style="margin-top:8px">Friends joined: <b>${r.friends}</b></div>
+      ${r.rewards.length ? `<div style="margin-top:8px"><b>🎁 Your rewards (use at checkout)</b>${r.rewards.map(w => `<div style="margin:4px 0;padding:8px;border:1px dashed #ffd23f;border-radius:10px"><b style="letter-spacing:1px">${esc(w.code)}</b> – ${rs(w.off)} off${w.minOrder ? ` on ${rs(w.minOrder)}+` : ""}${w.expiresMs ? ` · till ${new Date(w.expiresMs).toLocaleDateString("en-IN")}` : ""}</div>`).join("")}</div>` : ""}`;
+    document.getElementById("refCopy").onclick = async () => { try { await navigator.clipboard.writeText(link); document.getElementById("refCopy").textContent = "✓ Copied"; } catch { prompt("Copy this link", link); } };
+  } catch { box.textContent = "Could not load – check internet."; }
+}
+const when = t => t ? new Date(t).toLocaleString("en-IN", { day: "numeric", month: "short", hour: "numeric", minute: "2-digit" }) : "";
+let timer = null, myOrders = [];
+
+async function acct(body) {
+  const t = await NZAuth.token(); if (!t) throw Error("Please log in");
+  const r = await fetch(API + "/account", { method: "POST", headers: { "Content-Type": "application/json", Authorization: "Bearer " + t }, body: JSON.stringify(body || {}) });
+  const j = await r.json(); if (!r.ok) throw Error(j.error || "Error"); return j;
+}
+
+/* ---------- track by order id ---------- */
+async function track() {
+  const oid = $("oid").value.trim(), ph = $("ph").value.replace(/\D/g, "").slice(-10);
+  $("err").textContent = "";
+  if (!/^order_[A-Za-z0-9]+$/.test(oid)) return $("err").textContent = "Enter the order ID (starts with order_).";
+  if (!/^\d{10}$/.test(ph)) return $("err").textContent = "Enter the 10-digit mobile number used for the order.";
+  try {
+    const r = await fetch(`${API}/createOrder?track=${encodeURIComponent(oid)}&phone=${ph}`); const o = await r.json();
+    if (!r.ok) throw Error(o.error || "Not found");
+    show(o);
+    clearTimeout(timer); if (!["completed", "cancelled"].includes(o.status)) timer = setTimeout(track, 20000);
+  } catch (e) { $("res").hidden = true; $("err").textContent = e.message; }
+}
+function show(o) {
+  const flow = FLOW[o.method] || FLOW.pickup, seen = new Map((o.history || []).map(h => [h.s, h.at]));
+  const cur = o.status === "printing" ? 1 : flow.indexOf(o.status);
+  const steps = o.status === "cancelled" ? [["cancelled", true]] : flow.map((s, i) => [s, i <= cur || seen.has(s)]);
+  $("res").innerHTML = `<div class="small">Order ${esc(o.oid)} · ${when(o.created)}</div>
+    <div class="st">${o.status === "completed" ? "✅" : o.status === "cancelled" ? "❌" : "⏳"} ${esc(o.statusLabel)}</div>
+    ${o.slot ? `<div>Time: <b>${esc(o.slot === "Now" ? "At the shop" : o.slot)}</b></div>` : ""}
+    ${o.tracking ? `<div>Courier tracking: <b>${esc(o.tracking)}</b></div>` : ""}
+    <ul class="tl">${steps.map(([s, d]) => `<li class="${d ? "done" : ""}">${LABEL[s] || s}<small>${when(seen.get(s))}</small></li>`).join("")}</ul>
+    <table>${(o.lines || []).map(l => `<tr><td>${esc(l.label)}</td><td>${money(l.amount)}</td></tr>`).join("")}<tr><td><b>Paid</b></td><td>${money(o.amount)}</td></tr></table>`;
+  $("res").hidden = false;
+}
+
+/* ---------- my account ---------- */
+function dayLabel(t) {
+  const d = new Date(t), today = new Date(); const y = new Date(); y.setDate(today.getDate() - 1);
+  if (d.toDateString() === today.toDateString()) return "Today";
+  if (d.toDateString() === y.toDateString()) return "Yesterday";
+  return d.toLocaleDateString("en-IN", { weekday: "short", day: "numeric", month: "short", year: "numeric" });
+}
+/* requests (recharge, tickets, SIM, phones, repairs) saved on this phone */
+async function loadRequests() {
+  let ids = [], ph = "";
+  try { ids = JSON.parse(localStorage.getItem("nzLeads") || "[]").map(x => x.id); ph = (JSON.parse(localStorage.getItem("nzCustomer") || "{}").phone) || ""; } catch {}
+  if (!ids.length || !ph) return;
+  try {
+    const l = (await fetch(`${API}/shop?my=${ids.join(",")}&phone=${ph}`).then(r => r.json())).requests || [];
+    if (!l.length) return;
+    const ST = { new: "Under review · రివ్యూలో", accepted: "Accepted · యాక్సెప్ట్", paid: "Paid · పే అయింది", applied: "Submitted · సబ్మిట్ చేశాం", action: "📸 Action needed · మీరు చేయాలి", processing: "In process · ప్రాసెస్‌లో", done: "Success ✅ · విజయవంతం", rejected: "Not possible · కుదరదు" };
+    const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+    document.getElementById("qlist").innerHTML = l.filter(x => !x.hidden).map(x => `<div class="q"><div class="h"><b>${esc(x.label)}</b><span class="s ${x.status}">${ST[x.status] || x.status}</span></div>
+      <div style="color:#666;font-size:13.5px">${esc(x.item)} · ${new Date(x.at).toLocaleString("en-IN", { day: "numeric", month: "short", hour: "numeric", minute: "2-digit" })}</div>
+      ${x.note ? `<div class="n">💬 ${esc(x.note)}</div>` : ""}${x.paid ? `<div style="color:#0f7a3d;font-weight:800;margin-top:4px">✓ ₹${x.payAmount / 100} paid</div>` : ""}
+      ${x.status === "action" && x.qr ? `<div class="n" style="text-align:center">📸 Scan this QR and take your live photo · ఈ QR స్కాన్ చేసి లైవ్ ఫోటో తీయండి<br><img src="${API}/shop?qr=${x.id}&phone=${ph}" alt="QR" style="width:min(220px,80%);margin:8px auto;display:block">${x.qr.note ? esc(x.qr.note) + "<br>" : ""}<a class="pay" href="/svc?s=my">✅ Done? Tell us · చేశాను</a></div>` : ""}
+      ${x.ack ? `<a class="pay" style="background:#e5d4ff" href="${API}/shop?ack=${x.id}&phone=${ph}">📄 Download · డౌన్‌లోడ్</a> ` : ""}
+      ${x.payAmount > 0 && !x.paid && (["accepted", "applied", "processing"].includes(x.status) || x.payNow) && x.status !== "done" ? `<a class="pay" href="/svc?s=my">💳 Pay ₹${x.payAmount / 100}</a>` : ""}</div>`).join("");
+    document.getElementById("requests").hidden = false;
+    localStorage.setItem("nzLeadsSeen", String(Date.now()));
+    if (location.hash === "#requests") document.getElementById("requests").scrollIntoView({ behavior: "smooth" });
+  } catch {}
+}
+loadRequests(); loadRefer();
+async function loadMine() {
+  try {
+    const j = await acct({ action: "list" });
+    myOrders = j.orders; $("auto").value = String(j.autoDeleteDays || 0);
+    $("mine").hidden = false;
+    if (!myOrders.length) { $("mlist").innerHTML = "<div class='small'>No orders yet. <a href='/'>Place your first order →</a></div>"; return; }
+    let html = "", last = "";
+    myOrders.forEach((o, i) => {
+      const dl = dayLabel(o.created); if (dl !== last) { html += `<h4>${dl}</h4>`; last = dl; }
+      const act = ACTIVE.includes(o.status);
+      html += `<div class="ord"><div class="i" data-i="${i}"><b>${esc((o.lines || [])[0]?.label || o.service)}<span class="pill ${o.status === "completed" ? "done" : act ? "act" : ""}">${esc(o.statusLabel)}</span></b><span>${new Date(o.created).toLocaleTimeString("en-IN", { hour: "numeric", minute: "2-digit" })} · ${esc(o.oid)}</span></div>
+        <div class="a">${money(o.amount)}</div>${act ? "" : `<button data-del="${esc(o.oid)}" title="Delete">🗑</button>`}</div>`;
+    });
+    $("mlist").innerHTML = html;
+  } catch (e) { $("mlist").innerHTML = `<div class="err">${esc(e.message)}</div>`; $("mine").hidden = false; }
+}
+$("mlist").onclick = async e => {
+  const d = e.target.closest("[data-del]");
+  if (d) {
+    if (!confirm("Delete this order from your account? Your file and address will be removed.")) return;
+    try { await acct({ action: "delete", oid: d.dataset.del }); loadMine(); } catch (err) { alert(err.message); }
+    return;
+  }
+  const it = e.target.closest("[data-i]"); if (it) { show(myOrders[+it.dataset.i]); $("res").scrollIntoView({ behavior: "smooth" }); }
+};
+$("auto").onchange = async () => { try { await acct({ action: "settings", autoDeleteDays: +$("auto").value }); loadMine(); } catch (e) { alert(e.message); } };
+$("out").onclick = async () => { await NZAuth.logout(); location.reload(); };
+$("gl").onclick = () => NZAuth.showLogin();
+NZAuth.onChange(u => {
+  $("loginCard").hidden = !!u || !NZAuth.available;
+  $("acct").hidden = !u;
+  if (!u) { $("mine").hidden = true; return; }
+  const name = u.displayName || (u.phoneNumber ? u.phoneNumber.replace("+91", "") : u.email);
+  $("av").textContent = (name || "?").trim()[0].toUpperCase();
+  $("meName").textContent = name; $("meSub").textContent = [u.phoneNumber, u.email].filter(Boolean).join(" · ");
+  if (u.phoneNumber && !$("ph").value) $("ph").value = u.phoneNumber.replace("+91", "");
+  loadMine();
+});
+NZAuth.init().catch(() => { $("loginCard").hidden = true; });
+
+/* ---------- start ---------- */
+const q = new URLSearchParams(location.search);
+let list = []; try { list = JSON.parse(localStorage.getItem("nzOrders") || "[]"); } catch {}
+if (q.get("o")) { $("oid").value = q.get("o"); $("ph").value = q.get("p") || ""; }
+else if (list[0]) { $("oid").value = list[0].oid; $("ph").value = list[0].phone; }
+if (list.length) {
+  $("recent").hidden = false;
+  $("rlist").innerHTML = list.map(o => `<div class="ord"><div class="i"><a href="?o=${encodeURIComponent(o.oid)}&p=${o.phone}" style="color:#2563eb;font-weight:700;text-decoration:none">${esc(o.oid)}</a><span>${new Date(o.at).toLocaleString("en-IN")}</span></div></div>`).join("");
+}
+$("go").onclick = track;
+if (q.get("o") && $("ph").value) track();
+})();
+</script>
+<script src="/nz-bot.js" defer></script>
+</body>
+</html>

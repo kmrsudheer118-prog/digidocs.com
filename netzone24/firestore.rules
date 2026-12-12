@@ -1,0 +1,10 @@
+rules_version = '2';
+// NETZONE: only our Cloud Functions (admin access) read/write the database.
+// Phones and browsers can never read customer names, numbers or orders directly.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

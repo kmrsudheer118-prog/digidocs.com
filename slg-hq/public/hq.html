@@ -1,0 +1,571 @@
+<!doctype html>
+<html lang="te">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>HQ – SLG Smart Solutions</title>
+<style>
+:root{--ink:#111827;--mut:#6b7280;--line:#e5e7eb;--bg:#f3f5f9;--navy:#0f2a5c;--gold:#ffb703;--ok:#0a7d38;--bad:#c62828}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Telugu",sans-serif;color:var(--ink);background:var(--bg);font-size:15px}
+button,input,select,textarea{font:inherit}button{cursor:pointer;border:0;border-radius:10px;padding:9px 14px;background:var(--navy);color:#fff;font-weight:700}
+button.g{background:#e8ecf5;color:var(--navy)}button.r{background:#fde8e8;color:var(--bad)}button:disabled{opacity:.5}
+input,select,textarea{width:100%;padding:9px 11px;border:1px solid #cfd5e1;border-radius:10px;background:#fff}
+label{display:block;font-size:13px;color:var(--mut);margin:10px 0 4px;font-weight:600}
+.top{background:var(--navy);color:#fff;padding:10px 14px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;position:sticky;top:0;z-index:5}
+.top b{font-size:17px}.top .sp{flex:1}.top input{width:auto;padding:6px 8px}.top small{opacity:.8}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding:10px 14px;background:#fff;border-bottom:1px solid var(--line);position:sticky;top:52px;z-index:4}
+.tabs button{background:#eef1f7;color:var(--ink);white-space:nowrap}.tabs button.on{background:var(--gold);color:var(--navy)}
+main{max-width:1100px;margin:0 auto;padding:14px}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:14px}
+.card h3{margin:0 0 10px;font-size:17px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px}
+.kpi{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px}.kpi small{color:var(--mut);display:block;font-size:12.5px}.kpi b{font-size:21px;font-variant-numeric:tabular-nums}
+.kpi.main{background:var(--navy);color:#fff;border:0}.kpi.main small{color:#c9d4ea}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:12.5px;color:var(--mut);font-weight:700}td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.pos{color:var(--ok)}.neg{color:var(--bad)}.mut{color:var(--mut);font-size:13px}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:0 12px}
+.pill{display:inline-block;padding:2px 9px;border-radius:99px;background:#eef1f7;font-size:12px;font-weight:700}
+.pill.nz{background:#e3f0ff;color:#0b4fa8}.pill.bk{background:#fff3d6;color:#8a5a00}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+#login{max-width:420px;margin:12vh auto;text-align:center}#login .card{padding:28px}
+.msg{margin-top:8px;font-size:14px}.msg.err{color:var(--bad)}.msg.ok{color:var(--ok)}
+.scroll{overflow-x:auto}
+.hide{display:none!important}
+td select{padding:5px 6px;font-size:13px;min-width:170px}
+</style>
+<!-- Firebase Hosting gives the SDK + this project's config automatically (no copy-paste needed) -->
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script>if (typeof firebase === "undefined") document.write('<script src="/__/firebase/10.12.2/firebase-app-compat.js"><\/script><script src="/__/firebase/10.12.2/firebase-auth-compat.js"><\/script><script src="/__/firebase/10.12.2/firebase-firestore-compat.js"><\/script>');</script>
+<script src="/__/firebase/init.js"></script>
+<script src="/hq-config.js"></script>
+</head>
+<body>
+
+<div id="login" class="hide"><div class="card">
+  <div style="font-size:40px">🏢</div><h2 style="margin:6px 0">SLG Smart Solutions – HQ</h2>
+  <p class="mut">అన్ని businesses లెక్కలు ఒకే చోట. Owner, auditor మాత్రమే login అవ్వగలరు.</p>
+  <button id="gin" style="width:100%;margin-top:10px">Google తో login</button>
+  <div id="lmsg" class="msg"></div>
+</div></div>
+
+<div id="app" class="hide">
+  <div class="top"><b>🏢 SLG HQ</b><span class="sp"></span>
+    <input type="month" id="month" title="Month"><span id="roleBadge" class="pill hide" style="background:#fff3d6;color:#8a5a00">👁️ Auditor – చూడటం మాత్రమే</span><small id="who"></small><button class="g" id="out">Logout</button></div>
+  <div class="tabs" id="tabs">
+    <button data-t="dash" class="on">🏠 Dashboard</button><button data-t="web">🌐 Websites</button><button data-t="add">➕ Entry</button><button data-t="list">📒 Entries</button>
+    <button data-t="bank">🏦 Bank</button><button data-t="rep">📊 Reports</button><button data-t="set">⚙️ Settings</button>
+  </div>
+  <main>
+    <!-- DASHBOARD -->
+    <section id="t-dash">
+      <div class="kpis" id="kpis"></div>
+      <div class="card" style="margin-top:14px"><h3>Business వారీగా – ఈ నెల</h3><div class="scroll"><table id="bizTbl"></table></div>
+        <p class="mut">Sales = మన income. Collections = customer కోసం collect చేసి operator కి పంపిన డబ్బు (recharge, bills) – ఇది income కాదు. Profit = Sales − Expenses − Purchases.</p></div>
+      <div class="card" id="syncCard"><h3>🔄 NETZONE sync</h3><div id="syncInfo" class="mut"></div>
+        <div class="acts"><button id="syncBtn">ఇప్పుడు sync చేయి</button></div><div id="syncMsg" class="msg"></div></div>
+      <div class="card" id="dmcCard"><h3>🔄 DownloadMyCard sync</h3><div id="dmcInfo" class="mut"></div>
+        <div class="acts"><button id="dmcBtn">ఇప్పుడు sync చేయి</button></div><div id="dmcMsg" class="msg"></div>
+        <p class="mut">Paid orders → Sale, refunds → minus, API charges (APINICE / custom) → Expense. మొదటిసారి నొక్కినప్పుడు Google login popup వస్తుంది – ఇదే Gmail ఎంచుకో.</p></div>
+      <div class="card"><h3>Untagged bank entries</h3><div id="untag" class="mut"></div></div>
+    </section>
+
+    <!-- WEBSITES: one door to every site + its admin -->
+    <section id="t-web" class="hide">
+      <div class="card"><h3>🌐 అన్ని websites – ఒకే చోట</h3>
+        <p class="mut">ప్రతి website, దాని admin ఇక్కడి నుండే తెరువు. లెక్కలు (ఈ నెల) HQ entries నుండి వస్తాయి – NETZONE, DownloadMyCard sync అయ్యాక update అవుతాయి. Orders, ధరలు, services మార్చాలంటే ఆ site admin లోనే మార్చాలి.</p></div>
+      <div id="webCards" class="kpis" style="grid-template-columns:repeat(auto-fit,minmax(280px,1fr))"></div>
+    </section>
+
+    <!-- ADD ENTRY -->
+    <section id="t-add" class="hide"><div class="card"><h3>➕ కొత్త entry</h3>
+      <div class="row">
+        <div><label>ఏమిటి (Type)</label><select id="eKind"></select></div>
+        <div><label>Business</label><select id="eBiz"></select></div>
+        <div><label>Category</label><input id="eCat" list="catList" placeholder="ఉదా: paper, rent, server"><datalist id="catList"></datalist></div>
+        <div><label>Amount ₹ (GST తో కలిపి)</label><input id="eAmt" type="number" inputmode="decimal" min="0" step="0.01"></div>
+        <div><label>GST rate (amount లోనే కలిపి)</label><select id="eRate"><option value="">— చేతితో వేస్తా —</option><option value="0">0% (GST లేదు)</option><option value="5">5%</option><option value="12">12%</option><option value="18">18%</option><option value="28">28%</option></select></div>
+        <div><label>అందులో GST ₹ (bill లో ఉంటే)</label><input id="eGst" type="number" inputmode="decimal" min="0" step="0.01" value="0"></div>
+        <div><label>తేదీ</label><input id="eDate" type="date"></div>
+      </div>
+      <div id="eBrk" class="mut" style="margin-top:8px"></div>
+      <label>Note / bill number / shop పేరు / customer పేరు</label><input id="eNote" maxlength="200">
+      <label>📷 Bill photo (కొనుగోలు / ఖర్చు bills కి)</label><input id="eBill" type="file" accept="image/*" capture="environment">
+      <div class="acts"><button id="eSave">Save</button></div><div id="eMsg" class="msg"></div>
+      <p class="mut">Quick guide: Shop లో cash / UPI sales → <b>Sale</b> (Shop counter). Paper, ink, accessories కొంటే → <b>Purchase</b>. Rent, current, server → <b>Expense</b>. నీకు నువ్వు తీసుకునే డబ్బు → <b>Drawing</b>. Broker కి పంపితే → <b>Trading out</b>.<br>💡 <b>కస్టమర్ మీద భారం లేకుండా GST:</b> Sale లో customer కట్టే మొత్తమే Amount గా వేసి, GST rate ఎంచుకో – GST లోపలే లెక్కిస్తుంది. Save చేశాక 📒 Entries లో 🧾 నొక్కితే bill print అవుతుంది.</p>
+    </div></section>
+
+    <!-- ENTRIES -->
+    <section id="t-list" class="hide"><div class="card"><h3>📒 ఈ నెల entries <span id="lCount" class="pill"></span></h3>
+      <div class="row"><div><label>Business</label><select id="fBiz"><option value="">అన్నీ</option></select></div><div><label>Type</label><select id="fKind"><option value="">అన్నీ</option></select></div></div>
+      <div class="scroll" style="margin-top:10px"><table id="lTbl"></table></div></div></section>
+
+    <!-- BANK -->
+    <section id="t-bank" class="hide">
+      <div class="card" id="bUpCard"><h3>🏦 Bank statement upload</h3>
+        <p class="mut">Bank app / net banking నుండి statement ని <b>CSV</b> గా download చేయి (Excel అయితే Excel లో open చేసి "Save as → CSV"). ఒకే statement రెండుసార్లు upload చేసినా duplicate కాదు.</p>
+        <input id="bFile" type="file" accept=".csv,text/csv"><div id="bMsg" class="msg"></div></div>
+      <div class="card"><h3>ఈ నెల bank entries <span id="bCount" class="pill"></span></h3>
+        <p class="mut">ప్రతి entry కి tag ఇవ్వు. Expense / Purchase / Drawing / Trading tags ఇస్తే Entries లో ఆటోమేటిక్ గా కలుస్తాయి. NETZONE Razorpay settlements ని "Settlement" అని పెట్టు – అవి ఇప్పటికే NETZONE sync లో లెక్కలో ఉన్నాయి.</p>
+        <div class="row"><div><label>Show</label><select id="bShow"><option value="untag">Untagged మాత్రమే</option><option value="all">అన్నీ</option></select></div></div>
+        <div class="scroll" style="margin-top:10px"><table id="bTbl"></table></div></div>
+    </section>
+
+    <!-- REPORTS -->
+    <section id="t-rep" class="hide">
+      <div class="card"><h3>📊 Report</h3>
+        <div class="row"><div><label>Period</label><select id="rPer"><option value="m">ఈ నెల</option><option value="q">ఈ quarter</option><option value="fy">ఈ financial year (Apr–Mar)</option></select></div></div>
+        <div class="acts"><button id="rRun">Report చూపించు</button><button class="g" id="rCsv">⬇ CSV download</button></div></div>
+      <div id="rOut"></div>
+    </section>
+
+    <!-- SETTINGS -->
+    <section id="t-set" class="hide">
+      <div class="card"><h3>🏢 Company</h3>
+        <label>Business పేరు (bill మీద వస్తుంది)</label><input id="sName" maxlength="80" placeholder="SRI LAKSHMI GANESH AGENCIES (SLG Smart Solutions)">
+        <label>Address / phone (bill మీద వస్తుంది)</label><input id="sAddr" maxlength="200">
+        <label>GSTIN (వచ్చాక)</label><input id="sGst" maxlength="15" placeholder="37XXXXX0000X1Z5" style="text-transform:uppercase">
+        <div class="acts"><button id="sSave1">Save</button></div><div id="sMsg1" class="msg"></div></div>
+      <div class="card"><h3>👤 Auditor access</h3>
+        <p class="mut">Auditor / CA Gmail ఇక్కడ పెట్టు (ఒక్కో line కి ఒక email). వాళ్ళు ఇదే link (slgsmartsolutions.in/hq) లో Google తో login అయ్యి entries, bank, reports <b>చూడగలరు మాత్రమే</b> – ఏదీ మార్చలేరు, NETZONE key కనిపించదు. పని అయిపోయాక email తీసేయి.</p>
+        <textarea id="sAud" rows="3" placeholder="auditor@gmail.com"></textarea>
+        <div class="acts"><button id="sSaveAud">Save</button></div><div id="sMsgAud" class="msg"></div></div>
+      <div class="card"><h3>🔗 NETZONE link</h3>
+        <p class="mut">NETZONE admin → Settings → "🏢 HQ link" → Create new key. ఆ key ఇక్కడ paste చేసి Save, తర్వాత Test నొక్కు.</p>
+        <label>NETZONE API</label><input id="sNzBase">
+        <label>HQ key</label><input id="sNzKey" type="password" autocomplete="off" placeholder="paste key">
+        <div class="acts"><button id="sSave2">Save</button><button class="g" id="sTest">Test</button></div><div id="sMsg2" class="msg"></div></div>
+      <div class="card"><h3>💾 Backup</h3><p class="mut">అన్ని entries, bank rows ఒక JSON file గా download. నెలకి ఒకసారి Google Drive లో పెట్టుకో.</p>
+        <div class="acts"><button class="g" id="sBackup">⬇ Full backup</button></div><div id="sMsg3" class="msg"></div></div>
+    </section>
+  </main>
+</div>
+
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const rs = p => (p < 0 ? "−" : "") + "₹" + (Math.abs(p || 0) / 100).toLocaleString("en-IN", { minimumFractionDigits: 0, maximumFractionDigits: 2 });
+const pa = v => Math.round((parseFloat(String(v).replace(/,/g, "")) || 0) * 100);
+const pad = n => String(n).padStart(2, "0");
+const ymd = ms => { const d = new Date(ms); return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`; };
+const msg = (id, t, ok) => { $(id).textContent = t || ""; $(id).className = "msg " + (t ? (ok ? "ok" : "err") : ""); };
+
+const BIZ = [["slgsmart", "SLG Smart Solutions (web services)"], ["netzone24", "NETZONE (netzone24.com)"], ["downloadmycard", "DownloadMyCard"], ["shop", "Shop counter"], ["trading", "Trading"], ["common", "Common / office"]];
+const BIZN = Object.fromEntries(BIZ);
+const KINDS = [
+  ["sale", "💰 Sale (income)"], ["collection", "🔁 Collection (recharge/bill – income కాదు)"], ["purchase", "📦 Purchase (paper, ink, stock)"],
+  ["expense", "🧾 Expense (rent, server…)"], ["drawing", "👤 Drawing (నాకు)"], ["capital", "🏦 Capital (నేను వేసిన డబ్బు)"],
+  ["trading_out", "📈 Trading out (broker కి)"], ["trading_in", "📉 Trading in (broker నుండి)"], ["transfer", "↔️ Transfer / wallet (లెక్కలోకి రాదు)"]];
+const KN = Object.fromEntries(KINDS);
+const CATS = {
+  sale: ["print", "xerox", "photo", "applications", "resume / bio-data", "recharge commission", "bus commission", "bbps commission", "downloads", "accessories", "website design", "hosting / maintenance", "api services", "other"],
+  purchase: ["paper", "ink / toner", "pvc cards", "lamination", "accessories stock", "other"],
+  expense: ["server / hosting", "domain", "software / AI", "api (digilocker / sms / kyc)", "internet", "phone", "electricity", "rent", "staff salary", "bank charges", "gateway fees", "courier", "marketing", "repairs", "travel", "other"],
+  drawing: ["owner"], capital: ["owner"], trading_out: ["broker"], trading_in: ["broker"], transfer: ["wallet", "own account"], collection: ["recharge", "dth", "bill"]
+};
+const NZ_DEFAULT = "https://us-central1-netzone-da2c1.cloudfunctions.net/shop";
+
+let fb, auth, db, ME = null, SET = {}, CO = {}, ENT = [], BANK = [], ROLE = "owner";
+
+function boot() {
+  if (typeof firebase === "undefined") { $("login").classList.remove("hide"); msg("lmsg", location.protocol === "file:" ? "ఈ file ని నేరుగా open చేయకూడదు. Black window లో వచ్చిన https://…web.app/hq link తెరువు (project-id.txt లో ID ఉంది)." : "Firebase load కాలేదు. Internet చూసి page refresh (Ctrl+F5) చేయి."); $("gin").disabled = true; return; }
+  const c = window.HQ_FIREBASE || {};
+  if (firebase.apps.length) fb = firebase.app();                      // auto config from Firebase Hosting
+  else if (c.apiKey && c.apiKey !== "PASTE_HERE") fb = firebase.initializeApp(c);
+  else { $("login").classList.remove("hide"); msg("lmsg", "Firebase config దొరకలేదు. SETUP-HQ.bat తో deploy చేయి."); $("gin").disabled = true; return; }
+  auth = firebase.auth(); db = firebase.firestore();
+  auth.onAuthStateChanged(async u => {
+    if (!u) { $("app").classList.add("hide"); $("login").classList.remove("hide"); return; }
+    try { const s = await db.doc("settings/main").get(); SET = s.exists ? s.data() : {}; ROLE = "owner";
+      const [c, a] = await Promise.all([db.doc("settings/company").get(), db.doc("settings/access").get()]);
+      CO = c.exists ? c.data() : {}; SET.auditors = a.exists ? (a.data().auditors || []) : [];
+      if (!c.exists && SET.gstin) { CO = { gstin: SET.gstin }; await db.doc("settings/company").set(CO, { merge: true }); } }
+    catch (e) {
+      try { const c = await db.doc("settings/company").get(); CO = c.exists ? c.data() : {}; SET = {}; ROLE = "auditor"; }
+      catch (e2) { msg("lmsg", "ఈ account కి access లేదు (" + u.email + "). Owner / auditor email తో login అవ్వు."); await auth.signOut(); return; }
+    }
+    ME = u; $("who").textContent = u.email; $("login").classList.add("hide"); $("app").classList.remove("hide"); start();
+  });
+}
+$("gin").onclick = () => auth.signInWithPopup(new firebase.auth.GoogleAuthProvider()).catch(e => msg("lmsg", e.message));
+$("out").onclick = () => auth.signOut();
+
+// ---------- month / ranges ----------
+function monthRange() { const [y, m] = $("month").value.split("-").map(Number); return [new Date(y, m - 1, 1).getTime(), new Date(y, m, 1).getTime()]; }
+function periodRange(p) {
+  const [y, m] = $("month").value.split("-").map(Number);
+  if (p === "q") { const qs = Math.floor((m - 1) / 3) * 3; return [new Date(y, qs, 1).getTime(), new Date(y, qs + 3, 1).getTime()]; }
+  if (p === "fy") { const fy = m >= 4 ? y : y - 1; return [new Date(fy, 3, 1).getTime(), new Date(fy + 1, 3, 1).getTime()]; }
+  return monthRange();
+}
+async function loadEntries(a, b) { const s = await db.collection("entries").where("at", ">=", a).where("at", "<", b).get(); return s.docs.map(d => ({ id: d.id, ...d.data() })); }
+async function loadBank(a, b) { const s = await db.collection("bankRows").where("at", ">=", a).where("at", "<", b).get(); return s.docs.map(d => ({ id: d.id, ...d.data() })).sort((x, y) => x.at - y.at || x.n - y.n); }
+
+// ---------- start ----------
+function fillSelect(el, list, first) { el.innerHTML = (first ? `<option value="">${first}</option>` : "") + list.map(([k, n]) => `<option value="${k}">${esc(n)}</option>`).join(""); }
+function start() {
+  const d = new Date(); $("month").value = `${d.getFullYear()}-${pad(d.getMonth() + 1)}`;
+  fillSelect($("eKind"), KINDS); fillSelect($("eBiz"), BIZ); fillSelect($("fBiz"), BIZ, "అన్నీ"); fillSelect($("fKind"), KINDS, "అన్నీ");
+  $("eKind").value = "expense"; $("eBiz").value = "common"; setCats(); $("eDate").value = ymd(Date.now());
+  $("sGst").value = CO.gstin || SET.gstin || ""; $("sName").value = CO.name || ""; $("sAddr").value = CO.addr || "";
+  $("sNzBase").value = SET.nzBase || NZ_DEFAULT; $("sNzKey").value = SET.nzKey || ""; $("sAud").value = (SET.auditors || []).join("\n");
+  const aud = ROLE === "auditor";
+  $("roleBadge").classList.toggle("hide", !aud);
+  ["syncCard", "dmcCard", "bUpCard"].forEach(id => $(id).classList.toggle("hide", aud));
+  document.querySelectorAll('#tabs button[data-t="add"], #tabs button[data-t="set"]').forEach(b => b.classList.toggle("hide", aud));
+  refresh();
+  if (!aud && SET.nzKey && (!SET.nzLast || Date.now() - SET.nzLast > 6 * 36e5)) syncNz(true);
+  if (!aud && (!SET.dmcLast || Date.now() - SET.dmcLast > 6 * 36e5)) syncDmc(true);
+}
+$("month").onchange = refresh;
+document.querySelectorAll("#tabs button").forEach(b => b.onclick = () => {
+  document.querySelectorAll("#tabs button").forEach(x => x.classList.toggle("on", x === b));
+  document.querySelectorAll("main > section").forEach(s => s.classList.toggle("hide", s.id !== "t-" + b.dataset.t));
+});
+async function refresh() {
+  const [a, b] = monthRange();
+  try { [ENT, BANK] = await Promise.all([loadEntries(a, b), loadBank(a, b)]); } catch (e) { alert(e.message); return; }
+  drawDash(); drawList(); drawBank(); drawWeb();
+}
+
+// ---------- totals ----------
+function totals(list) {
+  const t = { sale: 0, collection: 0, purchase: 0, expense: 0, drawing: 0, capital: 0, tin: 0, tout: 0, gstOut: 0, gstIn: 0, biz: {} };
+  for (const e of list) {
+    const a = e.amount || 0, B = t.biz[e.biz] || (t.biz[e.biz] = { sale: 0, collection: 0, purchase: 0, expense: 0 });
+    if (e.kind === "sale") { t.sale += a; B.sale += a; t.gstOut += e.gst || 0; }
+    else if (e.kind === "collection") { t.collection += a; B.collection += a; }
+    else if (e.kind === "purchase") { t.purchase += a; B.purchase += a; t.gstIn += e.gst || 0; }
+    else if (e.kind === "expense") { t.expense += a; B.expense += a; t.gstIn += e.gst || 0; }
+    else if (e.kind === "drawing") t.drawing += a;
+    else if (e.kind === "capital") t.capital += a;
+    else if (e.kind === "trading_in") t.tin += a;
+    else if (e.kind === "trading_out") t.tout += a;
+  }
+  t.profit = t.sale - t.purchase - t.expense; return t;
+}
+function bizTable(t) {
+  const keys = BIZ.map(b => b[0]).filter(k => t.biz[k]);
+  if (!keys.length) return `<tr><td class="mut">ఈ period లో entries లేవు.</td></tr>`;
+  return `<tr><th>Business</th><th class="n">Sales</th><th class="n">Collections</th><th class="n">Purchases</th><th class="n">Expenses</th><th class="n">Profit</th></tr>` +
+    keys.map(k => { const B = t.biz[k], p = B.sale - B.purchase - B.expense;
+      return `<tr><td>${esc(BIZN[k] || k)}</td><td class="n">${rs(B.sale)}</td><td class="n mut">${rs(B.collection)}</td><td class="n">${rs(B.purchase)}</td><td class="n">${rs(B.expense)}</td><td class="n ${p < 0 ? "neg" : "pos"}">${rs(p)}</td></tr>`; }).join("") +
+    `<tr><th>మొత్తం</th><th class="n">${rs(t.sale)}</th><th class="n">${rs(t.collection)}</th><th class="n">${rs(t.purchase)}</th><th class="n">${rs(t.expense)}</th><th class="n">${rs(t.profit)}</th></tr>`;
+}
+function drawDash() {
+  const t = totals(ENT);
+  $("kpis").innerHTML = [
+    ["main", "లాభం (Profit)", rs(t.profit)], ["", "Sales (income)", rs(t.sale)], ["", "Expenses + Purchases", rs(t.expense + t.purchase)],
+    ["", "Drawings (నాకు)", rs(t.drawing)], ["", "Collections (pass-through)", rs(t.collection)], ["", "Trading net (in − out)", rs(t.tin - t.tout)]]
+    .map(([c, l, v]) => `<div class="kpi ${c}"><small>${l}</small><b>${v}</b></div>`).join("");
+  $("bizTbl").innerHTML = bizTable(t);
+  $("dmcInfo").textContent = "చివరి sync: " + (SET.dmcLast ? new Date(SET.dmcLast).toLocaleString("en-IN") : "ఇంకా లేదు");
+  $("syncInfo").textContent = SET.nzKey ? ("చివరి sync: " + (SET.nzLast ? new Date(SET.nzLast).toLocaleString("en-IN") : "ఇంకా లేదు")) : "NETZONE link ఇంకా set చేయలేదు – Settings లో key పెట్టు.";
+  const un = BANK.filter(r => !r.tag).length;
+  $("untag").innerHTML = un ? `ఈ నెల <b>${un}</b> bank entries కి tag ఇవ్వాలి → 🏦 Bank tab` : "అన్నీ tag అయ్యాయి ✅ (లేదా ఈ నెల statement upload చేయలేదు)";
+}
+
+// ---------- websites ----------
+const SITES = [
+  { biz: "slgsmart", name: "SLG Smart Solutions", url: "https://slgsmartsolutions.in", admin: "/hq", adminNote: "ఈ HQ నే admin", sync: null },
+  { biz: "netzone24", name: "NETZONE", url: "https://netzone24.com", admin: "https://netzone24.com/admin", sync: "nzLast" },
+  { biz: "downloadmycard", name: "DownloadMyCard", url: "https://downloadmycard.com", admin: "https://downloadmycard.com/admin", sync: "dmcLast" }];
+function drawWeb() {
+  const t = totals(ENT), aud = ROLE === "auditor";
+  $("webCards").innerHTML = SITES.map(w => { const B = t.biz[w.biz] || { sale: 0, collection: 0, purchase: 0, expense: 0 }, p = B.sale - B.purchase - B.expense;
+    const last = w.sync ? (SET[w.sync] ? "చివరి sync: " + new Date(SET[w.sync]).toLocaleString("en-IN") : "ఇంకా sync కాలేదు") : "Entries చేతితో / bank tags నుండి";
+    return `<div class="card" style="margin:0"><h3>${esc(w.name)}</h3><div class="mut">${esc(w.url.replace("https://", ""))}</div>
+      <table style="margin-top:8px"><tr><td>Sales (ఈ నెల)</td><td class="n">${rs(B.sale)}</td></tr>${B.collection ? `<tr><td class="mut">Collections</td><td class="n mut">${rs(B.collection)}</td></tr>` : ""}
+      <tr><td>ఖర్చులు + Purchases</td><td class="n">${rs(B.expense + B.purchase)}</td></tr><tr><th>లాభం</th><th class="n ${p < 0 ? "neg" : "pos"}">${rs(p)}</th></tr></table>
+      <div class="mut" style="margin-top:6px">${esc(last)}</div>
+      <div class="acts"><a href="${w.url}" target="_blank" rel="noopener"><button class="g">🌐 Website</button></a>${aud ? "" : w.biz === "slgsmart" ? `<button class="g" disabled title="${esc(w.adminNote)}">🔐 ${esc(w.adminNote)}</button>` : `<a href="${w.admin}" target="_blank" rel="noopener"><button>🔐 Admin</button></a>`}</div></div>`; }).join("");
+}
+
+// ---------- add entry ----------
+function gstSplit(gst) { const c = Math.floor(gst / 2); return [c, gst - c]; }   // CGST, SGST (paise)
+function calcGst() {
+  const r = $("eRate").value, amt = pa($("eAmt").value);
+  if (r !== "" && amt > 0) $("eGst").value = (Math.round(amt - amt / (1 + Number(r) / 100)) / 100).toFixed(2);
+  const gst = pa($("eGst").value);
+  if (amt > 0 && gst > 0) { const [c, sg] = gstSplit(gst);
+    $("eBrk").innerHTML = `Customer కట్టేది <b>${rs(amt)}</b> = Taxable ${rs(amt - gst)} + CGST ${rs(c)} + SGST ${rs(sg)}` + ($("eKind").value === "sale" ? ` · మనకి మిగిలేది <b>${rs(amt - gst)}</b>` : ""); }
+  else $("eBrk").textContent = "";
+}
+$("eAmt").oninput = $("eRate").onchange = $("eGst").oninput = calcGst;
+function setCats() { $("catList").innerHTML = (CATS[$("eKind").value] || []).map(c => `<option value="${esc(c)}">`).join(""); }
+$("eKind").onchange = () => { setCats(); const k = $("eKind").value; if (k.startsWith("trading")) $("eBiz").value = "trading"; else if (k === "drawing" || k === "capital") $("eBiz").value = "common"; };
+async function shrinkImage(file) {
+  const img = await new Promise((ok, bad) => { const i = new Image(); i.onload = () => ok(i); i.onerror = bad; i.src = URL.createObjectURL(file); });
+  let w = img.naturalWidth, h = img.naturalHeight; const max = 1400; if (Math.max(w, h) > max) { const r = max / Math.max(w, h); w = Math.round(w * r); h = Math.round(h * r); }
+  const c = document.createElement("canvas"); c.width = w; c.height = h; c.getContext("2d").drawImage(img, 0, 0, w, h);
+  for (let q = 0.7; q >= 0.3; q -= 0.1) { const d = c.toDataURL("image/jpeg", q); if (d.length < 650000) return d; }
+  c.width = Math.round(w / 2); c.height = Math.round(h / 2); c.getContext("2d").drawImage(img, 0, 0, c.width, c.height); return c.toDataURL("image/jpeg", 0.5);
+}
+$("eSave").onclick = async () => {
+  const amount = pa($("eAmt").value), gst = pa($("eGst").value), d = $("eDate").value;
+  if (!(amount > 0)) return msg("eMsg", "Amount వేయి");
+  if (gst > amount) return msg("eMsg", "GST amount కంటే ఎక్కువ ఉండకూడదు");
+  if (!d) return msg("eMsg", "తేదీ వేయి");
+  $("eSave").disabled = true;
+  try {
+    const ref = db.collection("entries").doc(), [Y, M, D] = d.split("-").map(Number);
+    const e = { at: new Date(Y, M - 1, D, 12).getTime(), date: d, kind: $("eKind").value, biz: $("eBiz").value, cat: $("eCat").value.trim().slice(0, 40) || "other",
+      amount, gst, rate: $("eRate").value === "" ? null : Number($("eRate").value), note: $("eNote").value.trim().slice(0, 200), src: "manual", by: ME.email, created: Date.now(), hasBill: false };
+    const f = $("eBill").files[0];
+    if (f) { const data = await shrinkImage(f); await db.doc("bills/" + ref.id).set({ data, at: Date.now() }); e.hasBill = true; }
+    await ref.set(e);
+    msg("eMsg", "Saved ✅ " + rs(amount), true); $("eAmt").value = ""; $("eGst").value = "0"; $("eNote").value = ""; $("eBill").value = ""; $("eBrk").textContent = "";
+    refresh();
+  } catch (er) { msg("eMsg", er.message); } finally { $("eSave").disabled = false; }
+};
+
+// ---------- entries list ----------
+$("fBiz").onchange = $("fKind").onchange = drawList;
+function drawList() {
+  const fb_ = $("fBiz").value, fk = $("fKind").value;
+  const L = ENT.filter(e => (!fb_ || e.biz === fb_) && (!fk || e.kind === fk)).sort((a, b) => b.at - a.at);
+  $("lCount").textContent = L.length;
+  $("lTbl").innerHTML = L.length ? `<tr><th>తేదీ</th><th>Type</th><th>Business</th><th>వివరం</th><th class="n">Amount</th><th></th></tr>` + L.map(e => `<tr>
+    <td>${esc(e.date || ymd(e.at))}</td><td>${esc((KN[e.kind] || e.kind).split(" (")[0])}</td><td>${esc(BIZN[e.biz] || e.biz)}</td>
+    <td>${esc(e.cat)}${e.note ? `<br><span class="mut">${esc(e.note)}</span>` : ""} ${e.src === "netzone" ? '<span class="pill nz">NETZONE</span>' : e.src === "dmc" ? '<span class="pill nz">DownloadMyCard</span>' : e.src === "bank" ? '<span class="pill bk">Bank</span>' : ""}</td>
+    <td class="n">${rs(e.amount)}${e.gst ? `<br><span class="mut">GST ${rs(e.gst)}</span>` : ""}</td>
+    <td>${e.kind === "sale" ? `<button class="g" data-inv="${e.id}" title="Bill print">🧾</button> ` : ""}${e.hasBill ? `<button class="g" data-bill="${e.id}">📷</button> ` : ""}${e.src === "manual" && ROLE === "owner" ? `<button class="r" data-del="${e.id}">✕</button>` : ""}</td></tr>`).join("") : `<tr><td class="mut">Entries లేవు.</td></tr>`;
+}
+$("lTbl").onclick = async ev => {
+  const b = ev.target.closest("button"); if (!b) return;
+  if (b.dataset.inv) { const e = ENT.find(x => x.id === b.dataset.inv); if (e) printInvoice(e); return; }
+  if (b.dataset.bill) { const s = await db.doc("bills/" + b.dataset.bill).get(); if (s.exists) { const w = window.open(); w.document.write(`<img src="${s.data().data}" style="max-width:100%">`); } }
+  if (b.dataset.del && confirm("ఈ entry delete చేయాలా?")) { await db.doc("entries/" + b.dataset.del).delete(); await db.doc("bills/" + b.dataset.del).delete().catch(() => {}); refresh(); }
+};
+
+// ---------- bill / invoice print (GST inclusive: customer pays the same) ----------
+function printInvoice(e) {
+  const gst = CO.gstin ? (e.gst || 0) : 0, [c, sg] = gstSplit(gst), taxable = e.amount - gst;
+  const no = "SLG-" + (e.date || ymd(e.at)).replace(/-/g, "") + "-" + e.id.slice(0, 5).toUpperCase();
+  const rate = e.rate != null ? e.rate : (taxable > 0 && gst ? Math.round(gst * 100 / taxable) : 0);
+  const row = (l, v, b) => `<tr><td>${l}</td><td style="text-align:right">${b ? "<b>" : ""}${v}${b ? "</b>" : ""}</td></tr>`;
+  const html = `<!doctype html><html><head><meta charset="utf-8"><title>${no}</title><style>
+    body{font-family:system-ui,"Noto Sans Telugu",sans-serif;max-width:560px;margin:24px auto;padding:0 16px;color:#111}
+    h2{margin:0}table{width:100%;border-collapse:collapse;margin-top:14px}td{padding:6px 4px;border-bottom:1px solid #ddd}
+    .m{color:#555;font-size:13px}@media print{button{display:none}}</style></head><body>
+    <h2>${esc(CO.name || "SLG Smart Solutions")}</h2><div class="m">${esc(CO.addr || "")}${CO.gstin ? "<br>GSTIN: " + esc(CO.gstin) : ""}</div>
+    <hr><b>${CO.gstin ? "TAX INVOICE" : "BILL / RECEIPT"}</b><div class="m">No: ${no} · తేదీ: ${esc(e.date || ymd(e.at))}${e.note ? "<br>" + esc(e.note) : ""}</div>
+    <table>${row(esc(BIZN[e.biz] || e.biz) + " – " + esc(e.cat), "")}
+    ${gst ? row("ధర (List price)", rs(e.amount)) + row("డిస్కౌంట్ (Discount)", "−" + rs(gst)) + row("Taxable value", rs(taxable)) +
+      row(`CGST ${rate / 2}%`, rs(c)) + row(`SGST ${rate / 2}%`, rs(sg)) : ""}
+    ${row("మొత్తం కట్టాల్సింది (Total)", rs(e.amount), true)}</table>
+    <p class="m">${gst ? "ధరలో GST కలిపి ఉంది – మీ మీద అదనపు భారం లేదు." : ""} ధన్యవాదాలు 🙏</p>
+    <button onclick="print()">🖨️ Print</button></body></html>`;
+  const w = window.open(); w.document.write(html); w.document.close();
+}
+
+// ---------- NETZONE sync ----------
+$("syncBtn").onclick = () => syncNz(false);
+async function syncNz(quiet) {
+  if (!SET.nzKey) { if (!quiet) msg("syncMsg", "Settings లో NETZONE key పెట్టు"); return; }
+  const to = Date.now(), fyStart = (() => { const d = new Date(); const y = d.getMonth() >= 3 ? d.getFullYear() : d.getFullYear() - 1; return new Date(y, 3, 1).getTime(); })();
+  const from = SET.nzLast ? SET.nzLast - 3 * 864e5 : fyStart;
+  $("syncBtn").disabled = true; if (!quiet) msg("syncMsg", "Sync అవుతోంది…", true);
+  try {
+    const r = await fetch(`${SET.nzBase || NZ_DEFAULT}?hq=1&from=${from}&to=${to}`, { headers: { "X-HQ-Key": SET.nzKey } });
+    const j = await r.json(); if (!r.ok) throw new Error(j.error || ("HTTP " + r.status));
+    let n = 0;
+    for (let i = 0; i < j.rows.length; i += 400) {
+      const batch = db.batch();
+      for (const x of j.rows.slice(i, i + 400)) {
+        const id = "nz_" + String(x.ref).replace(/[^A-Za-z0-9_-]/g, "_").slice(0, 120);
+        batch.set(db.doc("entries/" + id), { at: x.at, date: ymd(x.at), biz: "netzone24", kind: x.kind === "collection" ? "collection" : "sale", cat: x.cat || "service",
+          amount: x.amount, gst: 0, note: [x.label, x.via].filter(Boolean).join(" · "), ref: x.ref, src: "netzone" }, { merge: true }); n++;
+      }
+      await batch.commit();
+    }
+    SET.nzLast = to; await db.doc("settings/main").set({ nzLast: to }, { merge: true });
+    msg("syncMsg", `✅ ${n} NETZONE payments sync అయ్యాయి`, true); refresh();
+  } catch (e) { msg("syncMsg", "Sync fail: " + e.message); } finally { $("syncBtn").disabled = false; }
+}
+
+// ---------- DownloadMyCard sync (reads its Firestore directly; its rules allow only the owner emails to read) ----------
+const DMC_CFG = { apiKey: "AIzaSyC1Q1hIj4APxC5OHURSapWZnvJy8yEsTPc", authDomain: "downloadmycard-f5f9a.firebaseapp.com", projectId: "downloadmycard-f5f9a", appId: "1:539985130233:web:10ecb56241761b0caa2828" };
+let DMC = null;
+const tsMs = v => v && v.toMillis ? v.toMillis() : (typeof v === "number" ? v : 0);
+const fyStartMs = () => { const d = new Date(); const y = d.getMonth() >= 3 ? d.getFullYear() : d.getFullYear() - 1; return new Date(y, 3, 1).getTime(); };
+async function dmcUser(interactive) {
+  if (!DMC) { const app = firebase.initializeApp(DMC_CFG, "dmc"); DMC = { auth: app.auth(), db: app.firestore() }; }
+  await new Promise(ok => { const un = DMC.auth.onAuthStateChanged(() => { un(); ok(); }); });
+  if (DMC.auth.currentUser) return DMC.auth.currentUser;
+  if (!interactive) return null;
+  const pr = new firebase.auth.GoogleAuthProvider(); pr.setCustomParameters({ login_hint: ME.email });
+  return (await DMC.auth.signInWithPopup(pr)).user;
+}
+$("dmcBtn").onclick = () => syncDmc(false);
+async function syncDmc(quiet) {
+  $("dmcBtn").disabled = true; if (!quiet) msg("dmcMsg", "Sync అవుతోంది…", true);
+  try {
+    if (!(await dmcUser(!quiet))) return;
+    const from = firebase.firestore.Timestamp.fromMillis(fyStartMs());
+    const [po, at] = await Promise.all([DMC.db.collection("paymentOrders").where("createdAt", ">=", from).get(), DMC.db.collection("apiTransactions").where("createdAt", ">=", from).get()]);
+    const rows = [];
+    po.forEach(d => { const x = d.data(); if (x.status !== "paid") return;
+      const t = tsMs(x.verifiedAt) || tsMs(x.createdAt), svc = String(x.serviceName || x.serviceType || "service").slice(0, 40);
+      rows.push(["dmc_" + d.id, { at: t, date: ymd(t), biz: "downloadmycard", kind: "sale", cat: svc, amount: x.amount || 0, gst: 0, note: ["DownloadMyCard", svc, x.displayRef].filter(Boolean).join(" · "), ref: x.razorpayPaymentId || d.id, src: "dmc" }]);
+      if (x.refundStatus === "refunded") { const rt = tsMs(x.refundedAt) || t;
+        rows.push(["dmcr_" + d.id, { at: rt, date: ymd(rt), biz: "downloadmycard", kind: "sale", cat: "refund", amount: -(x.refundAmountPaise || x.amount || 0), gst: 0, note: "Refund · " + svc, ref: x.refundId || d.id, src: "dmc" }]); } });
+    at.forEach(d => { const x = d.data(), c = Math.round((Number(x.providerCharge) || 0) * 100); if (c <= 0) return; const t = tsMs(x.createdAt);
+      rows.push(["dmca_" + d.id, { at: t, date: ymd(t), biz: "downloadmycard", kind: "expense", cat: "api (digilocker / sms / kyc)", amount: c, gst: 0, note: [x.provider, x.service, x.status].filter(Boolean).join(" · "), ref: x.providerTransactionId || d.id, src: "dmc" }]); });
+    for (let i = 0; i < rows.length; i += 400) { const b = db.batch(); rows.slice(i, i + 400).forEach(([id, e]) => b.set(db.doc("entries/" + id), e)); await b.commit(); }
+    SET.dmcLast = Date.now(); await db.doc("settings/main").set({ dmcLast: SET.dmcLast }, { merge: true });
+    msg("dmcMsg", `✅ DownloadMyCard: ${rows.filter(r => r[1].kind === "sale").length} sales/refunds, ${rows.filter(r => r[1].kind === "expense").length} API charges sync అయ్యాయి`, true); refresh();
+  } catch (e) {
+    const t = /permission/i.test(e.message) ? "DownloadMyCard చదవడానికి అనుమతి లేదు – owner Gmail తో login అయ్యావా చూడు." : /unauthorized-domain|auth\/unauthorized/i.test(e.code + e.message) ? "DownloadMyCard Firebase లో slgsmartsolutions.in ని Authorized domain గా కలపాలి." : e.message;
+    if (!quiet) msg("dmcMsg", "Sync fail: " + t);
+  } finally { $("dmcBtn").disabled = false; }
+}
+
+// ---------- bank ----------
+const TAGS = [["", "— tag ఇవ్వు —"], ["settle:netzone24", "Settlement – NETZONE (Razorpay/UPI, ఇప్పటికే లెక్కలో)"], ["settle:downloadmycard", "Settlement – DownloadMyCard (Razorpay, sync లో ఇప్పటికే లెక్కలో)"], ["sale:slgsmart", "Sale – SLG Smart Solutions (web services)"], ["sale:downloadmycard", "Sale – DownloadMyCard"], ["sale:shop", "Sale – Shop counter"],
+  ["sale:netzone24", "Sale – NETZONE (sync లో లేనిది)"], ...CATS.expense.map(c => ["expense:" + c, "Expense – " + c]), ...CATS.purchase.map(c => ["purchase:" + c, "Purchase – " + c]),
+  ["drawing", "Drawing (నాకు)"], ["capital", "Capital (నేను వేసింది)"], ["trading", "Trading (broker)"], ["transfer", "Transfer / PaySprint / Eko wallet"], ["ignore", "Ignore"]];
+const AUTO = [[/zerodha|groww|upstox|angel ?one|angelbroking|dhan|5paisa|icici ?sec|kotak ?sec|hdfc ?sec|nextbillion/i, "trading"], [/razorpay/i, "settle:netzone24"],
+  [/google|firebase|gcp/i, "expense:server / hosting"], [/godaddy|hostinger|namecheap/i, "expense:domain"], [/zoho|anthropic|openai|claude|github/i, "expense:software / AI"],
+  [/paysprint|eko /i, "transfer"], [/sms ?chg|chrgs|charges|min bal|amc|gst on/i, "expense:bank charges"], [/apspdcl|apcpdcl|apepdcl|electricity/i, "expense:electricity"],
+  [/airtel|jio|bsnl|vodafone|act fibernet|broadband/i, "expense:internet"]];
+function parseCSV(t) {
+  const rows = []; let row = [], f = "", q = false;
+  for (let i = 0; i < t.length; i++) { const c = t[i];
+    if (q) { if (c === '"') { if (t[i + 1] === '"') { f += '"'; i++; } else q = false; } else f += c; }
+    else if (c === '"') q = true; else if (c === ",") { row.push(f); f = ""; } else if (c === "\n" || c === "\r") { if (c === "\r" && t[i + 1] === "\n") i++; row.push(f); rows.push(row); row = []; f = ""; } else f += c; }
+  if (f || row.length) { row.push(f); rows.push(row); } return rows.map(r => r.map(x => x.trim()));
+}
+const MON = { jan: 1, feb: 2, mar: 3, apr: 4, may: 5, jun: 6, jul: 7, aug: 8, sep: 9, oct: 10, nov: 11, dec: 12 };
+function parseDate(s) {
+  s = String(s || "").trim(); let m;
+  if ((m = s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/))) return new Date(+m[1], +m[2] - 1, +m[3], 12).getTime();
+  if ((m = s.match(/^(\d{1,2})[\/\-. ](\d{1,2})[\/\-. ](\d{2,4})/))) { let y = +m[3]; if (y < 100) y += 2000; return new Date(y, +m[2] - 1, +m[1], 12).getTime(); }
+  if ((m = s.match(/^(\d{1,2})[\/\-. ]([A-Za-z]{3})[A-Za-z]*[\/\-. ,]+(\d{2,4})/))) { let y = +m[3]; if (y < 100) y += 2000; const mo = MON[m[2].toLowerCase()]; if (mo) return new Date(y, mo - 1, +m[1], 12).getTime(); }
+  return 0;
+}
+const num = s => { const v = parseFloat(String(s || "").replace(/[₹,\s]|INR|Cr|Dr/gi, "")); return isNaN(v) ? 0 : v; };
+async function hash(s) { const b = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(s)); return [...new Uint8Array(b)].slice(0, 12).map(x => x.toString(16).padStart(2, "0")).join(""); }
+$("bFile").onchange = async () => {
+  const f = $("bFile").files[0]; if (!f) return; msg("bMsg", "చదువుతున్నా…", true);
+  try {
+    const rows = parseCSV(await f.text());
+    const hi = rows.findIndex(r => r.some(c => /date/i.test(c)) && r.some(c => /narration|description|particulars|remarks|details/i.test(c)));
+    if (hi < 0) throw new Error("Header row దొరకలేదు (Date, Narration/Description columns ఉండాలి). CSV సరైనదేనా చూడు.");
+    const H = rows[hi].map(c => c.toLowerCase()), col = re => H.findIndex(c => re.test(c));
+    const cD = col(/^(txn |transaction |tran )?date|value date|^date/), cN = col(/narration|description|particulars|remarks|details/),
+      cW = col(/withdraw|debit|^dr\b|dr amount/), cC = col(/deposit|credit|^cr\b|cr amount/), cA = col(/^amount|txn amount|transaction amount/), cT = col(/cr\/dr|dr\/cr|type/), cB = col(/balance/), cR = col(/ref|chq|cheque|utr/);
+    if (cD < 0 || cN < 0 || (cW < 0 && cC < 0 && cA < 0)) throw new Error("Date / Narration / Amount columns గుర్తించలేకపోయా.");
+    const out = [];
+    for (let i = hi + 1; i < rows.length; i++) { const r = rows[i]; const at = parseDate(r[cD]); if (!at) continue;
+      let amt = 0; if (cW >= 0 || cC >= 0) amt = num(r[cC]) - num(r[cW]); else { amt = num(r[cA]); if (cT >= 0 && /dr|debit/i.test(r[cT])) amt = -Math.abs(amt); }
+      if (!amt) continue; const desc = r[cN] || ""; const bal = cB >= 0 ? num(r[cB]) : null;
+      const id = await hash([at, desc, amt, bal, cR >= 0 ? r[cR] : ""].join("|"));
+      const auto = (AUTO.find(([re]) => re.test(desc)) || [])[1] || "";
+      out.push({ id, at, date: ymd(at), desc: desc.slice(0, 200), ref: cR >= 0 ? String(r[cR]).slice(0, 60) : "", amount: Math.round(amt * 100), bal: bal == null ? null : Math.round(bal * 100), autoTag: auto, n: i, stmt: f.name.slice(0, 80) });
+    }
+    if (!out.length) throw new Error("Transactions దొరకలేదు.");
+    let added = 0;
+    for (let i = 0; i < out.length; i += 200) {
+      const part = out.slice(i, i + 200), snaps = await Promise.all(part.map(x => db.doc("bankRows/" + x.id).get())), batch = db.batch();
+      part.forEach((x, k) => { if (!snaps[k].exists) { const { id, ...rest } = x; batch.set(db.doc("bankRows/" + id), { ...rest, tag: "" }); added++; } });
+      await batch.commit();
+    }
+    // apply suggested tags to new rows
+    for (const x of out.filter(x => x.autoTag)) { const s = await db.doc("bankRows/" + x.id).get(); if (s.exists && !s.data().tag) await applyTag(x.id, x.autoTag, { ...x, ...s.data() }); }
+    msg("bMsg", `✅ ${out.length} transactions చదివా – ${added} కొత్తవి, ${out.length - added} ఇంతకుముందే ఉన్నాయి. తెలిసినవాటికి tags ఆటోమేటిక్ గా పెట్టా.`, true);
+    $("bFile").value = ""; refresh();
+  } catch (e) { msg("bMsg", e.message); }
+};
+function tagToEntry(tag, r) {
+  if (!tag || tag === "ignore" || tag.startsWith("settle:")) return null;
+  const base = { at: r.at, date: r.date, amount: Math.abs(r.amount), gst: 0, note: r.desc, ref: "bank:" + (r.ref || r.id), src: "bank" };
+  if (tag === "trading") return { ...base, biz: "trading", kind: r.amount < 0 ? "trading_out" : "trading_in", cat: "broker" };
+  if (tag === "drawing") return { ...base, biz: "common", kind: "drawing", cat: "owner" };
+  if (tag === "capital") return { ...base, biz: "common", kind: "capital", cat: "owner" };
+  if (tag === "transfer") return { ...base, biz: "common", kind: "transfer", cat: "wallet" };
+  const [k, v] = tag.split(":");
+  if (k === "sale") return { ...base, biz: v, kind: "sale", cat: "bank receipt" };
+  if (k === "expense" || k === "purchase") return { ...base, biz: "common", kind: k, cat: v };
+  return null;
+}
+async function applyTag(id, tag, r) {
+  await db.doc("bankRows/" + id).update({ tag });
+  const e = tagToEntry(tag, r);
+  if (e) await db.doc("entries/bk_" + id).set(e); else await db.doc("entries/bk_" + id).delete().catch(() => {});
+}
+$("bShow").onchange = drawBank;
+function drawBank() {
+  const all = $("bShow").value === "all", L = BANK.filter(r => all || !r.tag);
+  $("bCount").textContent = `${BANK.filter(r => !r.tag).length} untagged / ${BANK.length}`;
+  $("bTbl").innerHTML = L.length ? `<tr><th>తేదీ</th><th>వివరం</th><th class="n">Amount</th><th>Tag</th></tr>` + L.map(r => `<tr><td>${esc(r.date)}</td><td>${esc(r.desc)}${r.ref ? `<br><span class="mut">${esc(r.ref)}</span>` : ""}</td>
+    <td class="n ${r.amount < 0 ? "neg" : "pos"}">${rs(r.amount)}</td><td><select data-row="${r.id}"${ROLE === "owner" ? "" : " disabled"}>${TAGS.map(([k, n]) => `<option value="${esc(k)}"${k === (r.tag || "") ? " selected" : ""}>${esc(n)}</option>`).join("")}</select></td></tr>`).join("")
+    : `<tr><td class="mut">${BANK.length ? "అన్నీ tag అయ్యాయి ✅" : "ఈ నెల bank entries లేవు – statement upload చేయి."}</td></tr>`;
+}
+$("bTbl").onchange = async ev => { const s = ev.target.closest("select[data-row]"); if (!s) return; const r = BANK.find(x => x.id === s.dataset.row); if (!r) return;
+  s.disabled = true; try { await applyTag(r.id, s.value, r); r.tag = s.value; ENT = await loadEntries(...monthRange()); drawDash(); drawList(); } catch (e) { alert(e.message); } finally { s.disabled = false; } };
+
+// ---------- reports ----------
+let REP = [];
+$("rRun").onclick = async () => {
+  const p = $("rPer").value, [a, b] = periodRange(p); $("rOut").innerHTML = '<div class="card mut">లెక్కిస్తున్నా…</div>';
+  REP = await loadEntries(a, b); const t = totals(REP);
+  const cat = {}; REP.filter(e => e.kind === "expense" || e.kind === "purchase").forEach(e => { const k = e.kind + " · " + e.cat; cat[k] = (cat[k] || 0) + e.amount; });
+  const lbl = `${ymd(a)} → ${ymd(b - 864e5)}`;
+  $("rOut").innerHTML = `<div class="card"><h3>Profit & Loss <span class="mut">${lbl}</span></h3><div class="scroll"><table>${bizTable(t)}</table></div>
+      <table style="margin-top:12px"><tr><td>Drawings (నాకు)</td><td class="n">${rs(t.drawing)}</td></tr><tr><td>Capital (నేను వేసింది)</td><td class="n">${rs(t.capital)}</td></tr>
+      <tr><td>Trading – broker కి పంపింది / వచ్చింది</td><td class="n">${rs(t.tout)} / ${rs(t.tin)}</td></tr></table></div>
+    <div class="card"><h3>ఖర్చులు category వారీగా</h3><table>${Object.entries(cat).sort((x, y) => y[1] - x[1]).map(([k, v]) => `<tr><td>${esc(k)}</td><td class="n">${rs(v)}</td></tr>`).join("") || '<tr><td class="mut">లేవు</td></tr>'}</table></div>
+    <div class="card"><h3>GST (సూచన మాత్రమే)</h3>${(CO.gstin || SET.gstin) ? `<table><tr><td>Sales మీద GST (entries లో ఉన్నది)</td><td class="n">${rs(t.gstOut)}</td></tr><tr><td>Bills మీద కట్టిన GST (ITC – GSTR-2B తో match చేయాలి)</td><td class="n">${rs(t.gstIn)}</td></tr></table>
+      <p class="mut">పూర్తి GSTR-1 / GSTR-3B report తర్వాతి phase లో వస్తుంది.</p>` : '<p class="mut">GSTIN వచ్చాక Settings లో పెట్టు. అప్పుడు GST లెక్కలు ఇక్కడ కనిపిస్తాయి.</p>'}</div>
+    <div class="card"><h3>ITR సూచన</h3><p class="mut">Business turnover (sales, collections కాదు): <b>${rs(t.sale)}</b>. Presumptive 6% అయితే income సుమారు <b>${rs(Math.round(t.sale * 0.06))}</b>. Commission income, trading ఉంటే విడిగా చూపించాలి – file చేసే ముందు నాతో check చేయి.</p></div>`;
+};
+$("rCsv").onclick = async () => {
+  if (!REP.length) { const [a, b] = periodRange($("rPer").value); REP = await loadEntries(a, b); }
+  const head = ["date", "type", "business", "category", "amount", "gst", "note", "source", "ref"];
+  const lines = [head.join(",")].concat(REP.sort((a, b) => a.at - b.at).map(e => [e.date || ymd(e.at), e.kind, e.biz, e.cat, (e.amount / 100).toFixed(2), ((e.gst || 0) / 100).toFixed(2), e.note || "", e.src || "", e.ref || ""]
+    .map(v => `"${String(v).replace(/"/g, '""')}"`).join(",")));
+  const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob(["﻿" + lines.join("\n")], { type: "text/csv" })); a.download = `slg-hq-${$("rPer").value}-${$("month").value}.csv`; a.click();
+};
+
+// ---------- settings ----------
+$("sSave1").onclick = async () => {
+  const g = $("sGst").value.trim().toUpperCase();
+  if (g && !/^\d{2}[A-Z]{5}\d{4}[A-Z][1-9A-Z]Z[0-9A-Z]$/.test(g)) return msg("sMsg1", "GSTIN format సరిగ్గా లేదు (15 అక్షరాలు)");
+  const co = { gstin: g, name: $("sName").value.trim().slice(0, 80), addr: $("sAddr").value.trim().slice(0, 200) };
+  await Promise.all([db.doc("settings/company").set(co, { merge: true }), db.doc("settings/main").set({ gstin: g }, { merge: true })]);
+  CO = { ...CO, ...co }; SET.gstin = g; msg("sMsg1", "Saved ✅", true);
+};
+$("sSaveAud").onclick = async () => {
+  const list = [...new Set($("sAud").value.split(/[\s,;]+/).map(x => x.trim().toLowerCase()).filter(Boolean))];
+  const bad = list.find(x => !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(x)); if (bad) return msg("sMsgAud", "ఈ email సరిగ్గా లేదు: " + bad);
+  await db.doc("settings/access").set({ auditors: list }); SET.auditors = list;
+  msg("sMsgAud", list.length ? `Saved ✅ – ${list.length} auditor(s) ఇప్పుడు చూడగలరు` : "Saved ✅ – auditor access లేదు", true);
+};
+$("sSave2").onclick = async () => {
+  const nzBase = $("sNzBase").value.trim() || NZ_DEFAULT, nzKey = $("sNzKey").value.trim();
+  if (nzKey && nzKey.length < 32) return msg("sMsg2", "Key చాలా చిన్నగా ఉంది – NETZONE admin నుండి పూర్తి key copy చేయి");
+  await db.doc("settings/main").set({ nzBase, nzKey }, { merge: true }); SET.nzBase = nzBase; SET.nzKey = nzKey; msg("sMsg2", "Saved ✅ – ఇప్పుడు Test నొక్కు", true);
+};
+$("sTest").onclick = async () => {
+  try { const to = Date.now(); const r = await fetch(`${SET.nzBase || NZ_DEFAULT}?hq=1&from=${to - 7 * 864e5}&to=${to}`, { headers: { "X-HQ-Key": SET.nzKey || "" } });
+    const j = await r.json(); if (!r.ok) throw new Error(j.error || r.status); msg("sMsg2", `✅ Link పనిచేస్తోంది – గత 7 రోజుల్లో ${j.rows.length} payments.`, true); }
+  catch (e) { msg("sMsg2", "❌ " + e.message); }
+};
+$("sBackup").onclick = async () => {
+  msg("sMsg3", "తయారు చేస్తున్నా…", true);
+  const [e, b, s] = await Promise.all([db.collection("entries").get(), db.collection("bankRows").get(), db.doc("settings/main").get()]);
+  const st = s.exists ? { ...s.data() } : {}; delete st.nzKey;
+  const data = { at: new Date().toISOString(), settings: st, entries: e.docs.map(d => ({ id: d.id, ...d.data() })), bankRows: b.docs.map(d => ({ id: d.id, ...d.data() })) };
+  const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([JSON.stringify(data)], { type: "application/json" })); a.download = `slg-hq-backup-${ymd(Date.now())}.json`; a.click();
+  msg("sMsg3", `✅ ${data.entries.length} entries, ${data.bankRows.length} bank rows (bill photos వేరుగా ఉంటాయి)`, true);
+};
+
+boot();
+</script>
+</body>
+</html>
