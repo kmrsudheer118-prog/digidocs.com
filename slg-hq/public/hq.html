@@ -67,6 +67,9 @@ td select{padding:5px 6px;font-size:13px;min-width:170px}
         <p class="mut">Sales = మన income. Collections = customer కోసం collect చేసి operator కి పంపిన డబ్బు (recharge, bills) – ఇది income కాదు. Profit = Sales − Expenses − Purchases.</p></div>
       <div class="card" id="syncCard"><h3>🔄 NETZONE sync</h3><div id="syncInfo" class="mut"></div>
         <div class="acts"><button id="syncBtn">ఇప్పుడు sync చేయి</button></div><div id="syncMsg" class="msg"></div></div>
+      <div class="card" id="dmcCard"><h3>🔄 DownloadMyCard sync</h3><div id="dmcInfo" class="mut"></div>
+        <div class="acts"><button id="dmcBtn">ఇప్పుడు sync చేయి</button></div><div id="dmcMsg" class="msg"></div>
+        <p class="mut">Paid orders → Sale, refunds → minus, API charges (APINICE / custom) → Expense. మొదటిసారి నొక్కినప్పుడు Google login popup వస్తుంది – ఇదే Gmail ఎంచుకో.</p></div>
       <div class="card"><h3>Untagged bank entries</h3><div id="untag" class="mut"></div></div>
     </section>
 
@@ -205,10 +208,11 @@ function start() {
   $("sNzBase").value = SET.nzBase || NZ_DEFAULT; $("sNzKey").value = SET.nzKey || ""; $("sAud").value = (SET.auditors || []).join("\n");
   const aud = ROLE === "auditor";
   $("roleBadge").classList.toggle("hide", !aud);
-  ["syncCard", "bUpCard"].forEach(id => $(id).classList.toggle("hide", aud));
+  ["syncCard", "dmcCard", "bUpCard"].forEach(id => $(id).classList.toggle("hide", aud));
   document.querySelectorAll('#tabs button[data-t="add"], #tabs button[data-t="set"]').forEach(b => b.classList.toggle("hide", aud));
   refresh();
   if (!aud && SET.nzKey && (!SET.nzLast || Date.now() - SET.nzLast > 6 * 36e5)) syncNz(true);
+  if (!aud && (!SET.dmcLast || Date.now() - SET.dmcLast > 6 * 36e5)) syncDmc(true);
 }
 $("month").onchange = refresh;
 document.querySelectorAll("#tabs button").forEach(b => b.onclick = () => {
@@ -252,6 +256,7 @@ function drawDash() {
     ["", "Drawings (నాకు)", rs(t.drawing)], ["", "Collections (pass-through)", rs(t.collection)], ["", "Trading net (in − out)", rs(t.tin - t.tout)]]
     .map(([c, l, v]) => `<div class="kpi ${c}"><small>${l}</small><b>${v}</b></div>`).join("");
   $("bizTbl").innerHTML = bizTable(t);
+  $("dmcInfo").textContent = "చివరి sync: " + (SET.dmcLast ? new Date(SET.dmcLast).toLocaleString("en-IN") : "ఇంకా లేదు");
   $("syncInfo").textContent = SET.nzKey ? ("చివరి sync: " + (SET.nzLast ? new Date(SET.nzLast).toLocaleString("en-IN") : "ఇంకా లేదు")) : "NETZONE link ఇంకా set చేయలేదు – Settings లో key పెట్టు.";
   const un = BANK.filter(r => !r.tag).length;
   $("untag").innerHTML = un ? `ఈ నెల <b>${un}</b> bank entries కి tag ఇవ్వాలి → 🏦 Bank tab` : "అన్నీ tag అయ్యాయి ✅ (లేదా ఈ నెల statement upload చేయలేదు)";
@@ -303,7 +308,7 @@ function drawList() {
   $("lCount").textContent = L.length;
   $("lTbl").innerHTML = L.length ? `<tr><th>తేదీ</th><th>Type</th><th>Business</th><th>వివరం</th><th class="n">Amount</th><th></th></tr>` + L.map(e => `<tr>
     <td>${esc(e.date || ymd(e.at))}</td><td>${esc((KN[e.kind] || e.kind).split(" (")[0])}</td><td>${esc(BIZN[e.biz] || e.biz)}</td>
-    <td>${esc(e.cat)}${e.note ? `<br><span class="mut">${esc(e.note)}</span>` : ""} ${e.src === "netzone" ? '<span class="pill nz">NETZONE</span>' : e.src === "bank" ? '<span class="pill bk">Bank</span>' : ""}</td>
+    <td>${esc(e.cat)}${e.note ? `<br><span class="mut">${esc(e.note)}</span>` : ""} ${e.src === "netzone" ? '<span class="pill nz">NETZONE</span>' : e.src === "dmc" ? '<span class="pill nz">DownloadMyCard</span>' : e.src === "bank" ? '<span class="pill bk">Bank</span>' : ""}</td>
     <td class="n">${rs(e.amount)}${e.gst ? `<br><span class="mut">GST ${rs(e.gst)}</span>` : ""}</td>
     <td>${e.kind === "sale" ? `<button class="g" data-inv="${e.id}" title="Bill print">🧾</button> ` : ""}${e.hasBill ? `<button class="g" data-bill="${e.id}">📷</button> ` : ""}${e.src === "manual" && ROLE === "owner" ? `<button class="r" data-del="${e.id}">✕</button>` : ""}</td></tr>`).join("") : `<tr><td class="mut">Entries లేవు.</td></tr>`;
 }
@@ -360,8 +365,45 @@ async function syncNz(quiet) {
   } catch (e) { msg("syncMsg", "Sync fail: " + e.message); } finally { $("syncBtn").disabled = false; }
 }
 
+// ---------- DownloadMyCard sync (reads its Firestore directly; its rules allow only the owner emails to read) ----------
+const DMC_CFG = { apiKey: "AIzaSyC1Q1hIj4APxC5OHURSapWZnvJy8yEsTPc", authDomain: "downloadmycard-f5f9a.firebaseapp.com", projectId: "downloadmycard-f5f9a", appId: "1:539985130233:web:10ecb56241761b0caa2828" };
+let DMC = null;
+const tsMs = v => v && v.toMillis ? v.toMillis() : (typeof v === "number" ? v : 0);
+const fyStartMs = () => { const d = new Date(); const y = d.getMonth() >= 3 ? d.getFullYear() : d.getFullYear() - 1; return new Date(y, 3, 1).getTime(); };
+async function dmcUser(interactive) {
+  if (!DMC) { const app = firebase.initializeApp(DMC_CFG, "dmc"); DMC = { auth: app.auth(), db: app.firestore() }; }
+  await new Promise(ok => { const un = DMC.auth.onAuthStateChanged(() => { un(); ok(); }); });
+  if (DMC.auth.currentUser) return DMC.auth.currentUser;
+  if (!interactive) return null;
+  const pr = new firebase.auth.GoogleAuthProvider(); pr.setCustomParameters({ login_hint: ME.email });
+  return (await DMC.auth.signInWithPopup(pr)).user;
+}
+$("dmcBtn").onclick = () => syncDmc(false);
+async function syncDmc(quiet) {
+  $("dmcBtn").disabled = true; if (!quiet) msg("dmcMsg", "Sync అవుతోంది…", true);
+  try {
+    if (!(await dmcUser(!quiet))) return;
+    const from = firebase.firestore.Timestamp.fromMillis(fyStartMs());
+    const [po, at] = await Promise.all([DMC.db.collection("paymentOrders").where("createdAt", ">=", from).get(), DMC.db.collection("apiTransactions").where("createdAt", ">=", from).get()]);
+    const rows = [];
+    po.forEach(d => { const x = d.data(); if (x.status !== "paid") return;
+      const t = tsMs(x.verifiedAt) || tsMs(x.createdAt), svc = String(x.serviceName || x.serviceType || "service").slice(0, 40);
+      rows.push(["dmc_" + d.id, { at: t, date: ymd(t), biz: "downloadmycard", kind: "sale", cat: svc, amount: x.amount || 0, gst: 0, note: ["DownloadMyCard", svc, x.displayRef].filter(Boolean).join(" · "), ref: x.razorpayPaymentId || d.id, src: "dmc" }]);
+      if (x.refundStatus === "refunded") { const rt = tsMs(x.refundedAt) || t;
+        rows.push(["dmcr_" + d.id, { at: rt, date: ymd(rt), biz: "downloadmycard", kind: "sale", cat: "refund", amount: -(x.refundAmountPaise || x.amount || 0), gst: 0, note: "Refund · " + svc, ref: x.refundId || d.id, src: "dmc" }]); } });
+    at.forEach(d => { const x = d.data(), c = Math.round((Number(x.providerCharge) || 0) * 100); if (c <= 0) return; const t = tsMs(x.createdAt);
+      rows.push(["dmca_" + d.id, { at: t, date: ymd(t), biz: "downloadmycard", kind: "expense", cat: "api (digilocker / sms / kyc)", amount: c, gst: 0, note: [x.provider, x.service, x.status].filter(Boolean).join(" · "), ref: x.providerTransactionId || d.id, src: "dmc" }]); });
+    for (let i = 0; i < rows.length; i += 400) { const b = db.batch(); rows.slice(i, i + 400).forEach(([id, e]) => b.set(db.doc("entries/" + id), e)); await b.commit(); }
+    SET.dmcLast = Date.now(); await db.doc("settings/main").set({ dmcLast: SET.dmcLast }, { merge: true });
+    msg("dmcMsg", `✅ DownloadMyCard: ${rows.filter(r => r[1].kind === "sale").length} sales/refunds, ${rows.filter(r => r[1].kind === "expense").length} API charges sync అయ్యాయి`, true); refresh();
+  } catch (e) {
+    const t = /permission/i.test(e.message) ? "DownloadMyCard చదవడానికి అనుమతి లేదు – owner Gmail తో login అయ్యావా చూడు." : /unauthorized-domain|auth\/unauthorized/i.test(e.code + e.message) ? "DownloadMyCard Firebase లో slgsmartsolutions.in ని Authorized domain గా కలపాలి." : e.message;
+    if (!quiet) msg("dmcMsg", "Sync fail: " + t);
+  } finally { $("dmcBtn").disabled = false; }
+}
+
 // ---------- bank ----------
-const TAGS = [["", "— tag ఇవ్వు —"], ["settle:netzone24", "Settlement – NETZONE (Razorpay/UPI, ఇప్పటికే లెక్కలో)"], ["sale:slgsmart", "Sale – SLG Smart Solutions (web services)"], ["sale:downloadmycard", "Sale – DownloadMyCard"], ["sale:shop", "Sale – Shop counter"],
+const TAGS = [["", "— tag ఇవ్వు —"], ["settle:netzone24", "Settlement – NETZONE (Razorpay/UPI, ఇప్పటికే లెక్కలో)"], ["settle:downloadmycard", "Settlement – DownloadMyCard (Razorpay, sync లో ఇప్పటికే లెక్కలో)"], ["sale:slgsmart", "Sale – SLG Smart Solutions (web services)"], ["sale:downloadmycard", "Sale – DownloadMyCard"], ["sale:shop", "Sale – Shop counter"],
   ["sale:netzone24", "Sale – NETZONE (sync లో లేనిది)"], ...CATS.expense.map(c => ["expense:" + c, "Expense – " + c]), ...CATS.purchase.map(c => ["purchase:" + c, "Purchase – " + c]),
   ["drawing", "Drawing (నాకు)"], ["capital", "Capital (నేను వేసింది)"], ["trading", "Trading (broker)"], ["transfer", "Transfer / PaySprint / Eko wallet"], ["ignore", "Ignore"]];
 const AUTO = [[/zerodha|groww|upstox|angel ?one|angelbroking|dhan|5paisa|icici ?sec|kotak ?sec|hdfc ?sec|nextbillion/i, "trading"], [/razorpay/i, "settle:netzone24"],
